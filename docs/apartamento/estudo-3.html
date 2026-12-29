@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Uma partida na sala · Estudo do 3º andar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#281815;color:#fff2d4;font-family:system-ui,sans-serif}
+main{position:relative;isolation:isolate;height:100dvh;overflow:hidden}
+header{position:absolute;inset:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto max(18px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start}
+dl,#stairs{margin:0;border:1px solid #e7b57299;background:#142329f5;color:#fff2d4;box-shadow:0 3px 8px #160c0980}
+dl{display:flex;padding:8px 0;border-radius:9px}
+dl div{min-width:clamp(68px,6vw,96px);text-align:center}
+dl div+div{border-left:1px solid #eedcb64f}
+dt{font-size:clamp(11px,1vw,15px);font-weight:550}
+dd{margin:0;color:#ffd48c;font:700 clamp(18px,1.6vw,26px)/1.1 Georgia,serif}
+button{cursor:pointer;font:inherit;color:inherit}
+#stairs{width:clamp(46px,4vw,62px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;padding:0}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stairs svg{width:56%}
+section{position:absolute;top:69.8%;bottom:max(1%,env(safe-area-inset-bottom));width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(12px,2.3dvh,34px)}
+h1{margin:0;font:italic 600 clamp(21px,3.8dvh,49px)/1.1 Georgia,serif;text-shadow:0 2px 5px #270f06;text-align:center;text-wrap:balance}
+.choices{display:flex;gap:clamp(6px,1.4vw,27px);justify-content:center}
+.choices button{display:grid;place-items:center;align-content:center;gap:6%;width:clamp(56px,min(12.6dvh,14vw),150px);height:clamp(58px,15dvh,176px);
+border:1px solid #ffe6b2;border-radius:8%;box-shadow:inset 0 0 0 4px #fff3d5,inset 0 0 0 5px #b68653,0 3px #ac7841,0 7px 9px #310f0699;
+background:linear-gradient(145deg,#fff8e6,#f6dfb6);color:#192e38;padding:0;font-size:clamp(12px,1.95dvh,23px);font-weight:650}
+.choices svg{height:clamp(30px,7.4dvh,85px);max-width:82%;stroke-width:2.1}
+.choices button:nth-child(1){rotate:-5deg;translate:0 6%}
+.choices button:nth-child(2){rotate:-2deg;translate:0 1%}
+.choices button:nth-child(4){rotate:2deg;translate:0 1%}
+.choices button:nth-child(5){rotate:5deg;translate:0 6%}
+.choices button[aria-pressed=true]{background:#ffda86;translate:0 -7%;box-shadow:inset 0 0 0 4px #ffda86,inset 0 0 0 5px #784419,0 3px #ae6b2a,0 8px 12px #310f0699}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+dialog{background:#fff4dc;color:#192e38;max-width:min(90vw,370px);border:0;border-radius:12px;padding:24px;line-height:1.45}
+dialog::backdrop{background:#120a09a8}
+dialog button{min-height:44px;border:none;background:#19303a;color:#fff4dc;padding:0 20px;border-radius:8px}
+@media(orientation:portrait){
+  header{inset:max(12px,env(safe-area-inset-top)) 12px auto}
+  dl{padding:6px 0}
+  dl div{min-width:62px}
+  section{top:62%;bottom:4%;gap:4dvh}
+  h1{font-size:clamp(21px,6.5vw,32px);max-width:88%}
+  .choices{gap:1.5vw}
+  .choices button{width:17.1vw;height:min(24vw,14dvh);font-size:clamp(11px,3.1vw,18px);box-shadow:inset 0 0 0 2px #fff3d5,inset 0 0 0 3px #ba9466,0 3px #ac7841,0 7px 9px #310f0699}
+  .choices svg{height:min(11vw,7dvh)}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){img{object-fit:contain;background:#281815}section{top:64%}}
+@media(max-height:500px){section{top:69%;gap:6px}h1{font-size:18px}.choices button{font-size:11px}dl{padding:3px 0}}
+</style><link rel="stylesheet" href="estudo.css">
+<main aria-label="Estudo visual do apartamento">
+<div class="room"><img src="sala-referencia.jpg" alt="Sala com sofá de couro, poltrona clara, livros, telescópio e uma mesa de vidro sobre o tapete geométrico."></div>
+<div class="duel" aria-hidden="true"><div class="side"></div><div class="side"></div></div>
+<header>
+<dl aria-label="Placar de exemplo"><div><dt>Vitórias</dt><dd>0</dd></div><div><dt>Empates</dt><dd>0</dd></div><div><dt>Derrotas</dt><dd>0</dd></div></dl>
+<button id="stairs" aria-label="Sobre a descida para o 2º andar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5v5h5v5h5v5h5M13 3l8 8m-6 0h6V5"/></svg></button>
+</header>
+<section>
+<h1 role="status">Uma partida antes de descer?</h1>
+<div class="choices" role="group" aria-label="Escolha um gesto para ver a animação">
+<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 38 7 25l2-10 10-7 12 1 9 10 1 12-8 8zM9 15l10 4 4 10-10 9m10-9 12-2 5-8m-21 0 12-10"/></svg>Pedra</button>
+<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5h19l10 10v28H10zM29 5v11h10M16 23h17m-17 6h17m-17 6h11"/></svg>Papel</button>
+<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="35" r="7"/><circle cx="35" cy="35" r="7"/><path d="M18 30 37 5q2 7-5 14l-7 5M30 30 11 5q-2 7 5 14l7 5"/></svg>Tesoura</button>
+<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 5q5 0 3 6l-5 7-6 1q-1 7-10 12C4 37 21 44 30 37q-12 12-21 2-5-9 8-15 2-9 10-10l3-6zM20 22l-8-1 1-6m11 13 3 6 6-1M27 14l-4-6 2-4m5 18 7 4 5-4M36 10h.2"/></svg>Lagarto</button>
+<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 42 4 26q-2-5 3-4l8 6L8 11q-1-5 4-3l7 14-6-15q-1-5 4-4l9 18 5-16q2-4 5-1l-4 18 6-14q3-3 5 1l-6 24q-1 5-5 9zM15 28q10-2 12 6"/></svg>Spock</button>
+</div>
+</section>
+</main>
+<dialog><strong>Escada para o 2º andar</strong><p>Na experiência, será possível descer a qualquer momento. Esta prévia mostra apenas o ensaio dos gestos, sem contabilizar partidas.</p><form method="dialog"><button>Voltar à sala</button></form></dialog>
+<script type="module" src="estudo.js"></script>
+</html>
+

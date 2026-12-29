@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lado A, lado B · Estudo do 1º andar</title>
+<link rel="stylesheet" href="estudo.css">
+</head>
+<body>
+<main>
+  <picture><source media="(orientation:portrait)" srcset="celular.png"><img src="desktop.png" alt=""></picture>
+  <button id="stairs" aria-label="Sobre a descida ao térreo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5v5h5v5h5M13 3l8 8m-6 0h6V5"/></svg></button>
+  <section class="choice">
+    <h1>Escolha um disco</h1>
+    <svg class="arrow" aria-hidden="true" viewBox="0 0 176 60" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M171 5C137 70 88 45 105 28S140 74 5 24m18-6L4 24l12 17"/></svg>
+    <div class="records"></div>
+  </section>
+  <section class="detail" hidden aria-labelledby="name">
+    <div class="art"></div>
+    <div class="copy">
+      <h2 id="name"></h2>
+      <p id="description"></p>
+      <button id="open" class="primary">Abrir no Spotify <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
+      <button id="back">Voltar aos discos</button>
+    </div>
+  </section>
+</main>
+<dialog id="notice" aria-labelledby="warning">
+  <h2 id="warning">Ainda falta o térreo</h2>
+  <p>Você pode voltar a esses discos depois de chegar ao fim. Quer continuar por aqui?</p>
+  <form method="dialog">
+    <button class="primary" autofocus>Continuar a experiência</button>
+    <button type="button" aria-describedby="pending" disabled>Abrir o Spotify mesmo assim ↗</button>
+  </form>
+  <small id="pending">Prévia · Link da playlist pendente</small>
+</dialog>
+<dialog id="exit" aria-labelledby="ground">
+  <h2 id="ground">Descida ao térreo</h2>
+  <p>Na jornada, esta escada leva ao último andar. Esta prévia é só da sala musical.</p>
+  <form method="dialog"><button class="primary">Voltar à sala</button></form>
+</dialog>
+<script type="module" src="estudo.js"></script>
+</body>
+</html>

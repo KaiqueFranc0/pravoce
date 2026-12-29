@@ -1,0 +1,49 @@
+main{background:#1b100c}
+.room,.duel,.side{position:absolute}
+.room,.duel{inset:0;pointer-events:none;overflow:hidden}
+.room img{display:block;width:100%;height:88%;object-fit:cover;object-position:50% 94%}
+.room:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 31%,#1b0b0326 53%,#1b100c80 67%,#1b100c 88%),radial-gradient(ellipse at center,#03070b00 48%,#08041066)}
+@media(orientation:portrait){
+  .room img{height:76%;object-position:49% 60%}
+  .room:after{background:linear-gradient(#10090645,transparent 17% 33%,#1b100c40 41%,#1b100c75 60%,#1b100c 76%)}
+}
+header{z-index:2}
+.duel{filter:drop-shadow(0 9px 7px #16081870)}
+.side{left:22%;top:55%;width:min(29vw,44dvh);aspect-ratio:150/220;translate:-50% -75%}
+.side+.side{left:78%;scale:-1 1}
+.arm{height:100%;width:100%;transform-origin:50% 75%;transform:rotate(69deg)}
+.arm svg{width:100%;height:100%;overflow:visible;fill:var(--skin);stroke:#512421;stroke-width:2.1;stroke-linejoin:round}
+.side:after{content:"Você";font:italic 600 clamp(16px,2.4dvh,26px) Georgia,serif;position:absolute;top:110%;left:50%;translate:-50% -50%;color:#fff2d4;text-shadow:0 2px 5px #1d0904;white-space:nowrap}
+.side+.side:after{content:"Rival";scale:-1 1}
+section{top:70%}
+.choices button:disabled{cursor:wait}
+@media(orientation:portrait){
+ .side{left:15%;width:min(35vw,30dvh);top:56%}
+ .side+.side{left:85%}
+ .side:after{top:104%;left:73%}
+ section{top:68%;bottom:2%;gap:3dvh}
+}
+@media(max-height:500px){section{top:70%}.side:after{font-size:13px;top:106%}}
+@media(orientation:landscape) and (min-aspect-ratio:2/1){.side{left:28%}.side+.side{left:73%}}
+@media(orientation:landscape){
+  .side{left:27%;top:59%;width:min(21vw,31dvh)}
+  .side+.side{left:73%}
+  .side:after{top:106%;left:62%}
+}
+@media(orientation:portrait){
+  .side{width:min(34vw,28dvh)}
+  h1{min-height:2.2em;display:grid;place-items:center}
+}
+@media(orientation:landscape) and (max-aspect-ratio:4/3){
+  .room img{height:88%;object-position:50% 60%}
+  .side{left:23%}.side+.side{left:77%}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .side:after{top:101%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .digits.reveal{transform-origin:68px 100px;animation:unfold .18s cubic-bezier(.14,.8,.3,1) both}
+  @keyframes unfold{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+}
+
+@media(min-aspect-ratio:2/1){.room img{object-position:50% 78%}}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O último patamar · Estudo do térreo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff3da;background:#171622;font:18px/1.55 Georgia,serif}
+main{position:relative;isolation:isolate;height:100dvh;overflow:hidden}
+picture,img,video,main:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+main:after{content:"";background:linear-gradient(#110e1aa8,#110e1a70 35%,transparent 59%,transparent 81%,#180f16a6),radial-gradient(ellipse,transparent 42%,#0a070f50);z-index:-1}
+header{position:absolute;top:13%;width:100%;text-align:center;text-shadow:0 1px 9px #170c09;padding:0 6%}
+small{font:600 12px/1.5 system-ui;text-transform:uppercase;letter-spacing:.13em}
+h1{font:italic 400 clamp(30px,5dvh,54px)/1.22 Georgia;margin:.5em auto;max-width:25ch;text-wrap:balance}
+button{cursor:pointer;min-height:44px;color:inherit;background:none;border:0;font:500 16px system-ui}
+button:focus-visible{outline:3px solid #de913e;outline-offset:3px}
+#open{position:absolute;top:56%;height:39%;width:36%;left:37%;display:flex;align-items:end;justify-content:center}
+#open span,.primary{display:inline-block;color:#ffefcd;background:#61252a;padding:11px 24px;border:1px solid #edca91;border-radius:40px;box-shadow:0 4px 10px #180d1344}
+dialog{color:#3d2922;background:linear-gradient(100deg,#eddbbb,#fff7e3 21%,#fcf0d7 84%,#ecd9b8);border:1px solid #c29b66;box-shadow:0 12px 55px #160d1177;max-height:90dvh;width:min(90vw,585px);padding:clamp(22px,5vw,48px);text-align:center}
+dialog::backdrop{background:#110d19a8;backdrop-filter:blur(3px)}
+p{text-align:left}
+b{display:block;color:#95342a;font:32px Georgia}
+form{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#places{padding:0;list-style:none;line-height:1.9}
+@media(orientation:portrait){header{top:12%}h1{font-size:clamp(27px,7.5vw,40px)}#open{width:76%;left:12%;top:51%;height:27%}}
+@media(orientation:landscape) and (max-height:520px){header{top:4%}h1{font-size:23px}#open{height:43%;top:56%}}
+[hidden]{display:none!important}
+#replay{position:absolute;top:max(8px,env(safe-area-inset-top));right:10px;font-size:14px;padding:8px 14px;border-radius:24px;background:#190f18bb}
+#open:disabled{visibility:hidden}
+#particles{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+#particles i{position:absolute}
+#skip{color:#61252a;text-decoration:underline}
+@media(orientation:landscape) and (max-height:520px){#replay{top:auto;bottom:6px;font-size:12px}}
+</style>
+<main>
+  <picture><source media="(orientation:portrait)" srcset="celular.jpg"><img alt="" src="desktop.jpg"></picture>
+  <header style="opacity:0"><small>Prévia · texto provisório</small><h1>Foi nessa escada que a gente conversou pela primeira vez.</h1></header>
+  <button id="replay" hidden>Rever animações</button><button id="open" disabled><span>Abrir a carta</span></button>
+</main>
+<dialog aria-label="Prévia da carta">
+  <small>Estudo de leitura · texto provisório</small>
+  <b aria-hidden="true">✳</b>
+  <article>
+    <p>Feliz aniversário!</p>
+    <p>Que neste ano você tenha tempo de ouvir aquela música de novo, de descobrir um caminho diferente e de ficar mais um pouquinho quando a conversa estiver boa.</p>
+    <p>E que, no seu próximo aniversário, tenha muita história boa pra contar.</p>
+  </article>
+  <ul id="places" hidden><li>Terraço</li><li>4º · Closet</li><li>3º · Apartamento</li><li>2º · Tarot</li><li>1º · Sala musical</li><li>Térreo · Carta</li></ul>
+  <div id="particles" aria-hidden="true"></div><form method="dialog"><button type="button" id="skip">Mostrar tudo</button><button type="button" class="primary">Rever os andares</button><button>Fechar</button></form>
+</dialog>
+<script type="module" src="movimento.js"></script>
+</html>

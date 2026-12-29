@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+ <linearGradient id="fold"><stop stop-color="black" stop-opacity=".28"/><stop offset=".01" stop-color="#fff" stop-opacity=".18"/><stop offset=".022" stop-color="black" stop-opacity=".08"/><stop offset=".04" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="600" height="600" fill="#094938"/>
+<g fill="#ffedc9">
+ <text x="44" y="72" font-family="Arial,sans-serif" letter-spacing="8" font-size="28" font-weight="bold">LADO</text>
+ <text x="32" y="235" font-family="Georgia,serif" font-weight="bold" font-size="188">B</text>
+ <path d="M450 67A82 82 0 1 0 512 172A80 80 0 0 1 450 67" fill="#ffb05a"/><path d="M493 33q0 42 34 42-34 0-34 42 0-42-34-42 34 0 34-42M318 119q0 28 23 28-23 0-23 28 0-28-23-28 23 0 23-28"/>
+ <g fill="none" stroke="#ffedc9" stroke-width="7" transform="translate(0 108) scale(1 .71)"><path d="M-5 320C109 390 182 460 310 315S439 209 610 292"/>
+<path d="M-5 332C109 402 182 470 310 327S439 225 610 310"/>
+<path d="M-5 344C109 414 182 480 310 340S439 242 610 328"/>
+<path d="M-5 356C109 426 182 490 310 352S439 258 610 346"/>
+<path d="M-5 368C109 438 182 499 310 364S439 275 610 364"/>
+<path d="M-5 380C109 450 182 509 310 377S439 291 610 382"/>
+<path d="M-5 392C109 462 182 519 310 389S439 308 610 400"/>
+<path d="M-5 404C109 474 182 529 310 401S439 324 610 419"/>
+<path d="M-5 416C109 486 182 539 310 414S439 340 610 437"/>
+<path d="M-5 428C109 498 182 549 310 426S439 357 610 455"/>
+<path d="M-5 440C109 510 182 559 310 438S439 373 610 473"/>
+<path d="M-5 452C109 522 182 568 310 451S439 390 610 491"/>
+<path d="M-5 464C109 534 182 578 310 463S439 406 610 509"/>
+<path d="M-5 476C109 546 182 588 310 475S439 423 610 527"/>
+<path d="M-5 488C109 558 182 598 310 488S439 439 610 545"/></g>
+ <g transform="translate(46 547)" stroke="#ffedc9" stroke-width="4" stroke-linecap="round"><path d="M0 -6v12"/><path d="M9 -11v22"/><path d="M18 -18v36"/><path d="M27 -12v24"/><path d="M36 -7v14"/><path d="M45 -15v30"/><path d="M54 -10v20"/><path d="M63 -4v8"/></g>
+ <path d="M150 547H550" stroke="#ffedc9" stroke-width="2"/>
+</g>
+<rect width="600" height="600" filter="url(#grain)" opacity=".26" style="mix-blend-mode:multiply"/>
+<rect width="600" height="600" fill="url(#fold)"/>
+</svg>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinco propostas de leitura</title>
+<style>
+body{background:#143332;color:#ffedc7;max-width:680px;margin:auto;padding:24px 5vw;font:18px/1.55 Georgia,serif}
+a{color:inherit}h1,h2{font-weight:400;font-style:italic;line-height:1.15}
+article{border-top:1px solid #c4a36c;padding:12px 0 22px}
+article>div{display:flex;gap:3%}figure{margin:0;width:31%;text-align:center;font-size:clamp(14px,3.4vw,18px)}
+figcaption{margin-top:6px}
+strong{color:#f2c57e}
+</style>
+<a href="./index.html">← Voltar à mesa</a>
+<h1>Cinco propostas de leitura</h1>
+<main></main>
+<script type="module">
+import {trios} from '../../src/config/tarot-trios.ts'
+import {createFace} from './face.js'
+function add(parent,tag,text=''){
+ const item=document.createElement(tag)
+ item.textContent=text
+ parent.append(item)
+ return item
+}
+for(const trio of trios){
+ const section=add(document.querySelector('main'),'article')
+ add(section,'h2',trio.titulo)
+ const cards=add(section,'div')
+ for(const {nome,texto} of trio.cartas){
+   const card=add(cards,'figure')
+   card.append(createFace(nome))
+   add(card,'figcaption',nome)
+   if(texto){
+     const note=add(section,'p')
+     add(note,'strong',nome+'. ')
+     note.append(texto)
+   }
+ }
+ add(section,'p',trio.leitura)
+}
+</script>
+</html>

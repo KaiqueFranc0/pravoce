@@ -1,0 +1,115 @@
+.tarot {
+
+
+&{margin:0;color:#fff1cd;background:#371c10;font-family:Georgia,serif}
+&{z-index:3;position:relative;height:100dvh;overflow:hidden;isolation:isolate;--card:min(28vw,19dvh);--fan:min(22vw,16dvh)}
+picture,picture img,&:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+&:before{content:"";z-index:-1;background:radial-gradient(ellipse at center,#25100233,transparent 78%)}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:none;padding:0}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.descent{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:clamp(46px,4vw,62px);aspect-ratio:1;background:#193333ed;border:1px solid #e2b978;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 8px #160c0980;z-index:5}
+.descent svg{width:56%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header,.slots,.fan,footer{position:absolute;width:100%;text-align:center}
+header{top:7%;text-shadow:0 2px 6px #2c0c00}
+h1{font:italic 500 clamp(27px,5.6dvh,62px)/1.1 Georgia;margin:0 0 .35em}
+#hint{margin:0;font:500 clamp(15px,2.2dvh,23px)/1.4 system-ui}
+.slots{top:25%;display:flex;gap:calc(var(--card)*.16);justify-content:center;perspective:900px}
+.slot,.back{width:var(--card);aspect-ratio:18/31;border-radius:5% / 3%;position:relative}
+.slot{background:#29120342;box-shadow:inset 0 0 7px #34150266,inset 0 0 0 1px #e8bd75ad;display:grid;place-items:center;font:italic clamp(22px,4dvh,40px) Georgia;color:#f3d69e}
+.slot:before{content:'';position:absolute;inset:5px;border:1px solid #f9db902e;border-radius:inherit}
+.flip,.flip:before,.flip .face{position:absolute;inset:0;border-radius:inherit}
+.flip{transform-style:preserve-3d}
+.flip:before,.back{background:#f7e3bb url(/assets/tarot/verso.svg) center/100% 100%}
+.flip:before,.flip .face{backface-visibility:hidden}
+.flip:before{content:''}
+.flip:before,.back,.flip .face{box-shadow:0 2px #b29261,1px 5px 7px #19070599,3px 13px 16px #2e0d0444}
+.flip .face,.revealed .flip{transform:rotateY(180deg)}
+.slot small{position:absolute;top:104%;left:-4%;width:108%;font:500 clamp(13px,2.2dvh,22px) Georgia;color:#fff4d3;text-shadow:0 1px 5px #160902}
+.fan{top:64%;height:0}
+.back{position:absolute;width:var(--fan);left:50%;translate:-50% 0;transform-origin:50% 230%;rotate:calc(var(--i)*var(--spread,9deg))}
+.back:focus-visible{translate:-50% -9%;z-index:1}
+@media(hover:hover){.back:enabled:hover{translate:-50% -9%}}
+.back:disabled{pointer-events:none}
+.fan.shuffling{isolation:isolate}
+#repeat{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;background:#193333ed;border:1px solid #e2b978;border-radius:24px;padding:0 15px;height:44px;font:500 14px system-ui;z-index:3}
+.shuffling .back{rotate:0deg;translate:-50% calc(var(--i)*-2px)}
+.shuffling.running .back{animation:shuffle 2.45s cubic-bezier(.45,0,.25,1) calc(var(--order)*44ms) both}
+@media(prefers-reduced-motion:reduce){
+ .shuffling.running .back{animation:quietShuffle 1.25s ease both}
+}
+
+footer{top:71%;display:flex;flex-direction:column;gap:12px;align-items:center}
+.gold{background:#153b39;color:#fff1cd;font:600 16px system-ui;border:1px solid #ecc47b;border-radius:40px;min-height:46px;padding:10px 24px;box-shadow:0 4px 10px #180b0788}
+.next{font:500 15px system-ui;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+dialog{max-height:85dvh;overflow:auto;width:min(90vw,520px);padding:clamp(19px,5vw,42px);color:#412c19;border:1px solid #9e693c;box-shadow:inset 0 0 44px #9c5f2480,0 15px 80px #17090480;background:linear-gradient(97deg,#e2bb7c,#fff2d4 15%,#f8e1b4 86%,#e4bc7f);line-height:1.5;text-align:center;font-size:17px}
+dialog::backdrop{background:#1c0b0480}
+h2{margin:0;font-size:clamp(24px,4vw,32px);font-weight:normal;font-style:italic}
+dialog p{text-align:left}
+#notes{border-block:1px solid #94703f80;padding:8px 0;font-size:16px}
+#notes p{margin:.5em 0}
+[hidden]{display:none}
+@media(orientation:portrait){
+ header{top:24%}
+ h1{font-size:clamp(26px,7.7vw,43px)}
+ .slots{top:37%;gap:2.5vw}
+ .fan{top:65%}
+ .fan{--spread:8.5deg}
+ footer{top:69%}
+ .slot small{font-size:clamp(13px,3.55vw,18px)}
+}
+@media(orientation:portrait) and (min-aspect-ratio:11/20){footer{top:73%}}
+@media(orientation:portrait) and (min-aspect-ratio:3/5){&{--card:19dvh;--fan:min(22vw,14dvh)}header{top:16%}.slots{top:31%}.fan{top:67%}}
+@media(orientation:landscape) and (max-height:550px){header{top:3%}&{--fan:15dvh;--card:18dvh}h1{font-size:23px;margin-bottom:2px}.slots{top:23%}.fan{top:61%}footer{top:64%;gap:0}}
+@media(prefers-reduced-motion:no-preference){
+ .fan:not(.shuffling) .back{transition:translate .16s ease-out}
+ .revealed .flip{animation:flip .57s cubic-bezier(.4,0,.2,1) var(--wait) both}
+ .revealed small{animation:paper .23s ease-out calc(var(--wait) + .32s) both}
+ dialog[open]{animation:paper .3s ease-out}
+}
+
+
+
+
+.face {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 18 / 31;
+  overflow: hidden;
+  border-radius: 5% / 3%;
+  background: linear-gradient(115deg, #fae9c9, #efdbb8 60%, #f9e6c3);
+  box-shadow: inset 0 0 0 1px #c9995d, inset 0 0 10px #99692c48;
+  color: #462711;
+  display: grid;
+  place-items: center;
+  font: 16px Georgia, serif;
+}
+.face img {
+  display: block;
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+
+.dialogStairs{display:block;margin:16px auto 0;text-decoration:underline;min-height:44px}
+}
+
+
+@keyframes quietShuffle{
+ 0%,100%{opacity:1;translate:-50% 0}
+ 20%,80%{opacity:0}
+ 21%,79%{translate:calc(-50% + var(--side)*73%) calc(var(--i)*-2px)}
+ 45%,58%{opacity:1;translate:calc(-50% + var(--side)*73%) calc(var(--i)*-2px)}
+}
+@keyframes shuffle{
+ 0%,34%,69%,76%{rotate:0deg;translate:-50% calc(var(--i)*-2px)}
+ 14%,19%{rotate:calc(var(--side)*11deg);translate:calc(-50% + var(--side)*42%) calc(var(--i)*2% - 7%)}
+ 49%,54%{rotate:calc(var(--side)*-11deg);translate:calc(-50% - var(--side)*42%) calc(var(--i)*-2% - 6%)}
+ 100%{rotate:calc(var(--i)*var(--spread,9deg));translate:-50% 0}
+}
+@keyframes flip{
+ from{transform:rotateY(0)}
+ 48%{transform:translateZ(48px) rotateY(86deg)}
+ to{transform:rotateY(180deg)}
+}
+@keyframes paper{from{opacity:0;transform:translateY(12px)}}
