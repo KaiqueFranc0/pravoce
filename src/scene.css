@@ -65,6 +65,18 @@ main::after {
   background: linear-gradient(transparent 74%, #100f19a6);
 }
 main:is([data-phase=descending],[data-phase=animated])::after { display:none }
+.door-reveal {
+  position:absolute;
+  inset:0;
+  z-index:100;
+  pointer-events:none;
+  background:black;
+  animation:door-reveal .52s ease-out both;
+}
+@keyframes door-reveal { from { opacity:1 } to { opacity:0 } }
+@media (prefers-reduced-motion:reduce) {
+  .door-reveal { animation-duration:.12s }
+}
 video { opacity: 0 }
 video.visible { opacity: 1; animation: enter .22s ease-out }
 @keyframes enter { from { filter: brightness(.35) } }

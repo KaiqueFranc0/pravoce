@@ -24,10 +24,10 @@ Arquitetura de faculdade urbana realista no começo da noite; céu azul escuro, 
 
 ### Escada
 Prioridade máxima. Fazer uma maquete única em Blender para criar transições e, quando útil, fundos estáticos do terraço e térreo. Referência geral: escada interna universitária realista, degraus de concreto/revestimento institucional, patamar, corrimão metálico, paredes e iluminação coerentes. Esses materiais são hipóteses para aprovação; não há fotografia real. Não anunciar o significado da escada.
-Storyboard de até 3 segundos: aproximação (~0,0–0,4 s), descida e curva/patamar (~0,4–2,3 s), chegada (~2,3–3,0 s). Ajustar para conforto; não acelerar excessivamente. Mostrar mudança de nível e direção. A transição deve casar visualmente com a origem e o destino mediante enquadramento, porta/oclusão ou fade breve motivado pelo ambiente. Sem cortes inexplicáveis. Produzir cinco conexões, idealmente a partir da mesma cena e câmera com parâmetros. Validar primeiro uma única descida antes de renderizar todas. Gerar poster/fallback com sinais claros de descida. Não adicionar vídeo de escada genérico de terceiros.
+Revisão solicitada em 29/12/2026. Manter o prédio, a atmosfera e o ritmo da descida até o patamar. A sequência deve durar cerca de 5 s, com mais tempo para a abertura da porta. Mostrar a chave do presente girando mais devagar, a maçaneta baixando e a porta abrindo para dentro. A câmera atravessa a soleira em primeira pessoa e o vão preto ocupa a tela, sem prévia do cômodo. Revelar o destino a partir do preto. Validar primeiro uma única descida antes de renderizar as cinco conexões. Gerar poster/fallback com sinais claros de descida. Não adicionar vídeo de escada genérico de terceiros.
 
 ### 4º — Closet
-Miniatura lúdica nostálgica, predominância pastel, móveis pequenos, guarda-roupa organizado, acabamento de brinquedo e tecidos artesanais. Boneca genérica original, proporções estáveis e vista frontal; seis peças com visual de feltro, tecido, recorte ou miniatura. O closet deve ter identidade própria, não uma cópia de brinquedo de marca.
+Miniatura lúdica nostálgica, predominância pastel, móveis pequenos, guarda-roupa organizado, acabamento de brinquedo e tecidos artesanais. Revisão aprovada em 29/12/2026. Usar a Polly 3D conforme referências fornecidas, em vista frontal, com roupa branca e proporções estáveis. Casinha lilás em foco sobre o quarto levemente desfocado, letreiro único para instrução e pensamentos, mangas ajustadas aos braços. Manter seis peças de miniatura. O closet deve ter identidade própria, não uma cópia de brinquedo de marca.
 Camadas: fundo, móveis/varão/decoração, boneca base, roupas por categoria, acessórios, balões de pensamento. Fazer assets das roupas em transparência com âncoras comuns; aprovação de teste de encaixe antes de gerar todas as peças. No mobile, boneca central e roupas facilmente alcançáveis; no desktop, peças laterais.
 
 ### 3º — Apartamento nerd
@@ -54,9 +54,11 @@ Metas iniciais, não garantias: 60 FPS ideal, 30 FPS como mínimo desejável em 
 
 ## 5. Produção e aprovação de assets
 
+Na revisão de 29/12/2026, o responsável pediu a revisão de um ambiente por vez, começando pela escada. Aguardar as referências de fundo de cada andar. Preservar os temas próprios e padronizar tipografia, botões e controles compartilhados onde possível. Conferir perspectiva, direção da luz, reflexos e sombras de contato de cada objeto no cenário.
+
 Para cada ambiente:
 1. Criar moodboard/conceito (originais ou referências autorizadas), descrição de paleta, materiais, câmera e comportamento.
-2. Apresentar mockup mobile e desktop e lista dos componentes/camadas.
+2. Apresentar ao menos quatro imagens diferentes do mockup, com enquadramentos para celular e desktop e lista dos componentes e camadas. Aguardar aprovação explícita antes de criar o teste interativo.
 3. Aguardar aprovação explícita do responsável antes de produção final.
 4. Gerar assets em perspectiva uniforme, normalizar dimensões, testar alinhamento e otimizar.
 5. Registrar em docs/ASSET_MANIFEST.md: arquivo, cena, finalidade, origem (original/licença/fornecido), edição quando aplicável, versão, dimensões/tamanho, status da aprovação. Incluir fontes e licenças necessárias.

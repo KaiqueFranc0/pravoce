@@ -1,14 +1,15 @@
-"""Render approved landings with the original camera and sample count."""
-import bpy as b
+"""Run in Blender with -- variants to render the four lower landings."""
 from pathlib import Path
 
-scene = b.context.scene
+source=Path("tools/blender/door.py")
+exec(compile(source.read_text(encoding="utf8"),str(source),"exec"))
+scene=s
 label = next(o for o in scene.objects if o.type == 'FONT')
 vista = next(o for o in scene.objects if o.active_material and o.active_material.name == 'Vista')
-door_light = next(o for o in scene.objects if o.type == 'LIGHT' and o.location.x > 2)
+door_light = next(o for o in scene.objects if o.type == 'LIGHT' and abs(o.location.x-2.24)<.01)
 sky = next(o for o in scene.objects if o.type == 'LIGHT' and o.location.y > 5)
 scene.render.resolution_percentage = 100
-scene.eevee.taa_render_samples = 32
+scene.eevee.taa_render_samples = 12
 scene.render.image_settings.quality = 96
 for i, (number, tint) in enumerate([
     ('3', (1, .51, .24)), ('2', (1, .32, .14)),
@@ -21,5 +22,4 @@ for i, (number, tint) in enumerate([
     sky.data.energy = 295 - 32 * i
     door_light.data.color = tint
     door_light.data.energy = 82 if number != 'T' else 110
-    scene.render.filepath = str(Path('.local/render').resolve() / ('floor-' + number + '-'))
-    b.ops.render.render(animation=True)
+    render_descent(Path('.local/door-film',number))

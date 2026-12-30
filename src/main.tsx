@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Present } from './Present'
-import { Closet } from './scenes/Dollhouse/Closet'
+import { Closet, closetImage } from './scenes/Dollhouse/Closet'
 import { Tarot } from './scenes/Tarot/Tarot'
 import { MusicRoom } from './scenes/MusicRoom/MusicRoom'
 import { Apartment, roomUrl } from './scenes/NerdApartment/Apartment'
-import { loadScore, record, scoreKey } from './scenes/NerdApartment/game'
+import { initial as initialSeries, loadSeries, storeSeries } from './scenes/NerdApartment/series'
+import { scoreKey } from './scenes/NerdApartment/game'
 import { GroundFloor, Places } from './scenes/GroundFloor/GroundFloor'
 import { tarotKey } from './scenes/Tarot/draw'
 import { advance, restore, routes, save, initial, storageKey, type Journey, type Phase } from './progress'
@@ -19,6 +20,7 @@ function media(query: string) {
     return () => media.removeEventListener('change', change)
   }
 }
+const descentMs = 5000
 const orientation = '(orientation: portrait)'
 const subscribeLayout = media(orientation)
 
@@ -26,7 +28,7 @@ function App() {
   const portrait = useSyncExternalStore(subscribeLayout, () => matchMedia(orientation).matches)
   const layout = portrait ? 'portrait' : 'wide'
   const [journey, setJourney] = useState(restore)
-  const [score,setScore] = useState(loadScore)
+  const [series,setSeries] = useState(loadSeries)
   const [visit,setVisit] = useState(0)
   const [leavingIntro, setLeavingIntro] = useState(false)
   const {phase,level} = journey
@@ -45,6 +47,7 @@ function App() {
   const rooftop = level === 0 && (phase === 'opening' || phase === 'open' || phase === 'closed' || phase === 'waiting')
   const path = '/transitions/' + (next?.folder ?? '') + (moving ? lockedLayout : layout)
   const hasVideo = !!next && ['opening','open','waiting','descending','landing'].includes(phase)
+  const [arriving, setArriving] = useState(false)
   const [backup, setBackup] = useState('')
   useEffect(() => () => { if (backup) URL.revokeObjectURL(backup) }, [backup])
 
@@ -60,11 +63,12 @@ function App() {
     for(const key of [storageKey,scoreKey,tarotKey]){
       try { localStorage.removeItem(key) } catch { /* Private browsing */ }
     }
-    setScore({win:0,draw:0,loss:0})
+    setSeries(initialSeries)
     navigate(initial)
   }
   const go = useCallback((next: Phase) => {
     if (next === 'landing') {
+      setArriving(true)
       setBackup('')
     }
     navigate(advance(journey,next))
@@ -80,7 +84,7 @@ function App() {
   useEffect(() => {
     if (phase === 'open' || phase === 'landing' || phase === 'closed') target.current?.focus({ preventScroll:true })
     if (phase === 'opening' || phase === 'still' || moving) {
-      const timeout = phase === 'opening' ? 1800 : phase === 'animated' ? 2920 : moving ? 3800 : 850
+      const timeout = phase === 'opening' ? 1800 : phase === 'animated' ? descentMs : moving ? descentMs + 2000 : 850
       const id = setTimeout(() => {
         if (phaseRef.current === phase) go(phase === 'opening' ? 'open' : phase === 'descending' ? 'still' : 'landing')
       }, timeout)
@@ -127,8 +131,6 @@ function App() {
         return
       }
       try {
-        // Leave headroom for dispatch of the final frame within the 3 s budget.
-        player.playbackRate = 1.03
         await player.play()
         if (active && phaseRef.current === 'waiting') {
           setLockedLayout(layout)
@@ -163,6 +165,8 @@ function App() {
     animated: descending, still: descending, landing:'Descer a escada',
   }[phase]
   return <main data-phase={phase} data-scene={phase === 'intro' ? 'intro' : current?.to ?? 'rooftop'}>
+    {arriving && phase === 'landing' && <div className="door-reveal" aria-hidden="true"
+      onAnimationEnd={() => setArriving(false)} />}
     {phase === 'intro' && <section className={leavingIntro ? 'intro leaving' : 'intro'}>
       <link rel="preload" as="image" href={`/assets/rooftop/${layout}.webp`} />
       <link rel="preload" as="image" href="/assets/rooftop/closed.webp" />
@@ -196,14 +200,13 @@ function App() {
       backgroundImage:phase === 'still' ? `url(${path}-steps.webp)` : `url(/transitions/${current.folder}${layout}-end.webp)`,
     }} />}
     {level === 0 && (phase === 'waiting' || moving || phase === 'still') && <>
-      <link rel="preload" as="image" href="/assets/dollhouse/closet.webp" />
-      <link rel="preload" as="image" href="/assets/dollhouse/jacket.webp" />
+      <link rel="preload" as="image" href={closetImage} />
     </>}
     {closet && <Closet key={visit} stairsRef={target} waiting={phase === 'waiting'} onDescend={action} />}
     {next?.to === 'floor3' && (phase === 'waiting' || moving || phase === 'still') &&
       <link rel="preload" as="image" href={roomUrl} />}
     {apartment && <Apartment key={visit} waiting={phase==='waiting'} onDescend={action}
-      score={score} onResult={outcome=>setScore(record(score,outcome))} />}
+      game={series} onChange={game=>{setSeries(game);storeSeries(game)}} />}
     {next?.to === 'floor2' && (phase === 'waiting' || moving || phase === 'still') &&
       <link rel="preload" as="image" href={portrait ? '/assets/tarot/mobile.webp' : '/assets/tarot/desktop.webp'} />}
     {tarot && <Tarot waiting={phase==='waiting'} onDescend={action} />}

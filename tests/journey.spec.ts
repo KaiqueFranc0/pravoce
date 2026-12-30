@@ -29,12 +29,17 @@ for (const [width,height] of [[390,844],[1366,768]]) {
       await expect(main).toHaveAttribute('data-phase',info.project.name==='chrome' ? 'descending' : /^(animated|descending)$/)
       if (info.project.name==='chrome') {
         const clip = await page.locator('video').evaluate((v: HTMLVideoElement) => [v.videoWidth,v.videoHeight,v.duration])
-        expect(clip).toEqual(width<height ? [540,1152,3] : [1280,720,3])
+        expect(clip).toEqual(width<height ? [540,1152,5] : [1280,720,5])
       }
       await page.waitForTimeout(680)
       await capture(destination+'-stairs')
-      await expect(main).toHaveAttribute('data-scene',destination)
+      if (info.project.name==='chrome') {
+        await page.waitForFunction(() => (document.querySelector('video')?.currentTime ?? 0) >= 3.95, undefined, {timeout:6000})
+        await capture(destination+'-door')
+      }
+      await expect(main).toHaveAttribute('data-scene',destination,{timeout:7000})
       await expect(main).toHaveAttribute('data-phase','landing')
+      await expect(page.locator('.door-reveal')).toHaveCount(0)
       if(destination==='floor4'){
         await expect(page.locator('.garment')).toHaveCount(6)
         await expect(page.locator('#stairs')).toBeFocused()
@@ -52,8 +57,9 @@ for (const [width,height] of [[390,844],[1366,768]]) {
           for(const key of ['Enter','ArrowRight','Enter']) await jacket.press(key)
           await expect(jacket).toHaveAttribute('aria-pressed','true')
         }else if(destination==='floor3'){
+          await page.getByText('Aceitar desafio').click()
           await page.locator('.choices button').first().click()
-          await expect(page.getByText('Jogar de novo')).toBeVisible()
+          await expect(page.locator('.round-message')).toContainText('Pedra')
         }else if(destination==='floor2'){
           for(let i=0;i<3;i++) await page.locator('.back:enabled').last().click()
           await page.locator('.tarot footer .gold').click()

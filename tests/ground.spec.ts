@@ -45,7 +45,10 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
     for(const [i,scene] of ['rooftop','floor4','floor3','floor2','floor1','ground'].entries()){
       await page.locator('.places button').nth(i).click()
       await expect(page.locator('main')).toHaveAttribute('data-scene',scene)
-      if(scene==='floor3')await expect(page.locator('dd').first()).toHaveText('7')
+      if(scene==='floor3'){
+        await page.getByText('Aceitar desafio').click()
+        await expect(page.locator('.score mark').first()).toHaveText('7')
+      }
       if(scene==='floor1'){
         await page.locator('[data-side=a]').click()
         await page.locator('.copy button').first().click()

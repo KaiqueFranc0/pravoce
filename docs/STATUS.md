@@ -1,3 +1,57 @@
+# Revisão integrada da escada, casinha e Sala A4
+
+A versão em uso está em src/main.tsx. Para testar, use npm run dev e abra a raiz do site. A pedido do responsável, foram retirados os estudos descartados, as prévias isoladas desses andares e os arquivos de execução substituídos. As menções anteriores a esses arquivos são registros históricos. A arte de origem do closet e as capturas de aceite foram preservadas.
+
+A Sala A4 usa a última versão 2D. O teste de movimento reduzido em tests/md3.spec.ts agora abre o 3º andar na aplicação principal. [Rodada no celular](apartamento/md3/integrado-rodada-390.png) · [Resultado no desktop](apartamento/md3/integrado-resultado-1366.png)
+
+# 4º andar · casinha integrada em 29/12/2026
+
+O responsável aprovou a revisão das mangas, da jaqueta e do letreiro e autorizou a integração à [jornada local](http://127.0.0.1:5173/). A arte de 325.884 bytes é pré-carregada na descida do terraço. Seis peças e nove combinações com os encaixes aprovados em src/config/doll-clothes.ts e src/scenes/Dollhouse. Descer leva ao apartamento. Escape permite retomar imediatamente a seleção pelo teclado. As roupas voltam aos ganchos ao revisitar.
+
+[Celular](closet/revisao/casa-390-inicio.jpg) · [Celular com jaqueta](closet/revisao/casa-390-look.jpg) · [Desktop](closet/revisao/casa-1366-inicio.jpg) · [Desktop com jaqueta](closet/revisao/casa-1366-look.jpg).
+
+Passaram npm.cmd run typecheck, lint, test (50), build e npm.cmd run test:e2e -- tests/closet.spec.ts tests/journey.spec.ts --workers=4 (26 no Chrome e WebKit). Conferidos no Brave com o build local os dois enquadramentos, a troca de roupa e a saída para o apartamento. O Vite mantém o aviso sobre o tamanho do módulo 3D do presente. Sem celular físico ou publicação. Aguardando aceite da integração e referências do próximo ambiente.
+
+# 4º andar · teste da casinha lilás com a Polly
+
+## Revisão do encaixe e letreiro · 29/12/2026
+
+Na prévia da casinha, mangas articuladas em duas camadas SVG acompanham os braços até as barras e os punhos. A instrução e os pensamentos usam o mesmo letreiro com texto dimensionado por linha. Três combinações no celular e jaqueta no desktop. Passaram typecheck, lint, build, 50 testes unitários e os 10 casos de npm.cmd run test:e2e -- tests/boutique.spec.ts --grep Casinha. Aguardando aprovação visual. Sem integração no site principal.
+
+29/12/2026 · A pedido do responsável, a prévia interativa usa a Polly do estudo C com roupa branca e desfoque leve no quarto. A casinha, a mesa e os controles ficam em foco. Sem novos créditos. Início · Toque simulado · Desktop.
+
+A prévia compartilha comandos com D2 em provador.js e usa encaixes próprios em casinha.js. Descer demonstra o clipe até o terceiro andar e permite voltar. Mantido o site principal. Aguardar aceite antes de integrar.
+
+Passaram typecheck, lint, build, 50 testes unitários e 20 testes das duas prévias no Chrome e WebKit com npm.cmd run test:e2e -- tests/boutique.spec.ts. Toque, rotação, limpeza e início do vídeo conferidos no Chrome por emulação. Sem aparelho físico.
+
+# 4º andar · teste interativo da Polly 3D
+
+29/12/2026 · Casinha C com fundo desfocado e boneca original · PNG 1920x819, 1983623 bytes. Uma geração autorizada com ImageGen a partir de C-Polly.png. Estudo estático para aprovação, sem alteração da prévia D2.
+
+29/12/2026 · [Casinha C com Polly 3D e roupa branca](closet/revisao/C-Polly.png) · PNG 1921x819, 2043390 bytes. Uma geração autorizada com ImageGen a partir de C e D2. Estudo estático para aprovação, sem alteração da prévia D2.
+
+29/12/2026 · D2 escolhida para teste local. Celular e desktop. O estudo em docs/closet/revisao usa o PNG aprovado, recortes SVG em tempo de execução e seis peças com regiões de encaixe. A roupa superior fica acima da inferior. Arrastar, devolver por toque, trocar, limpar e vestir pelo teclado disponíveis. Descer demonstra o vídeo para o 3º andar em diálogo. A versão principal continua intacta.
+
+Passaram typecheck, lint, build, 50 testes unitários e 10 casos de npm.cmd run test:e2e -- tests/boutique.spec.ts no Chrome e WebKit em cinco tamanhos. Toque simulado no Chrome com rotação e limpeza. Sem celular físico. A arte é plana com aparência 3D. Conferir especialmente mangas e cintura antes de aprovar a integração. Sem novas gerações.
+
+# 4º andar · Boutique Pop
+
+29/12/2026 · O responsável escolheu D como base e pediu a Polly a partir das duas referências fornecidas. Duas gerações autorizadas e utilizadas. D1 e D2 conferidas em PNG e no servidor local. Aguardando escolha antes do teste interativo.
+
+## Primeira rodada do closet
+
+29/12/2026 · Integração das cinco descidas aprovada pelo responsável. Quatro gerações autorizadas e usadas no gerador integrado para os mockups do closet. Conferidos os quatro PNG e os links locais. Aguardar escolha antes de produzir camadas e teste interativo. Sem mudanças no site nesta revisão.
+
+# Escada · cinco descidas integradas para avaliação
+
+29/12/2026 · O responsável aprovou o estudo de 5 segundos para todas as chegadas. A chave gira, a maçaneta baixa e o vão se fecha em preto antes da revelação do andar. Em `src/main.tsx` e `src/scene.css`, o vídeo roda a 1× e a revelação leva 520 ms ou 120 ms com movimento reduzido. As dez versões MP4 têm 150 quadros a 30 fps, de 1.291.929 a 1.889.014 bytes. A alternativa WebP dura 4.999 ms. Consulte o README para reprodução local.
+
+- Passaram `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd test` (50) e `npm.cmd run build`. O Vite alerta sobre o módulo do presente de 626 kB.
+- `npm.cmd run test:e2e -- tests/poc.spec.ts` passou em 22 casos nas cinco resoluções previstas. `npm.cmd run test:e2e -- tests/journey.spec.ts` passou em quatro jornadas no Chrome e WebKit, com 390×844 e 1366×768. O WebKit local usou WebP animado. Sem testes em celular físico.
+- Brave instalado, primeira descida em janela de [390×844](escada-porta/brave-390-porta.jpg) e [1366×768](escada-porta/brave-1366-porta.jpg). MP4 conferido durante a abertura e chegada ao closet após o preto.
+
+Aceite da integração e referências do closet recebidos. Manter o mínimo de quatro imagens antes de cada teste interativo. O aceite do térreo e a personalização continuam pendentes. Sem publicação desta revisão.
+
 # Etapa 7 — Térreo integrado
 
 28/12/2026 · Estudo 2 aprovado e implementação autorizada. Aguardando aceite da etapa. A [jornada](http://127.0.0.1:5173/) com npm.cmd run dev termina na carta. [Chegada](terreo/integrado-chegada-390.png) · [Abertura](terreo/integrado-abertura-390.png) · [Carta no desktop](terreo/integrado-carta-1366.png) · [Revisitação](terreo/integrado-menu-390.png).
@@ -60,11 +114,11 @@ npm.cmd run typecheck, lint, test (40 testes) e build passaram. Aviso de tamanho
 
 # Etapa 4 — Jogo integrado ao 3º andar
 
-26/12/2026 · A composição A3 e a implementação foram autorizadas. [Jornada](http://127.0.0.1:5173/) e [prévia independente](http://127.0.0.1:5173/docs/apartamento/index.html) com npm.cmd run dev. A prévia isolada mantém o placar apenas enquanto a página está aberta. A jornada usa paraela:placar:v1 no localStorage, com alternativa em memória. O reinício geral da Etapa 7 deverá remover também essa chave. A foto fornecida está em WebP para avaliação local. Antes da publicação, confirmar permissão de uso ou substituir por arte original. Nenhuma publicação, dependência ou geração adicional.
+26/12/2026 · A composição A3 e a implementação foram autorizadas. [Jornada](http://127.0.0.1:5173/) e prévia independente com npm.cmd run dev. A prévia isolada mantém o placar apenas enquanto a página está aberta. A jornada usa paraela:placar:v1 no localStorage, com alternativa em memória. O reinício geral da Etapa 7 deverá remover também essa chave. A foto fornecida está em WebP para avaliação local. Antes da publicação, confirmar permissão de uso ou substituir por arte original. Nenhuma publicação, dependência ou geração adicional.
 
 Arquivos principais em src/main.tsx, src/scenes/NerdApartment e src/config/game-responses.ts. Convite e comentários provisórios para a Etapa 8. Cada carta bloqueia as escolhas até a revelação. Uma saída antes da revelação cancela a rodada. A jogada rival tem cinco intervalos iguais e independentes. O resultado explica a regra e permite repetir. A escada segue para o 2º andar sem exigir vitória.
 
-Capturas no Brave do build local em [celular](apartamento/jogo-390.png) e [desktop](apartamento/jogo-1366.png), com [resultado no celular](apartamento/resultado-390.png) e [resultado no desktop](apartamento/resultado-1366.png). Testados três jogos em cada formato, vídeos de entrada e saída, recarga e retorno simulado. Sem Safari ou celular físico.
+Capturas no Brave do build local em celular e desktop, com resultado no celular e resultado no desktop. Testados três jogos em cada formato, vídeos de entrada e saída, recarga e retorno simulado. Sem Safari ou celular físico.
 
 npm.cmd run typecheck, lint, test e build passaram, 40 testes unitários incluindo as 25 combinações. Permanece o aviso do módulo 3D do presente acima de 500 kB. npm.cmd run test:e2e -- --workers=4 passou em 65 de 66 casos na primeira execução. Corrigido o foco após recarga no WebKit. Nova execução com tests/apartment.spec.ts e tests/journey.spec.ts passou em 18 de 18, inclusive o caso anterior. Chrome e WebKit Windows em 360×800, 390×844, 430×932, 1366×768, 1920×1080 e jogo em 800×360.
 
@@ -72,7 +126,7 @@ Etapa 4 aprovada.
 
 # Etapa 4 — A3 em revisão
 
-A pedido do responsável, o estudo agora usa a foto anexa como fundo temporário com a mesa central entre as mãos. [Abrir a prévia](http://127.0.0.1:5173/docs/apartamento/index.html) com npm.cmd run dev. Capturas em [390×844](apartamento/sala-gesto-390.png) e [1366×768](apartamento/sala-gesto-1366.png). Sem novas gerações, publicação ou alterações na jornada. A arte final e a lógica da partida continuam pendentes de aprovação visual.
+A pedido do responsável, o estudo agora usa a foto anexa como fundo temporário com a mesa central entre as mãos. Abrir a prévia com npm.cmd run dev. Capturas em 390×844 e 1366×768. Sem novas gerações, publicação ou alterações na jornada. A arte final e a lógica da partida continuam pendentes de aprovação visual.
 
 Playwright local em Chrome e WebKit para Windows nas cinco resoluções previstas. Verificados carregamento da foto, cinco gestos, Lagarto dos dois lados, toque simulado, teclado, movimento reduzido, diálogo e ausência de rolagem. Sem aparelho físico.
 
@@ -80,11 +134,11 @@ Playwright local em Chrome e WebKit para Windows nas cinco resoluções prevista
 
 ## Revisão A2.1 — Lagarto
 
-26/12/2026 · O gesto foi redesenhado de perfil em docs/apartamento/estudo.js conforme a captura enviada, com quatro dedos juntos e polegar recolhido. [Esquerda no celular](apartamento/lagarto-390-3.png) e [direita no desktop](apartamento/lagarto-1366-2.png). Playwright confirmou a sequência Tesoura → Lagarto → Pedra, a troca de lado e a saída da pose em Chrome e WebKit nas cinco resoluções. Sem créditos adicionais. Aguardando aprovação visual.
+26/12/2026 · O gesto foi redesenhado de perfil em docs/apartamento/estudo.js conforme a captura enviada, com quatro dedos juntos e polegar recolhido. Esquerda no celular e direita no desktop. Playwright confirmou a sequência Tesoura → Lagarto → Pedra, a troca de lado e a saída da pose em Chrome e WebKit nas cinco resoluções. Sem créditos adicionais. Aguardando aprovação visual.
 
 26/12/2026 · A1 recusado. O responsável dispensou a representação do autor e solicitou duas mãos animadas na seleção das cartas. A2 substitui a aprovação do retrato pela aprovação das mãos e da sala. Não foram usados novos créditos. A jornada principal permanece na Etapa 3 aprovada.
 
-[Prévia local](http://127.0.0.1:5173/docs/apartamento/index.html) com npm.cmd run dev. [Celular](apartamento/gesto-390.png) e [desktop](apartamento/gesto-1366.png). Arquivos em docs/apartamento/index.html, estudo.js, sala.js e estudo.css. A prévia usa pares fixos e placar ilustrativo. A arte final sem personagem e as regras do jogo aguardam aprovação.
+Prévia local com npm.cmd run dev. Celular e desktop. Arquivos em docs/apartamento/index.html, estudo.js, sala.js e estudo.css. A prévia usa pares fixos e placar ilustrativo. A arte final sem personagem e as regras do jogo aguardam aprovação.
 
 Playwright local em Chrome e WebKit para Windows, 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Conferidos cinco gestos por toque simulado e teclado, revelação, movimento reduzido, áreas dos controles, ausência de rolagem e diálogo de saída. Sem teste físico ou Safari real.
 
@@ -92,13 +146,13 @@ Playwright local em Chrome e WebKit para Windows, 360×800, 390×844, 430×932, 
 
 26/12/2026 · O responsável autorizou até duas gerações para o apartamento, com créditos do plano e sem cobrança extra. Utilizadas as duas. Pediu a roupa de 1330-1539787445.webp como referência, com o raio do Flash preservado. A solicitação altera a orientação anterior de evitar logotipos especificamente para a estampa desta camiseta no estudo. O rosto é fictício e provisório. A vista da janela e a caneca remetem ao Rio de Janeiro por escolha visual do estudo, sem atribuição pessoal.
 
-[Prévia local](http://127.0.0.1:5173/docs/apartamento/estudo-1.html) após npm.cmd run dev. [Celular](apartamento/preview-390.png) e [desktop](apartamento/preview-1366.png). Controles de seleção e diálogo de saída demonstrativos. A partida, a animação das mãos e o placar funcional aguardam aprovação do cenário e do adversário. Nenhuma alteração na jornada, instalação ou publicação.
+Prévia local após npm.cmd run dev. Celular e desktop. Controles de seleção e diálogo de saída demonstrativos. A partida, a animação das mãos e o placar funcional aguardam aprovação do cenário e do adversário. Nenhuma alteração na jornada, instalação ou publicação.
 
 Playwright local em Chrome e WebKit para Windows, 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Verificados carregamento, ausência de rolagem, área de toque, seleção única por toque simulado e teclado, abertura e fechamento do diálogo. Sem teste físico ou Safari real.
 
 # Etapa 4 — Conceito do apartamento nerd
 
-26/12/2026 · Etapa 3 aprovada e início da Etapa 4 autorizado. [Proposta de composição](apartamento/CONCEITO.md). O ambiente e a representação do adversário aguardam aprovação específica. A jornada continua na versão aprovada do closet.
+26/12/2026 · Etapa 3 aprovada e início da Etapa 4 autorizado. Proposta de composição. O ambiente e a representação do adversário aguardam aprovação específica. A jornada continua na versão aprovada do closet.
 
 # Etapa 3 — Closet integrado ao 4º andar
 
@@ -106,7 +160,7 @@ Playwright local em Chrome e WebKit para Windows, 360×800, 390×844, 430×932, 
 
 Implementação em src/main.tsx, src/scenes/Dollhouse/Closet.tsx, wardrobe.ts, fitted-tops.ts, closet.css e src/config/doll-clothes.ts. As imagens em public/assets/dollhouse somam 241.586 bytes, carregadas a partir da primeira descida. Sem dependências novas ou gerações adicionais. Pensamentos provisórios para personalização na Etapa 8.
 
-Capturas da jornada no Brave em [390×844](closet/andar-390.png) e [1366×768](closet/andar-1366.png), com [conjunto no celular](closet/look-390.png) e [conjunto no desktop](closet/look-1366.png). Verificados ambos os vídeos do trecho terraço → 4º → 3º com arraste por mouse. Testes automatizados em Chrome e WebKit para Windows com 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Toque simulado em Chrome. Sem Safari real ou aparelho físico.
+Capturas da jornada no Brave em 390×844 e 1366×768, com conjunto no celular e conjunto no desktop. Verificados ambos os vídeos do trecho terraço → 4º → 3º com arraste por mouse. Testes automatizados em Chrome e WebKit para Windows com 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Toque simulado em Chrome. Sem Safari real ou aparelho físico.
 
 npm.cmd run typecheck, lint, test e build passaram. 12 testes unitários. Aviso existente do Vite sobre o tamanho do módulo 3D do presente. npm.cmd run test:e2e -- --workers=4 concluiu 52 testes com sucesso em 2,8 min. O build local no Chrome foi conferido com teclado, inclusive após ajustar o foco da jaqueta. A introdução não requisitou as imagens do closet. Etapa 3 aprovada em 26/12/2026.
 
@@ -114,13 +168,13 @@ npm.cmd run typecheck, lint, test e build passaram. 12 testes unitários. Aviso 
 
 26/12/2026 · O responsável recusou o encaixe da blusa de babados e da camiseta de estrela. As duas peças agora mantêm a representação original no gancho e têm desenhos SVG próprios para o corpo, com decote aberto, mangas inclinadas e barra sobre o cós. A pedido do responsável, todas as peças superiores usam a camada 2 e as inferiores usam a camada 1. A jaqueta, as saias e o short mantêm sua arte. Sem consumo de créditos. A revisão continua separada da jornada.
 
-[Experimentar no navegador](http://127.0.0.1:5173/docs/closet/index.html) com npm.cmd run dev. [Detalhe dos seis encaixes no Brave](closet/blusas.png). [Galeria completa atualizada](closet/combinacoes.png).
+Experimentar no navegador com npm.cmd run dev. Detalhe dos seis encaixes no Brave. Galeria completa atualizada.
 
 Arquivos principais em src/scenes/Dollhouse/fitted-tops.ts, src/scenes/Dollhouse/fit-review.ts, src/config/doll-clothes.ts e docs/closet/fit.css. tests/closet.spec.ts verifica a troca entre as versões de gancho e corpo. Conferência no Brave em retrato e paisagem. Após a inversão das camadas, npm.cmd run test:e2e -- tests/closet.spec.ts --workers=4 passou nos 20 casos, com verificação da ordem nas nove combinações. Os 50 testes de navegador passaram com npm.cmd run test:e2e -- --workers=4. Sem teste em aparelho físico. npm.cmd run typecheck, lint, test e build passaram, com 12 testes unitários e o aviso existente de tamanho do módulo do presente.
 
 # Etapa 3 — Seis peças em revisão
 
-26/12/2026 · O responsável aprovou a jaqueta e pediu uma revisão única para as cinco roupas restantes. [Abrir o closet](http://127.0.0.1:5173/docs/closet/index.html) com npm.cmd run dev. A prévia continua separada da jornada até o aceite das peças. O botão de escada explica a saída. Pensamentos provisórios.
+26/12/2026 · O responsável aprovou a jaqueta e pediu uma revisão única para as cinco roupas restantes. Abrir o closet com npm.cmd run dev. A prévia continua separada da jornada até o aceite das peças. O botão de escada explica a saída. Pensamentos provisórios.
 
 As peças usam a arte C2/E1 já disponível, sem novas gerações ou instalações. O navegador mostra cinco regiões da prancha com contornos transparentes e desenha os ganchos livres em CSS. A jaqueta mantém seu PNG. src/config/doll-clothes.ts reúne posições, contornos, alvos, camadas e mensagens. src/scenes/Dollhouse/fit-review.ts gerencia o arraste e as trocas. docs/closet/index.html e fit.css apresentam a cena.
 
@@ -128,18 +182,18 @@ Arraste blusas ao tronco e partes inferiores ao quadril. Cada encaixe devolve a 
 
 | Amostra no Brave | 390×844 | 1366×768 |
 | --- | --- | --- |
-| Seis roupas nos ganchos | [Celular](closet/conjunto390.png) | [Desktop](closet/conjunto1366.png) |
-| Blusa turquesa e saia lilás | [Celular](closet/ruffles390.png) | [Desktop](closet/ruffles1366.png) |
-| Camiseta amarela e short azul | [Celular](closet/star390.png) | [Desktop](closet/star1366.png) |
-| Jaqueta e saia rosa | [Celular](closet/jacket390.png) | [Desktop](closet/jacket1366.png) |
+| Seis roupas nos ganchos | Celular | Desktop |
+| Blusa turquesa e saia lilás | Celular | Desktop |
+| Camiseta amarela e short azul | Celular | Desktop |
+| Jaqueta e saia rosa | Celular | Desktop |
 
-npm.cmd run typecheck, lint, test e build aprovados. 12 testes unitários. Aviso já conhecido do módulo 3D do presente. [Comparar os nove conjuntos](closet/combinacoes.png). Os 50 testes de navegador passaram com npm.cmd run test:e2e -- --workers=4. As nove combinações foram conferidas no Brave com mouse e animação habilitada. Testes de closet em Chrome e WebKit para Windows nas dimensões 360×800, 390×844, 430×932, 1366×768 e 1920×1080, com toque simulado no Chrome em retrato. Sem validação física ou Safari real.
+npm.cmd run typecheck, lint, test e build aprovados. 12 testes unitários. Aviso já conhecido do módulo 3D do presente. Comparar os nove conjuntos. Os 50 testes de navegador passaram com npm.cmd run test:e2e -- --workers=4. As nove combinações foram conferidas no Brave com mouse e animação habilitada. Testes de closet em Chrome e WebKit para Windows nas dimensões 360×800, 390×844, 430×932, 1366×768 e 1920×1080, com toque simulado no Chrome em retrato. Sem validação física ou Safari real.
 
 # Etapa 3 — Teste da jaqueta rosa
 
 26/12/2026 · O responsável aprovou o segundo conceito do armário dobrável e autorizou até duas novas gerações para o encaixe. As duas foram usadas. Encaixe aprovado. Neste primeiro teste as outras cinco roupas eram estáticas.
 
-[Experimentar no servidor local](http://127.0.0.1:5173/docs/closet/index.html) após npm.cmd run dev. Capturas no Brave em [retrato antes](closet/antes390.png) e [depois](closet/depois390.png), [paisagem antes](closet/antes1366.png) e [depois](closet/depois1366.png).
+Experimentar no servidor local após npm.cmd run dev. Capturas no Brave em retrato antes e depois, paisagem antes e depois.
 
 A prévia usa docs/closet/index.html e fit.css, src/scenes/Dollhouse/fit-review.ts e src/config/doll-clothes.ts. A camada transparente usa posições independentes por orientação e reforço nas mangas para cobrir a camiseta. Arrastar pelo mouse ou toque e soltar no tronco. Fora dele a peça retorna ao gancho. Pelo teclado, focar a peça, pressionar Enter, seta direita e Enter. A seta circular permite repetir. Pensamento provisório. A escada abre apenas a explicação da prévia. Jornada principal preservada.
 
@@ -147,13 +201,13 @@ Verificações com npm.cmd run typecheck, lint, test e build aprovadas. 12 teste
 
 ## Segundo estudo — armário dobrável
 
-26/12/2026 · Primeiro mockup recusado. O responsável enviou duas referências e solicitou uma nova geração. Uma única prancha reúne retrato e paisagem em docs/closet/closet-v2.png. [Estudo aprovado](closet/estudo-2.html). Armário roxo articulado com gaveta rosa e interior ilustrado. Miniboneca frontal e roupas de plástico moldado. Na porta esquerda ficam a blusa turquesa, a camiseta amarela e a jaqueta rosa. Na direita ficam a saia lilás, o short azul e a saia rosa.
+26/12/2026 · Primeiro mockup recusado. O responsável enviou duas referências e solicitou uma nova geração. Uma única prancha reúne retrato e paisagem em docs/closet/closet-v2.png. Estudo aprovado. Armário roxo articulado com gaveta rosa e interior ilustrado. Miniboneca frontal e roupas de plástico moldado. Na porta esquerda ficam a blusa turquesa, a camiseta amarela e a jaqueta rosa. Na direita ficam a saia lilás, o short azul e a saia rosa.
 
 Playwright local, Chrome e WebKit Windows, cinco resoluções por navegador. Verificados carregamento, ausência de rolagem, balão, teclado e controle de revisão. O limite externo da porta direita aparece cortado em retrato, com as seis peças visíveis. Estudo aprovado para o teste de encaixe.
 
 ## Closet de margaridas — estudo anterior recusado
 
-Usadas as duas gerações autorizadas para o primeiro estudo. [Estudo arquivado](closet/estudo-1.html). Os controles são de revisão. As imagens são estudos planos, fora do build.
+Usadas as duas gerações autorizadas para o primeiro estudo. Estudo arquivado. Os controles são de revisão. As imagens são estudos planos, fora do build.
 
 - Câmera frontal, armário de brinquedo amarelo manteiga, nicho verde sálvia, pedestal rosa, margaridas e cerejas em relevo. Na versão móvel, duas fileiras ao alcance dos polegares. Na horizontal, blusas à esquerda e partes inferiores à direita.
 - Peças provisórias — camiseta listrada, cardigã lilás, blusa bordada, short jeans, saia xadrez rosa e saia plissada verde. Duas categorias independentes, uma peça de cada por vez. Na implementação, substituir apenas a peça da mesma categoria. O balão será automático ao encaixar. A escada permitirá descer diretamente.
@@ -354,3 +408,35 @@ Sem preview, benchmark, build ou testes de aplicação nesta etapa. Se a descida
 
 
 
+
+## 29/12/2026 — Revisão do 3º andar · aguardando aprovação visual
+
+Após o closet, o responsável pediu nova MD3 na sala A4 e confirmou “(tira print)” abaixo da aposta e a escolha entre descer e seguir jogando. Galeria estática com 7 cenas em desktop e celular. A propõe papel e carimbo, B propõe lousa e giz. As duas usam stickers enviados. Proposta de regra para aprovação — duas vitórias encerram a aposta, empates contam apenas no acumulado, jogo livre preserva o placar. Prever animação simultânea das duas mãos em cada rodada, inclusive no jogo livre.
+
+Conferência visual com Chrome via Playwright em 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Capturas em 390 e 1366. Galeria via npm run dev em /docs/apartamento/md3/ com 14 imagens carregadas. Apenas documentação, sem alterações no jogo ou testes de interação. Aguardar escolha antes do protótipo.
+
+## Revisão da MD3 — papel escolhido
+
+O responsável escolheu papel, pediu mãos originais sem nomes embaixo, contrato formal sem aviso e correção do recorte do L. Galeria revisada com 5 cenas em duas larguras. Conferidas as 10 imagens no Chrome e os limites das telas nas cinco dimensões previstas. Aguardar aprovação antes do teste interativo, que deverá ajustar a animação dos punhos e dedos em todas as rodadas sem alterar os desenhos.
+
+## MD3 — teste interativo isolado, aguardando aprovação para integrar
+
+Mockups em papel aprovados pelo responsável. Com npm run dev, abrir /docs/apartamento/md3/teste.html. Entrada em src/scenes/NerdApartment/preview.tsx, estilo em preview.css, regras em series.ts e textos em src/config/md3.ts. Reutiliza hand.ts e game.ts. Os dois punhos fazem três movimentos, revelam os gestos após 1080 ms e assentam em 310 ms. A preferência por movimento reduzido elimina a contagem animada. A primeira pessoa a vencer duas rodadas encerra a aposta. Placar da prévia em sessionStorage independente do site. Descer reproduz o vídeo do 2º andar e encerra a demonstração com retorno ou reinício. O jogo principal permanece inalterado.
+
+npm run typecheck, npm run lint, npm run build e npm test passaram (52 testes). Build do site com aviso de tamanho de chunk, prévia servida separadamente pelo Vite. Playwright local em Chrome e WebKit (360×800, 390×844, 430×932, 1366×768 e 1920×1080) validou toque ou mouse, bloqueio de clique repetido, animações, empates, vitória, derrota, recarga e jogo livre com adversário controlado para repetir os cenários. Descida em Chrome e fluxo por teclado em Chrome. Sem teste físico ou Safari real. Aguardando aceite do teste.
+
+## MD3 — correção da sequência na prévia
+
+Após relato de cortes, a preferência de movimento reduzido mantém o ciclo de três batidas (1,2 s), a revelação e a acomodação dos punhos (330 ms), o papel e o sticker, com menor deslocamento. A revelação aguarda as duas animações terminarem. Substitui o comportamento de pular a contagem descrito acima. Sem alteração no sistema ou no andar integrado. Aguardando revisão.
+
+tests/md3-preview.spec.ts passou no Brave, Chrome e WebKit com movimento reduzido emulado. Fluxos em cinco resoluções repetidos no Chrome e WebKit. Lint, build com TypeScript e 52 testes unitários passaram. Nenhum asset novo.
+
+## Sala A4 — dois estudos estáticos no Blender
+
+A pedido do responsável, apenas duas propostas de mãos com toon shading. Comparação em /docs/apartamento/maos/ com Tesoura e Spock. A usa quatro tons e linha fina. B usa três tons, proporções mais largas e linha marcada. PNGs renderizados no Blender local e conferidos em composição sobre a sala. Poses estáticas sem rig. Aguardar escolha antes de animar. Prévia e jogo preservados.
+
+## Sala A4 — última prévia 2D integrada
+
+O responsável descartou ambas as propostas 3D e autorizou integrar a prévia 2D corrigida. Apartment.tsx e apartment.css são compartilhados entre a prévia e o site. main.tsx usa series.ts para persistir MD3 e placar em paraela:placar:v1. Quem tinha pontuação antiga inicia a MD3 com o acumulado preservado. A prévia continua isolada em sessionStorage. Sair do resultado leva ao tarot e libera jogo livre no retorno. Reiniciar a experiência apaga a série.
+
+npm run typecheck, npm run lint, npm run build (aviso de chunk acima de 500 kB) e npm test (52) passaram. Playwright local via Vite em localhost:5173 com 16 casos da Sala A4 em Chrome e WebKit, 2 jornadas completas no Chrome (390×844 e 1366×768), revisitação e reinício em 360×800. Conferida também a saída do resultado ao tarot no Chrome. Sem teste em celular físico. Aguardando aprovação do 3º andar.

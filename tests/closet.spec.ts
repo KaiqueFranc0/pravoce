@@ -12,7 +12,7 @@ async function openFloor(page:Page) {
 }
 
 test('Falha do armário não impede descer', async ({page}) => {
-  await page.route('**/dollhouse/closet.webp',route => route.abort())
+  await page.route('**/dollhouse/casinha.webp',route => route.abort())
   await openFloor(page)
   await expect(page.getByRole('alert')).toBeVisible()
   await page.getByRole('button',{name:'Descer a escada'}).click()
@@ -29,7 +29,7 @@ for (const [width, height] of [[360,800],[390,844],[430,932],[1366,768],[1920,10
     const box = (await jacket.boundingBox())!
     const stage = (await page.locator('.stage').boundingBox())!
     const x = stage.x + stage.width * (width < height ? .528 : .495)
-    const y = stage.y + stage.height * (width < height ? .45 : .32)
+    const y = stage.y + stage.height * (width < height ? .52 : .48)
     const sx = box.x + box.width / 2
     const sy = box.y + box.height / 2
     await jacket.click()
@@ -77,8 +77,8 @@ for (const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,108
     const stage = (await page.locator('.stage').boundingBox())!
     const mobile = width < height
     const x = stage.x + stage.width * (mobile ? .527 : .496)
-    const chest = stage.y + stage.height * (mobile ? .45 : .32)
-    const waist = stage.y + stage.height * (mobile ? .5 : .416)
+    const chest = stage.y + stage.height * (mobile ? .52 : .48)
+    const waist = stage.y + stage.height * (mobile ? .56 : .54)
     const touch = mobile && browserName==='chromium' ? await page.context().newCDPSession(page) : null
     if (touch) await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true})
     async function wear(id:string,y:number) {
@@ -98,16 +98,13 @@ for (const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,108
       }
     }
     const dressed = page.locator('.garment[aria-pressed=true]')
-    await wear('shorts',chest)
+    await wear('shorts',stage.y+stage.height*.37)
     await expect(dressed).toHaveCount(0)
     for(const top of ['star','jacket','ruffles']) {
       await wear(top,chest)
-      const fitted = page.locator('.fitted-top:visible')
-      await expect(fitted).toHaveCount(top === 'jacket' ? 0 : 1)
-      if (top !== 'jacket') {
-        await expect(page.locator('#'+top+' span')).toBeHidden()
-        await expect(page.locator('#'+top+' svg')).toBeVisible()
-      }
+      const fitted = page.locator('#outfit .fabric[data-piece="'+top+'"]')
+      await expect(fitted).toBeVisible()
+      await expect(fitted.locator(':scope > g[transform]')).toHaveCount(2)
       for(const bottom of ['lilac','pink','shorts']) {
         await wear(bottom,waist)
         await expect(dressed).toHaveCount(2)
@@ -117,6 +114,10 @@ for (const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,108
           [upper, lower].map(id => Number(getComputedStyle(document.getElementById(id)!).zIndex)),
           [top, bottom])
         expect(upperLayer).toBeGreaterThan(lowerLayer)
+        await expect(page.locator('#outfit .fabric:last-child')).toHaveAttribute('data-piece',top)
+        if (browserName==='chromium' && bottom==='shorts' && (width===390 || width===1366)) {
+          await page.screenshot({path:'.local/preview/closet-integrado-'+width+'-'+top+'.jpg',quality:95})
+        }
       }
     }
     await page.locator('#thought').click()

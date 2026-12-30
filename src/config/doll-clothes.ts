@@ -1,57 +1,49 @@
-type Rect = readonly [number,number,number,number]
-type Panel = { hook: Rect, fit: Rect, target: Rect }
+// Posições na prancha aprovada de 1921 × 819. Pensamentos provisórios.
+export type Rect = readonly [number,number,number,number]
 export type Garment = {
-  id: string, name: string, category: 'top' | 'bottom', layer: number,
-  thought: string, portrait: Panel, landscape: Panel,
-  sprite?: { box: Rect, outline: string }
+  id:string, name:string, category:'top'|'bottom', layer:number, thought:string,
+  src:Rect, small:Rect, fit:Rect, path:string, i:number
 }
 
-// Coordenadas em pixels dos painéis de 464×838 e 1407×838.
-// Os contornos seguem a arte original de 1876×838. Pensamentos PLACEHOLDER.
-const upper = [203,330,84,82] as const
-const torso = [620,199,155,125] as const
-const lower = [206,392,78,66] as const
-const hips = [633,302,129,101] as const
-export const clothes: Garment[] = [
+export const targets:Record<Garment['category'],Rect> = {
+  top:[1078,318,169,134], bottom:[1078,378,169,143]
+}
+
+export const clothes:Garment[] = [
   {
-    id:'ruffles', name:'Blusa turquesa', category:'top', layer:2,
+    i:0, id:'ruffles', name:'Blusa turquesa', category:'top', layer:2,
     thought:'Um babado só? Eu quis três!',
-    portrait:{hook:[37,336,70,63],fit:[217,349,54,59],target:upper},
-    landscape:{hook:[228,203,147,106],fit:[647,227,100,96],target:torso},
-    sprite:{box:[697,203,147,106],outline:'1,32 20,11 27,7 50,0 56,6 65,11 82,12 91,8 96,1 102,1 122,7 146,31 145,36 130,55 120,55 124,70 121,74 127,94 124,97 108,102 86,105 59,105 29,100 26,97 32,76 30,72 31,58 24,58 11,49 2,38'},
+    src:[788,223,149,85], small:[62,325,74,51], fit:[1112,360,101,73],
+    path:'M1 38 Q15 8 39 4 L55 1 C60 29 99 29 104 1 Q135 6 148 38 Q144 49 128 57 L119 53 L124 76 Q116 84 77 83 Q35 86 28 78 L34 53 L28 57 Q8 51 1 38Z',
   },
   {
-    id:'star', name:'Camiseta amarela', category:'top', layer:2,
-    thought:'A estrela da camiseta combina com a do cabelo!',
-    portrait:{hook:[38,427,69,71],fit:[217,349,54,59],target:upper},
-    landscape:{hook:[233,352,145,121],fit:[647,227,100,96],target:torso},
-    sprite:{box:[702,352,145,121],outline:'1,36 21,13 28,9 47,2 52,2 58,8 67,12 80,12 88,8 92,2 98,2 119,8 144,33 143,39 130,54 124,58 118,57 116,73 121,112 118,115 97,119 62,120 31,117 27,114 33,77 31,60 24,62 15,57 1,41'},
+    i:1, id:'star', name:'Camiseta amarela', category:'top', layer:2,
+    thought:'Hoje eu vou de estrela!',
+    src:[790,339,145,86], small:[60,401,76,54], fit:[1115,359,96,69],
+    path:'M1 36 L26 11 Q34 4 55 1 Q70 27 93 1 Q116 3 127 16 L144 34 Q136 51 122 57 L117 52 L121 79 C119 86 29 86 25 80 L29 52 L23 58 Q9 53 1 36Z',
   },
   {
-    id:'jacket', name:'Jaqueta rosa', category:'top', layer:2,
+    i:2, id:'jacket', name:'Jaqueta rosa', category:'top', layer:2,
     thought:'Essa jaqueta é a minha cara!',
-    portrait:{hook:[28,513,90,99],fit:[201,338,87,87],target:[203,330,84,97]},
-    landscape:{hook:[206,500,200,157],fit:[615,205,165,142],target:[620,199,155,150]},
+    src:[774,444,170,97], small:[51,479,94,62], fit:[1095,356,134,80],
+    path:'M1 86 Q9 44 30 21 L42 14 Q57 1 70 1 L70 15 L88 46 L102 16 L101 1 Q115 2 128 14 L139 19 Q154 31 169 79 L155 92 L140 92 L136 85 L136 91 Q112 97 90 94 L86 79 L82 95 L36 92 L34 83 L29 96 Q9 97 1 86Z',
   },
   {
-    id:'lilac', name:'Saia lilás', category:'bottom', layer:1,
+    i:3, id:'lilac', name:'Saia lilás', category:'bottom', layer:1,
     thought:'Essa saia pede uma voltinha!',
-    portrait:{hook:[383,338,73,58],fit:[210,400,69,44],target:lower},
-    landscape:{hook:[1023,207,166,103],fit:[638,308,119,74],target:hips},
-    sprite:{box:[1492,207,166,103],outline:'0,85 34,18 38,3 42,1 71,1 72,5 95,5 97,1 128,1 132,4 136,19 165,87 164,90 142,97 110,101 76,102 39,100 13,95 1,89'},
+    src:[1394,232,159,88], small:[297,327,78,54], fit:[1104,418,119,65],
+    path:'M1 70 L28 20 L34 2 Q78 8 123 1 L130 18 L158 69 Q113 102 1 74Z',
   },
   {
-    id:'shorts', name:'Short azul', category:'bottom', layer:1,
+    i:4, id:'shorts', name:'Short azul', category:'bottom', layer:1,
     thought:'Tem bolsos! Agora só falta uma aventura.',
-    portrait:{hook:[386,436,68,63],fit:[221,401,47,36],target:lower},
-    landscape:{hook:[1033,359,149,110],fit:[654,309,87,61],target:hips},
-    sprite:{box:[1502,359,149,110],outline:'1,95 8,53 19,20 23,5 28,2 59,1 62,8 85,8 87,2 120,4 125,6 129,22 140,57 148,95 144,99 119,105 80,109 75,107 73,96 71,106 67,109 38,106 6,99'},
+    src:[1404,355,146,78], small:[302,408,72,50], fit:[1121,418,85,47],
+    path:'M1 65 L20 3 Q70 8 123 2 L145 64 Q140 74 75 76 L71 60 L67 76 Q26 76 1 65Z',
   },
   {
-    id:'pink', name:'Saia rosa', category:'bottom', layer:1,
+    i:5, id:'pink', name:'Saia rosa', category:'bottom', layer:1,
     thought:'Com tantas pregas, até parada eu danço.',
-    portrait:{hook:[379,536,79,70],fit:[208,400,73,49],target:lower},
-    landscape:{hook:[1012,525,187,125],fit:[633,308,129,84],target:hips},
-    sprite:{box:[1481,525,187,125],outline:'0,98 45,20 49,5 54,2 80,1 82,10 105,10 107,1 136,3 141,6 144,23 186,99 185,104 171,111 156,115 151,119 130,123 115,122 108,124 74,124 65,121 45,120 30,116 25,112 8,107 1,102'},
+    src:[1398,458,160,94], small:[296,486,85,55], fit:[1105,418,117,65],
+    path:'M1 69 L32 17 L37 2 Q81 8 122 2 L126 17 L159 73 Q85 109 1 73Z',
   },
 ]

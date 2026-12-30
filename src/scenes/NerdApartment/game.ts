@@ -30,9 +30,3 @@ export function loadScore():Score {
   } catch { /* O placar em memória funciona com armazenamento bloqueado. */ }
   return {win:0,draw:0,loss:0}
 }
-
-export function record(score:Score, outcome:keyof Score):Score {
-  const next = {...score,[outcome]:score[outcome]+1}
-  try { localStorage.setItem(scoreKey,JSON.stringify(next)) } catch { /* Apenas memória. */ }
-  return next
-}

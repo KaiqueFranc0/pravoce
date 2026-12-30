@@ -1,5 +1,54 @@
 # Manifesto de recursos
 
+Na revisão integrada, os arquivos de execução atuais ficam em public/assets/dollhouse, public/assets/nerd-apartment e public/transitions. Os registros históricos abaixo incluem estudos e prévias retirados na limpeza. As mãos 2D são geradas por src/scenes/NerdApartment/hand.ts.
+
+## 4º andar · casinha integrada em 29/12/2026
+
+[Arte web](../public/assets/dollhouse/casinha.webp) · 1921×819, 325.884 bytes, WebP Q95 gerado localmente com FFmpeg a partir da [imagem C aprovada](closet/revisao/C-Polly.png). A boneca usa as referências fornecidas pelo responsável. A imagem reúne os dois enquadramentos. O SVG aplica o desfoque leve ao quarto e mantém o brinquedo em foco. Mangas, encaixes e letreiro em src/scenes/Dollhouse. A versão anterior do closet está no histórico do Git.
+
+Capturas do build local no Brave em docs/closet/revisao. Em 390×844, casa-390-inicio.jpg (103.499 bytes) e casa-390-look.jpg (101.620 bytes). Em 1366×768, casa-1366-inicio.jpg (256.900 bytes) e casa-1366-look.jpg (251.447 bytes).
+
+Casinha C v2 · 29/12/2026 · mangas.js usa vetores locais e recortes da arte aprovada. Capturas para avaliação em docs/closet/revisao, mangas-celular.jpg (1170×844, 242830 bytes) e mangas-desktop.jpg (1366×768, 254702 bytes).
+
+## Casinha C · prévia interativa de 29/12/2026
+
+Estudo para aprovação em docs/closet/revisao/casinha.html. Reutiliza C-Polly.png com filtro SVG de 3,2 unidades no fundo e recortes em tempo de execução. Capturas locais em 1366×768 e 390×844. casinha-1366-jacket.jpg (250922 bytes), casinha-inicio.jpg (126504 bytes), casinha-touch.jpg (123232 bytes).
+
+
+29/12/2026 · Casinha C com fundo desfocado e boneca original · PNG 1920x819, 1983623 bytes. Uma geração autorizada com ImageGen a partir de C-Polly.png. Estudo estático para aprovação, sem alteração da prévia D2.
+
+29/12/2026 · [Casinha C com Polly 3D e roupa branca](closet/revisao/C-Polly.png) · PNG 1921x819, 2043390 bytes. Uma geração autorizada com ImageGen a partir de C e D2. Estudo estático para aprovação, sem alteração da prévia D2.
+
+## Boutique Pop · teste D2 · 29/12/2026
+
+Estudo local em docs/closet/revisao com D2.png e camadas SVG de boutique.js. Capturas Playwright para aprovação em 1366×768 e 390×844, respectivamente. d2-1366-jacket.jpg (310122 bytes) e d2-390-shorts.jpg (128834 bytes).
+
+## Closet · Boutique Pop com Polly
+
+Versões e prompts · ImageGen integrado, estudo D e duas referências do responsável. Mockups estáticos de 1922×818 para aprovação. D1.png com 2.320.084 bytes e D2.png com 2.322.073 bytes.
+
+## Closet · revisão de 29/12/2026
+
+Estudos estáticos e prompts gerados com ImageGen integrado a partir das três referências do responsável. PNG originais, versão 1, fora do site, aguardando escolha.
+
+| Arquivo | Dimensões | Bytes |
+| --- | --- | ---: |
+| Maleta | 1923×818 | 2185354 |
+| Camarim | 1920×819 | 2312420 |
+| Casinha | 1922×818 | 2063264 |
+| Boutique | 1923×818 | 2309948 |
+
+## Escada e porta · estudo 3 · 29/12/2026
+
+Maquete de chegada ao quarto andar aprovada para as cinco descidas. Renderização local no Blender a partir de `tools/blender/build.py` e `gift.py`, com vão, ferragens, câmera e iluminação de `tools/blender/door.py`. A porta abre para um vão preto sem textura do andar. Sem novos recursos externos. Arquivos em `docs/escada-porta/`, fora da distribuição do site.
+
+| Arquivos | Formato | Tamanho em bytes |
+| --- | --- | ---: |
+| A a D.jpg, A-cel a D-cel.jpg e montagens quadros.jpg e quadros-cel.jpg | 1280×720, 540×1152, 1600×900 e 1440×778 | 496.893 no total |
+| brave-*.jpg · capturas locais de chave, porta e chegada | 390×844 e 1366×768 | 272.201 no total |
+| desktop.mp4 | H.264 1280×720, 150 quadros a 30 fps | 1.889.014 |
+| celular.mp4 | H.264 540×1152, 150 quadros a 30 fps | 1.377.553 |
+
 ## Etapa 7 — Térreo integrado
 
 Estudo 2 aprovado. Os seis arquivos de public/assets/ground-floor correspondem aos dois JPG do estudo 1 e aos MP4 e WebP do estudo 2, nas dimensões e tamanhos abaixo. Apenas a orientação em uso é requisitada. A versão animada em WebP cobre falhas de vídeo. A carta e as partículas são renderizadas pelo navegador em src/scenes/GroundFloor. Capturas integrado-*.png em docs/terreo para avaliação. Textos provisórios em src/config/birthday-letter.ts. Sem geração adicional.
@@ -75,26 +124,26 @@ As faces são da edição Rider-Waite-Smith Roses & Lilies de 1909, ilustrada po
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [sala.webp](../public/assets/nerd-apartment/sala.webp) | 3º andar | Fundo aprovado para avaliação local | Imagem enviada pelo responsável | FFmpeg WebP Q91, autorização para publicação não verificada | A4 | 1920×1080 | 569.998 | Integrado localmente |
 | [Mãos](../src/scenes/NerdApartment/hand.ts) e [cartas](../src/scenes/NerdApartment/icons.tsx) | 3º andar | Gestos e seleção | Vetores originais do estudo aprovado | Conversão local para TypeScript | A4 | 150×220 e 48×48 | Incluídos no JS | Integrados |
-| [sala-referencia.jpg](apartamento/sala-referencia.jpg) | Sala | Fundo da prévia | the-big-bang-theory-living-room.jpg enviado pelo responsável | Cópia local intacta para estudo, enquadramento no navegador. Direitos de publicação não verificados | A3 | 1920×1080 | 1.666.280 | Composição aprovada |
-| [estudo.css](apartamento/estudo.css) | Sala | Composição responsiva | CSS local | Estudo | A3 | Responsivo | 2.397 | Aprovado |
-| [estudo.js](apartamento/estudo.js) | Sala | Mãos e animações | SVG original, pose Lagarto conforme a captura enviada | Ensaio local | A2.1 / A3 | 150×220 por mão | 5.957 | Aprovado |
-| [sala.js](apartamento/sala.js) | Sala | Quadro e sofá | Canvas local | Fora da prévia atual | A2 | 1200×900 | 2.595 | Substituído |
-| [mobile.png](apartamento/mobile.png) | Sala | Composição retrato | ImageGen com a foto fornecida | Estudo interno com estampa de terceiros | A1 | 898×1752 | 2.308.666 | Recusado |
-| [desktop.png](apartamento/desktop.png) | Sala | Composição paisagem | ImageGen com estudo retrato e foto fornecida | Estudo interno com estampa de terceiros | A1 | 1672×941 | 2.436.728 | Recusado |
+| sala-referencia.jpg | Sala | Fundo da prévia | the-big-bang-theory-living-room.jpg enviado pelo responsável | Cópia local intacta para estudo, enquadramento no navegador. Direitos de publicação não verificados | A3 | 1920×1080 | 1.666.280 | Composição aprovada |
+| estudo.css | Sala | Composição responsiva | CSS local | Estudo | A3 | Responsivo | 2.397 | Aprovado |
+| estudo.js | Sala | Mãos e animações | SVG original, pose Lagarto conforme a captura enviada | Ensaio local | A2.1 / A3 | 150×220 por mão | 5.957 | Aprovado |
+| sala.js | Sala | Quadro e sofá | Canvas local | Fora da prévia atual | A2 | 1200×900 | 2.595 | Substituído |
+| mobile.png | Sala | Composição retrato | ImageGen com a foto fornecida | Estudo interno com estampa de terceiros | A1 | 898×1752 | 2.308.666 | Recusado |
+| desktop.png | Sala | Composição paisagem | ImageGen com estudo retrato e foto fornecida | Estudo interno com estampa de terceiros | A1 | 1672×941 | 2.436.728 | Recusado |
 
 ## Etapa 3 — Closet integrado
 
 | Arquivo | Cena | Finalidade | Origem | Licença e edição | Versão | Dimensões | Bytes | Aceite |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [closet.webp](../public/assets/dollhouse/closet.webp) | 4º andar | Armário, boneca e cinco peças nos ganchos | base.png aprovado | Conversão local FFmpeg WebP Q94 | E4 | 1876×838 | 194.898 | Integrado |
-| [jacket.webp](../public/assets/dollhouse/jacket.webp) | 4º andar | Jaqueta com transparência | jaqueta.png aprovada | Redução Lanczos e conversão local FFmpeg WebP Q93 | E4 | 572×440 | 46.688 | Integrado |
+| closet.webp | 4º andar | Armário, boneca e cinco peças nos ganchos | base.png aprovado | Conversão local FFmpeg WebP Q94 | E4 | 1876×838 | 194.898 | Integrado |
+| jacket.webp | 4º andar | Jaqueta com transparência | jaqueta.png aprovada | Redução Lanczos e conversão local FFmpeg WebP Q93 | E4 | 572×440 | 46.688 | Integrado |
 | [Blusas vestidas](../src/scenes/Dollhouse/fitted-tops.ts) | Closet | Versões para o corpo da blusa de babados e da camiseta de estrela | SVG original desenhado em código com base na boneca C2 | Uso local, sem novas gerações | E3 | 100×96 unidades, escaláveis | 4.557 | Aprovado |
 | [Contornos](../src/config/doll-clothes.ts) e [camadas CSS](../src/scenes/Dollhouse/closet.css) | Closet | Blusa turquesa, camiseta amarela, saia lilás, short azul e saia rosa | Regiões de closet.webp no navegador | Mesma origem E1, sem novos arquivos de imagem | E2 | 147×106, 145×121, 166×103, 149×110 e 187×125 | 0 bytes adicionais de imagens | Encaixe das duas blusas recusado e substituído em E3 |
-| [base.png](closet/base.png) | Closet | Armário e boneca sem jaqueta | ImageGen a partir de C2 | Estudo interno com gancho livre | E1 | 1876×838 | 1.870.640 | Aprovado |
-| [jaqueta.png](closet/jaqueta.png) | Closet | Peça transparente | ImageGen a partir de C2 | Estudo interno com ajuste de gola e mangas em CSS | E1 | 1430×1100 | 1.046.064 | Encaixe aprovado |
-| [closet-v2.png](closet/closet-v2.png) | Closet | Armário dobrável, retrato e paisagem | ImageGen com as duas fotos enviadas pelo responsável | Estudo interno | C2 | 1876×838 | 1.976.429 | Conceito aprovado |
-| [mobile.png](closet/mobile.png) | Closet | Mockup retrato | ImageGen integrado | Estudo original interno | C1 | 851×1848 | 2.321.445 | Recusado |
-| [desktop.png](closet/desktop.png) | Closet | Mockup paisagem | ImageGen integrado com referência mobile.png | Estudo original interno | C1 | 1672×941 | 2.470.554 | Recusado |
+| base.png | Closet | Armário e boneca sem jaqueta | ImageGen a partir de C2 | Estudo interno com gancho livre | E1 | 1876×838 | 1.870.640 | Aprovado |
+| jaqueta.png | Closet | Peça transparente | ImageGen a partir de C2 | Estudo interno com ajuste de gola e mangas em CSS | E1 | 1430×1100 | 1.046.064 | Encaixe aprovado |
+| closet-v2.png | Closet | Armário dobrável, retrato e paisagem | ImageGen com as duas fotos enviadas pelo responsável | Estudo interno | C2 | 1876×838 | 1.976.429 | Conceito aprovado |
+| mobile.png | Closet | Mockup retrato | ImageGen integrado | Estudo original interno | C1 | 851×1848 | 2.321.445 | Recusado |
+| desktop.png | Closet | Mockup paisagem | ImageGen integrado com referência mobile.png | Estudo original interno | C1 | 1672×941 | 2.470.554 | Recusado |
 
 ## Etapa 1 — Prova de conceito
 
@@ -113,16 +162,16 @@ Etapa 1 · Conceito A aprovado. Prova aprovada em 26/12/2026. O terraço, o pres
 | assets/rooftop/closed.webp | Terraço | Presente sem WebGL | gift.blend | Original | P1 | 860×860 | 22.140 | Prova aprovada 26/12/2026 |
 | assets/rooftop/open.webp | Terraço | Chave sem WebGL | gift.blend | Original | P1 | 860×860 | 18.084 | Prova aprovada 26/12/2026 |
 | assets/rooftop/opening.webp | Terraço | Abertura sem WebGL ou enquanto o GLB carrega | gift.blend e tools/blender/opening.py | Original | P3 | 688×688, 42 quadros | 469.098 | Prova aprovada 26/12/2026 |
-| transitions/portrait.mp4 | Escada | Descida retrato | stairs.blend | Interno | P1 | 540×1152 | 1.253.258 | Prova aprovada 26/12/2026 |
-| transitions/wide.mp4 | Escada | Descida paisagem | stairs.blend | Interno | P1 | 1280×720 | 1.946.911 | Prova aprovada 26/12/2026 |
-| transitions/wide-motion.webp | Escada | Alternativa animada sem MP4 | Quadros de stairs.blend | Interno | P2 | 832×468 | 1.173.726 | Prova aprovada 26/12/2026 |
-| transitions/portrait-motion.webp | Escada | Alternativa animada sem MP4 | Quadros de stairs.blend | Interno | P2 | 432×922 | 1.013.184 | Prova aprovada 26/12/2026 |
-| transitions/portrait-start.webp | Escada | Início | stairs.blend | Interno | P1 | 540×1152 | 55.750 | Prova aprovada 26/12/2026 |
-| transitions/portrait-steps.webp | Escada | Alternativa | stairs.blend | Interno | P1 | 540×1152 | 58.602 | Prova aprovada 26/12/2026 |
-| transitions/portrait-end.webp | Escada | Chegada | stairs.blend | Interno | P1 | 540×1152 | 29.512 | Prova aprovada 26/12/2026 |
-| transitions/wide-start.webp | Escada | Início | stairs.blend | Interno | P1 | 1280×720 | 89.138 | Prova aprovada 26/12/2026 |
-| transitions/wide-steps.webp | Escada | Alternativa | stairs.blend | Interno | P1 | 1280×720 | 92.698 | Prova aprovada 26/12/2026 |
-| transitions/wide-end.webp | Escada | Chegada | stairs.blend | Interno | P1 | 1280×720 | 38.762 | Prova aprovada 26/12/2026 |
+| transitions/portrait.mp4 | Escada | Descida retrato | door.py | Interno | Escada v3 | 540×1152 | 1377553 | Animação aprovada em 29/12/2026 |
+| transitions/wide.mp4 | Escada | Descida paisagem | door.py | Interno | Escada v3 | 1280×720 | 1889014 | Animação aprovada em 29/12/2026 |
+| transitions/wide-motion.webp | Escada | Alternativa animada sem MP4 | door.py | Interno | Escada v3 | 832×468 | 1387878 | Animação aprovada em 29/12/2026 |
+| transitions/portrait-motion.webp | Escada | Alternativa animada sem MP4 | door.py | Interno | Escada v3 | 432×922 | 1299018 | Animação aprovada em 29/12/2026 |
+| transitions/portrait-start.webp | Escada | Início | door.py | Interno | Escada v3 | 540×1152 | 62744 | Animação aprovada em 29/12/2026 |
+| transitions/portrait-steps.webp | Escada | Alternativa | door.py | Interno | Escada v3 | 540×1152 | 66680 | Animação aprovada em 29/12/2026 |
+| transitions/portrait-end.webp | Escada | Quadro final preto | door.py | Interno | Escada v3 | 540×1152 | 1176 | Animação aprovada em 29/12/2026 |
+| transitions/wide-start.webp | Escada | Início | door.py | Interno | Escada v3 | 1280×720 | 94676 | Animação aprovada em 29/12/2026 |
+| transitions/wide-steps.webp | Escada | Alternativa | door.py | Interno | Escada v3 | 1280×720 | 101510 | Animação aprovada em 29/12/2026 |
+| transitions/wide-end.webp | Escada | Quadro final preto | door.py | Interno | Escada v3 | 1280×720 | 1764 | Animação aprovada em 29/12/2026 |
 
 ## Etapa 2 — Descidas finais
 
@@ -130,43 +179,57 @@ Introdução em Georgia do sistema, com alternativa serifada. Os estudos de cont
 
 | Arquivo | Cena | Finalidade | Origem | Licença | Versão | Dimensões | Bytes | Aceite |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| transitions/floors/1/portrait.mp4 | Porta 1 | Descida | stairs.blend e variants.py | Interno | E2 | 540×1152 | 1213468 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/portrait-end.webp | Porta 1 | Chegada | stairs.blend e variants.py | Interno | E2 | 540×1152 | 28860 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/portrait-motion.webp | Porta 1 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 432×922 | 1016036 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/portrait-start.webp | Porta 1 | Início | stairs.blend e variants.py | Interno | E2 | 540×1152 | 54586 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/portrait-steps.webp | Porta 1 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 540×1152 | 58006 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/wide.mp4 | Porta 1 | Descida | stairs.blend e variants.py | Interno | E2 | 1280×720 | 1912350 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/wide-end.webp | Porta 1 | Chegada | stairs.blend e variants.py | Interno | E2 | 1280×720 | 37932 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/wide-motion.webp | Porta 1 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 832×468 | 1168448 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/wide-start.webp | Porta 1 | Início | stairs.blend e variants.py | Interno | E2 | 1280×720 | 88260 | Etapa aprovada 26/12/2026 |
-| transitions/floors/1/wide-steps.webp | Porta 1 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 1280×720 | 92100 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/portrait.mp4 | Porta 2 | Descida | stairs.blend e variants.py | Interno | E2 | 540×1152 | 1209095 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/portrait-end.webp | Porta 2 | Chegada | stairs.blend e variants.py | Interno | E2 | 540×1152 | 28640 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/portrait-motion.webp | Porta 2 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 432×922 | 1016064 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/portrait-start.webp | Porta 2 | Início | stairs.blend e variants.py | Interno | E2 | 540×1152 | 55776 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/portrait-steps.webp | Porta 2 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 540×1152 | 58804 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/wide.mp4 | Porta 2 | Descida | stairs.blend e variants.py | Interno | E2 | 1280×720 | 1917619 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/wide-end.webp | Porta 2 | Chegada | stairs.blend e variants.py | Interno | E2 | 1280×720 | 37486 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/wide-motion.webp | Porta 2 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 832×468 | 1177686 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/wide-start.webp | Porta 2 | Início | stairs.blend e variants.py | Interno | E2 | 1280×720 | 88746 | Etapa aprovada 26/12/2026 |
-| transitions/floors/2/wide-steps.webp | Porta 2 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 1280×720 | 92668 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/portrait.mp4 | Porta 3 | Descida | stairs.blend e variants.py | Interno | E2 | 540×1152 | 1233560 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/portrait-end.webp | Porta 3 | Chegada | stairs.blend e variants.py | Interno | E2 | 540×1152 | 31666 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/portrait-motion.webp | Porta 3 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 432×922 | 1018888 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/portrait-start.webp | Porta 3 | Início | stairs.blend e variants.py | Interno | E2 | 540×1152 | 56084 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/portrait-steps.webp | Porta 3 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 540×1152 | 58896 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/wide.mp4 | Porta 3 | Descida | stairs.blend e variants.py | Interno | E2 | 1280×720 | 1936195 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/wide-end.webp | Porta 3 | Chegada | stairs.blend e variants.py | Interno | E2 | 1280×720 | 40260 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/wide-motion.webp | Porta 3 | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 832×468 | 1178208 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/wide-start.webp | Porta 3 | Início | stairs.blend e variants.py | Interno | E2 | 1280×720 | 88750 | Etapa aprovada 26/12/2026 |
-| transitions/floors/3/wide-steps.webp | Porta 3 | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 1280×720 | 92556 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/portrait.mp4 | Porta T | Descida | stairs.blend e variants.py | Interno | E2 | 540×1152 | 1200404 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/portrait-end.webp | Porta T | Chegada | stairs.blend e variants.py | Interno | E2 | 540×1152 | 31170 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/portrait-motion.webp | Porta T | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 432×922 | 1032566 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/portrait-start.webp | Porta T | Início | stairs.blend e variants.py | Interno | E2 | 540×1152 | 55536 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/portrait-steps.webp | Porta T | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 540×1152 | 58986 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/wide.mp4 | Porta T | Descida | stairs.blend e variants.py | Interno | E2 | 1280×720 | 1909423 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/wide-end.webp | Porta T | Chegada | stairs.blend e variants.py | Interno | E2 | 1280×720 | 40784 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/wide-motion.webp | Porta T | Alternativa animada | stairs.blend e variants.py | Interno | E2 | 832×468 | 1193874 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/wide-start.webp | Porta T | Início | stairs.blend e variants.py | Interno | E2 | 1280×720 | 88788 | Etapa aprovada 26/12/2026 |
-| transitions/floors/T/wide-steps.webp | Porta T | Alternativa estática | stairs.blend e variants.py | Interno | E2 | 1280×720 | 93820 | Etapa aprovada 26/12/2026 |
+| transitions/floors/1/portrait.mp4 | Porta 1 | Descida | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1291929 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/portrait-end.webp | Porta 1 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1176 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/portrait-motion.webp | Porta 1 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 432×922 | 1269754 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/portrait-start.webp | Porta 1 | Início | door.py e variants.py | Interno | Escada v3 | 540×1152 | 60080 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/portrait-steps.webp | Porta 1 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 540×1152 | 64760 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/wide.mp4 | Porta 1 | Descida | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1803000 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/wide-end.webp | Porta 1 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/wide-motion.webp | Porta 1 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 832×468 | 1374922 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/wide-start.webp | Porta 1 | Início | door.py e variants.py | Interno | Escada v3 | 1280×720 | 93076 | Animação aprovada em 29/12/2026 |
+| transitions/floors/1/wide-steps.webp | Porta 1 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 1280×720 | 99620 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/portrait.mp4 | Porta 2 | Descida | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1314195 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/portrait-end.webp | Porta 2 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1176 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/portrait-motion.webp | Porta 2 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 432×922 | 1295082 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/portrait-start.webp | Porta 2 | Início | door.py e variants.py | Interno | Escada v3 | 540×1152 | 61286 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/portrait-steps.webp | Porta 2 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 540×1152 | 64606 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/wide.mp4 | Porta 2 | Descida | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1829353 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/wide-end.webp | Porta 2 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/wide-motion.webp | Porta 2 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 832×468 | 1391266 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/wide-start.webp | Porta 2 | Início | door.py e variants.py | Interno | Escada v3 | 1280×720 | 93670 | Animação aprovada em 29/12/2026 |
+| transitions/floors/2/wide-steps.webp | Porta 2 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 1280×720 | 101116 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/portrait.mp4 | Porta 3 | Descida | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1360293 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/portrait-end.webp | Porta 3 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1176 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/portrait-motion.webp | Porta 3 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 432×922 | 1300226 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/portrait-start.webp | Porta 3 | Início | door.py e variants.py | Interno | Escada v3 | 540×1152 | 61556 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/portrait-steps.webp | Porta 3 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 540×1152 | 64984 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/wide.mp4 | Porta 3 | Descida | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1868535 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/wide-end.webp | Porta 3 | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/wide-motion.webp | Porta 3 | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 832×468 | 1396054 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/wide-start.webp | Porta 3 | Início | door.py e variants.py | Interno | Escada v3 | 1280×720 | 94196 | Animação aprovada em 29/12/2026 |
+| transitions/floors/3/wide-steps.webp | Porta 3 | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 1280×720 | 101220 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/portrait.mp4 | Porta T | Descida | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1308791 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/portrait-end.webp | Porta T | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 540×1152 | 1176 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/portrait-motion.webp | Porta T | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 432×922 | 1292316 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/portrait-start.webp | Porta T | Início | door.py e variants.py | Interno | Escada v3 | 540×1152 | 59302 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/portrait-steps.webp | Porta T | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 540×1152 | 64162 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/wide.mp4 | Porta T | Descida | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1792447 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/wide-end.webp | Porta T | Quadro final preto | door.py e variants.py | Interno | Escada v3 | 1280×720 | 1764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/wide-motion.webp | Porta T | Alternativa animada | door.py e variants.py | Interno | Escada v3 | 832×468 | 1405764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/wide-start.webp | Porta T | Início | door.py e variants.py | Interno | Escada v3 | 1280×720 | 93764 | Animação aprovada em 29/12/2026 |
+| transitions/floors/T/wide-steps.webp | Porta T | Alternativa estática | door.py e variants.py | Interno | Escada v3 | 1280×720 | 101294 | Animação aprovada em 29/12/2026 |
+
+## Sala A4 — estudos da MD3 de 29/12/2026
+
+- docs/apartamento/md3/ contém a galeria e 14 JPGs de estudo (1 a 7, larguras 390 e 1366), fora do bundle. Cenário reutilizado de public/assets/nerd-apartment/sala.webp.
+- inseticida.jpg e letra-l.jpg são os dois anexos WhatsApp de 21.25.37, respectivamente com e sem (1). gestos.jpg veio de download (3).jpg. Uso de referência e composição estática. Sem autorização de publicação presumida.
+- download (2).jpg serviu de referência tipográfica. Impact local nas capturas, sem distribuição da fonte. Sem gerações pagas ou novos downloads.
+
+Revisão em papel — a galeria da MD3 agora usa os pares 1, 2, 3, 4 e 7. As mãos de cena vêm de src/scenes/NerdApartment/hand.ts. O diagrama segue apenas nas cartas. Recorte interno do L corrigido na composição. Os pares 5 e 6 da lousa são estudos anteriores fora da galeria.
+
+MD3 interativa — docs/apartamento/md3/teste.html reutiliza sala.webp, gestos.jpg, inseticida.jpg e letra-l.jpg com máscaras CSS e as duas versões MP4 em public/transitions/floors/2. Capturas teste-{inicio,partida,vitoria,contrato}-{390,1366}.jpg em Chrome. Fonte Impact local com alternativas do sistema. Sem novas gerações.
+
+Sala A4 — docs/apartamento/maos/{A,B}.png são renders transparentes em 1600×900 com Cycles no Blender 4.5.18. Fonte procedural em tools/blender/maos_toon.py. sala-A.jpg e sala-B.jpg apresentam os mesmos renders no cenário existente. Estudos locais sem créditos.
+
+Sala A4 integrada — public/assets/nerd-apartment/{gestos,inseticida,letra-l}.jpg vêm dos anexos usados nos mockups aprovados. Fundo sala.webp e mãos SVG de hand.ts mantidos. Sem renders 3D no jogo. Capturas em docs/apartamento/md3/integrado-{rodada,resultado}-{390,1366}.png. Sem publicação.

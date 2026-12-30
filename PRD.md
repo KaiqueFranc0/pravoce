@@ -13,7 +13,7 @@ A experiência tem seis ambientes: terraço, quarto, terceiro, segundo, primeiro
 - A navegação inicial é linear, descendente e sem atalhos para andares anteriores. Após concluir a carta, permitir escolher qualquer andar ou reiniciar tudo.
 - A partir do quarto andar, mostrar permanentemente um botão discreto de escada para avançar, mesmo sem iniciar, concluir ou vencer a atividade. Não usar requisitos de pontuação, inventário ou desbloqueio nesses andares.
 - Introdução, abertura do presente e encerramento são momentos narrativos; a sugestão inicial é liberar a primeira descida após abrir o presente. Confirmar no protótipo.
-- Cada transição normal dura no máximo três segundos, em câmera de primeira pessoa, mostrando a descida. Preparar o próximo cenário antes de iniciar a animação. Não tratar a escada como carregamento. Se houver falha de reprodução, usar fallback que comunique a descida e permita avançar; respeitar preferência por movimento reduzido.
+- Cada transição mostra a descida em primeira pessoa. Na revisão solicitada em 29/12/2026, o responsável pediu uma duração total próxima de cinco segundos para incluir a abertura da porta e a entrada no andar. Preparar o próximo cenário antes de iniciar a animação. Não tratar a escada como carregamento. Se houver falha de reprodução, usar fallback que comunique a descida e permita avançar. Respeitar preferência por movimento reduzido.
 - Sem música de fundo. Efeitos sonoros apenas se facilmente disponíveis, originais/autorizados, opcionais e aprovados; não são requisito para entrega.
 - Não exigir login, banco de dados ou backend. Site público, hospedado na Vercel e versionado no GitHub.
 - Progresso no navegador; nenhum rastreamento, analytics ou coleta de dados necessários.
@@ -40,13 +40,13 @@ A mensagem aparece suavemente e dá lugar ao terraço após leitura/ação de co
 
 Cinco conexões: terraço→4º, 4º→3º, 3º→2º, 2º→1º, 1º→térreo.
 
-A descida deve representar uma escada interna de faculdade, recriada sem foto de referência. Câmera automatizada em primeira pessoa; movimento suave, visibilidade real dos degraus, patamar e chegada. Até três segundos. Usar o mesmo modelo, materiais e atmosfera, com variações discretas. A composição deve fazer sentido nas duas orientações e não parecer um vídeo genérico desconectado do prédio.
+A descida deve representar uma escada interna de faculdade, recriada sem foto de referência. A câmera automatizada em primeira pessoa mostra os degraus e o patamar. Em cada chegada, a chave do presente destranca a porta, a folha abre e a câmera atravessa o vão suavemente. Usar o mesmo modelo, materiais e atmosfera, com variações discretas. A composição deve fazer sentido nas duas orientações e não parecer um vídeo genérico desconectado do prédio.
 
 Não avançar duas vezes por cliques repetidos. Pré-carregar mídia e cena; iniciar a transição quando pronta, com feedback discreto em caso de espera real. Persistir a origem/destino de forma consistente para recuperar uma interrupção sem cenas puladas. A transição deve terminar de modo determinístico e não bloquear a navegação em caso de erro. A experiência normal continua sempre pelas escadas; revisitação pós-conclusão pode usar acesso direto.
 
 ## 6. 4º andar — Closet em miniatura
 
-- Atmosfera nostálgica de brinquedos de bolso dos anos 90/2000, paleta pastel e universo de miniaturas; cenário original com closet e boneca genérica, sem copiar personagens ou ativos proprietários de Polly Pocket.
+- Atmosfera nostálgica de brinquedos de bolso dos anos 90/2000, paleta pastel e universo de miniaturas; cenário de closet em miniatura. Em 29/12/2026 o responsável substituiu a proposta de boneca genérica pela Polly 3D das referências que forneceu e aprovou a casinha lilás com regata e short brancos.
 - Seis peças fictícias inicialmente, posteriormente substituíveis por referências pessoais. Categorias e proporções serão aprovadas na produção visual.
 - Gesto principal exclusivamente arrastar e soltar, por toque/mouse; sem obrigar conclusão. Para acessibilidade, prever alternativa por teclado ou equivalente funcional em diálogo com o responsável.
 - Roupas soltas e vestidas devem usar assets compatíveis com o corpo fixo da boneca. Posição de encaixe, categoria, camada e zona de soltura configuráveis. Se soltar fora da zona, retornar suavemente; dentro, encaixar e substituir peça incompatível. Aceitar troca e permitir continuar a qualquer momento.

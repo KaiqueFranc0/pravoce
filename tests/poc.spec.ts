@@ -33,11 +33,12 @@ for (const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,108
     if (chrome) expect(mode).toBe('descending')
     if (chrome) {
       const player = page.locator('video')
-      expect(await player.evaluate((v: HTMLVideoElement) => v.duration)).toBeLessThanOrEqual(3)
+      expect(await player.evaluate((v: HTMLVideoElement) => v.duration)).toBe(5)
       await page.waitForFunction(() => (document.querySelector('video')?.currentTime ?? 0) > .56)
       await shot('descida')
     }
     await phase(page,'landing')
+    await expect(page.locator('.door-reveal')).toHaveCount(0)
     await shot('chegada')
     await expect(button).toBeFocused()
     await expect(page.locator('main')).toHaveAttribute('data-scene','floor4')
