@@ -40,7 +40,7 @@ for (const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,108
     await phase(page,'landing')
     await expect(page.locator('.door-reveal')).toHaveCount(0)
     await shot('chegada')
-    await expect(button).toBeFocused()
+    await expect(page.locator('#play')).toBeFocused()
     await expect(page.locator('main')).toHaveAttribute('data-scene','floor4')
     expect(errors).toEqual([])
   })

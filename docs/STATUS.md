@@ -500,3 +500,35 @@ Brave e WebKit via Playwright em 360×800, 390×844, 430×932, 844×390, 1366×7
 O responsável aprovou a integração do teste A. GroundFloor.tsx, ground.css e confetti.ts agora apresentam o envelope sem a frase de chegada, papel com dobra e lacre, palavras graduais e celebração única atrás da carta. Mostrar tudo conclui a leitura. O botão de repetir da prévia foi substituído por Rever os andares. Fechar e reler ou recarregar após o final não repete a celebração. src/useSceneMotion.ts compartilha a preferência de movimento com a sala musical. Em localhost, a sequência completa é padrão. Em produção, o padrão respeita o sistema.
 
 Passaram npm run typecheck, npm run lint, npm test (53) e npm run build, com o aviso conhecido do pacote do presente acima de 500 kB. Playwright, 14 casos aprovados. Térreo em 360×800, 390×844, 430×932, 1366×768 e 1920×1080, mais jornadas completas de celular e desktop no Chrome e WebKit. Brave com build local, toque emulado, giro de tela, abertura MP4, falha simulada do vídeo com alternativa WebP, leitura antecipada, recarga, releitura e percurso do tarot até o térreo. Sem telefone físico ou Safari real. O texto em src/config/birthday-letter.ts continua provisório. Sem publicação. Aguardando avaliação do responsável.
+
+## 01/01/2027 · Closet da Polly em 2D
+
+O responsável confirmou o rabo de cavalo alto, a porta rosa sem quarto seletor, os óculos rosa e a estrela de cabelo, com uma frase para cada uma das 18 combinações. Vídeo anexado de 43,2 s analisado por quadros, especialmente de 33 a 35 s. Quatro propostas estáticas em /docs/closet/retro/ com tutorial, escolha e resultado. As botas acompanham a parte de baixo por proposta de design. As falas permanecem provisórias. Aguardando escolha para teste interativo. Sem mudança no andar integrado.
+
+Closet · revisão Flash. As quatro propostas anteriores foram rejeitadas. O responsável pediu fidelidade ao jogo dos anexos e correção da origem do balão. Galeria estática em docs/closet/flash com tutorial, seleção, abertura e fala final em desktop e celular. Sem integração. Aguardando aprovação.
+
+Closet Flash · Revisão da figura. Nova base com regata e short brancos e 18 figuras completas em docs/closet/flash/looks/. Mockups de celular e desktop atualizados. Chrome carregou os 19 PNGs de 504 × 1200, com hashes distintos. Aguardando aprovação antes do teste interativo.
+
+## 01/01/2027 · Cabine Flash interativa
+
+Base e 18 imagens aprovadas para teste isolado em /docs/closet/flash/teste.html. Fade, tutorial, setas e seleção por toque, porta em duas folhas, avanço, balão numerado após a saída, retorno à base e escada para o terceiro andar. A descida encerra a prévia sem modificar a jornada. O modo padrão da prévia mostra as animações, ?movimento=0 reduz e ?movimento=auto segue o sistema.
+
+Brave e WebKit via Playwright em 390×844, 1366×768, 430×932, 360×800, 1920×1080 e 844×390. Doze casos passaram, incluindo as 18 combinações em ambos os navegadores a 360×800, movimento completo nos dois primeiros tamanhos, interação por teclado, toque emulado, reinício e saída. Sem aparelho físico. Falas provisórias. Aguardando aprovação para integração.
+
+## 01/01/2027 · Closet da Polly integrado ao quarto andar
+
+O responsável autorizou a integração e a criação das falas. A cabine aprovada substitui o closet de arraste. Cada uma das 18 combinações tem uma imagem completa e uma fala em src/config/closet.ts. O balão aparece após a saída. Jogar novamente reinicia as escolhas e Descer leva ao terceiro andar mesmo sem montar um look. A prévia isolada usa as mesmas falas.
+
+npm.cmd run typecheck, npm.cmd run lint, npm.cmd test (53 testes) e npm.cmd run build concluídos. O Vite mantém o aviso de tamanho do módulo do presente. Brave com a build de produção e toque emulado passou por seleção, rotação durante a abertura, fala, reinício e descida. Sem teste em aparelho físico ou publicação.
+
+Playwright passou nos 20 casos selecionados em Chrome e WebKit, incluindo as 18 falas a 360×800, cinco outros tamanhos de tela, falha do fundo, revisitação e as cinco descidas. Capturas em docs/closet/flash/integrado-*.png. Aguardando avaliação.
+
+## Abertura do presente · prévias para aprovação
+
+Em docs/presente/index.html, A abre lateralmente e inclina a bandeja em 3,1 s. B abre para trás com a chave na tampa em 2,6 s. Chrome em 390×844 e 1366×768, capturas intermediárias, finais e teste de repetição. Sem integração. Aguardando escolha.
+
+## 01/01/2027 · Bandeja aprovada e integrada
+
+A tampa abre para o lado e a chave permanece presa à bandeja durante os 3,1 s. A versão sem WebGL acompanha o movimento. Removidos estudos substituídos, ativos duplicados e o antigo closet de arraste. O responsável autorizou o commit e o push incluindo a edição provisória da carta.
+
+Passaram typecheck, lint, build, 53 testes unitários e 12 casos de Playwright selecionados entre Chrome e WebKit. O teste de foco na chegada foi atualizado para o botão Jogar. O Vite alerta sobre o tamanho do módulo 3D (629 kB). Sem teste em celular físico.

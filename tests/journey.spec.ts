@@ -41,8 +41,7 @@ for (const [width,height] of [[390,844],[1366,768]]) {
       await expect(main).toHaveAttribute('data-phase','landing')
       await expect(page.locator('.door-reveal')).toHaveCount(0)
       if(destination==='floor4'){
-        await expect(page.locator('.garment')).toHaveCount(6)
-        await expect(page.locator('#stairs')).toBeFocused()
+        await page.locator('#play').click()
         await page.evaluate(() => Promise.all(document.getAnimations().map(a=>a.finished)))
       }
       await capture(destination)
@@ -53,9 +52,9 @@ for (const [width,height] of [[390,844],[1366,768]]) {
       // Celular percorre a rota livre. Desktop participa de cada atividade.
       if(width===1366){
         if(destination==='floor4'){
-          const jacket=page.locator('#jacket')
-          for(const key of ['Enter','ArrowRight','Enter']) await jacket.press(key)
-          await expect(jacket).toHaveAttribute('aria-pressed','true')
+          for(const button of await page.locator('.flash-closet .next').all())await button.click()
+          await page.locator('#show').click()
+          await expect(page.locator('#bubble')).toBeVisible()
         }else if(destination==='floor3'){
           await page.getByText('Aceitar desafio').click()
           await page.locator('.choices button').first().click()

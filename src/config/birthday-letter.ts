@@ -2,8 +2,10 @@
 export const birthdayLetter = {
   provisional: true,
   paragraphs: [
-    'Feliz aniversário!',
-    'Que neste ano você tenha tempo de ouvir aquela música de novo, de descobrir um caminho diferente e de ficar mais um pouquinho quando a conversa estiver boa.',
-    'E que, no seu próximo aniversário, tenha muita história boa pra contar.',
+    'Feliz aniversário, cobrinha!',
+    'Vibecodei o site justamente pra não escrever textinho affs',
+    'Mas te desejo todo o sucesso do mundo, felicidade e umas 144h de aulas de redes. Tudo aquilo que é clichê mas não deixa de ser verdade.',
+    'Pode contar comigo pro que precisar! E promete que vai aproveitar sua festa ao máximo.',
+    'PS: Fiz você assistir 5 descidas de escada porque foi o primeiro lugar que falei contigo. Se contar pra alguém eu pulo da ponte',
   ],
 }

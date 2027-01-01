@@ -44,13 +44,12 @@ A descida deve representar uma escada interna de faculdade, recriada sem foto de
 
 Não avançar duas vezes por cliques repetidos. Pré-carregar mídia e cena; iniciar a transição quando pronta, com feedback discreto em caso de espera real. Persistir a origem/destino de forma consistente para recuperar uma interrupção sem cenas puladas. A transição deve terminar de modo determinístico e não bloquear a navegação em caso de erro. A experiência normal continua sempre pelas escadas; revisitação pós-conclusão pode usar acesso direto.
 
-## 6. 4º andar — Closet em miniatura
+## 6. 4º andar — Closet da Polly
 
-- Atmosfera nostálgica de brinquedos de bolso dos anos 90/2000, paleta pastel e universo de miniaturas; cenário de closet em miniatura. Em 29/12/2026 o responsável substituiu a proposta de boneca genérica pela Polly 3D das referências que forneceu e aprovou a casinha lilás com regata e short brancos.
-- Seis peças fictícias inicialmente, posteriormente substituíveis por referências pessoais. Categorias e proporções serão aprovadas na produção visual.
-- Gesto principal exclusivamente arrastar e soltar, por toque/mouse; sem obrigar conclusão. Para acessibilidade, prever alternativa por teclado ou equivalente funcional em diálogo com o responsável.
-- Roupas soltas e vestidas devem usar assets compatíveis com o corpo fixo da boneca. Posição de encaixe, categoria, camada e zona de soltura configuráveis. Se soltar fora da zona, retornar suavemente; dentro, encaixar e substituir peça incompatível. Aceitar troca e permitir continuar a qualquer momento.
-- Cada encaixe mostra pensamento da boneca configurado para a peça: humor, elogio e lembrança/detalhe. Balões de pensamento legíveis, sem tapar a interação.
+- Em 01/01/2027 o responsável aprovou a cabine 2D e autorizou integrar a experiência com falas por combinação.
+- Após a entrada gradual e o tutorial, usar os seletores à esquerda para escolher uma das três blusas, uma das três saias e um dos dois acessórios. Permitir toque, mouse e teclado.
+- Habilitar Mostrar outfit com as três escolhas. Abrir a cabine, avançar a Polly e só então exibir a fala correspondente à imagem completa escolhida.
+- Jogar novamente retorna à base e limpa as escolhas. Descer permite seguir sem completar o look.
 - Sem recompensa obrigatória ou mensagem especial ao experimentar todas. Não persistir roupa ao sair e revisitar.
 
 ## 7. 3º andar — Apartamento nerd, referência a The Big Bang Theory

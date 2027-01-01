@@ -1,8 +1,10 @@
 import {
-  DirectionalLight, HemisphereLight, Mesh, OrthographicCamera, Scene, WebGLRenderer,
+  Group, MeshStandardMaterial, DirectionalLight, HemisphereLight, Mesh, OrthographicCamera, Scene, WebGLRenderer,
   MathUtils, SRGBColorSpace, ACESFilmicToneMapping, PCFShadowMap, DataTexture, RepeatWrapping,
   LinearFilter, LinearMipmapLinearFilter,
 } from 'three'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { giftDuration } from './gift-duration'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 export async function createGift(canvas: HTMLCanvasElement, signal: AbortSignal) {
@@ -95,17 +97,51 @@ export async function createGift(canvas: HTMLCanvasElement, signal: AbortSignal)
     sun.shadow.dispose()
     renderer.dispose()
   }, { once:true })
-  const pose = (t:number) => {
-    const lift = MathUtils.smoothstep(t, .08, .45)
-    const drift = MathUtils.smoothstep(t, .31, .76)
-    const rise = MathUtils.smoothstep(t, .39, .89)
-    lid.position.set(-1.24*drift, 1.42 + 1.38*lift - 1.1*drift, -1.55*drift)
-    lid.rotation.set(-.74*drift, -.25*drift, .37*lift)
-    lid.scale.setScalar(1 - MathUtils.smoothstep(t,.49,.76))
-    lid.visible = t < .76
-    key.visible = t > .33
-    key.position.y = .61 + 1.95*rise + .105*Math.sin(Math.PI*MathUtils.smoothstep(t,.75,1))
-    key.rotation.set(0, (1-rise)*2.8, -.42*rise)
+  const tray = new Group(), mount = new Group(), hinge = new Group()
+  model.add(hinge,tray)
+  hinge.add(lid)
+  const pad = new MeshStandardMaterial({color:0x580f24,roughness:.91})
+  const trim = new MeshStandardMaterial({color:0xe4a453,metalness:.6,roughness:.32})
+  function part(w:number,h:number,d:number,x:number,y:number,z:number,metal=false){
+    const mesh=new Mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(.045,d/2)),metal?trim:pad)
+    mesh.position.set(x,y,z)
+    mesh.castShadow=mesh.receiveShadow=true
+    mount.add(mesh)
+  }
+  part(1.72,1.72,.08,0,0,-.04)
+  for(const sign of [-1,1]){
+    part(1.55,.013,.009,0,sign*.77,.002,true)
+    part(.013,1.55,.009,sign*.77,0,.002,true)
+  }
+  mount.add(key)
+  key.position.set(0,0,.082)
+  key.rotation.set(0,0,-.28)
+  for(const y of [-.21,.63]){
+    const loop=new Group()
+    mount.add(loop)
+    loop.rotation.z=-.28
+    const strap=new Mesh(new RoundedBoxGeometry(.24,.065,.155,3,.028),trim)
+    strap.position.set(0,y,.052)
+    strap.castShadow=true
+    loop.add(strap)
+  }
+  // Lower the velvet lining to clear the folded tray.
+  const lining = model.getObjectByName('Cube001')
+  if (lining) lining.position.y = .99
+  hinge.position.set(-1.04,1.42,0)
+  lid.position.set(1.04,0,0)
+  tray.position.set(0,1.18,.86)
+  tray.add(mount)
+  mount.position.y=.86
+  const pose=(t:number)=>{
+    const swing=MathUtils.smootherstep(t,.025,.64)
+    const settle=Math.sin(Math.PI*MathUtils.smoothstep(t,.51,.73))
+    const reframe=MathUtils.smootherstep(t,.12,.54)
+    model.position.x=.37*reframe
+    model.scale.setScalar(1-.09*reframe)
+    hinge.rotation.z=1.66*swing+.041*settle
+    tray.rotation.x=-Math.PI/2+1.31*MathUtils.smootherstep(t,.38,.98)
+    tray.position.y=1.18+.31*MathUtils.smoothstep(t,.31,.58)
     render()
   }
   resize()
@@ -115,9 +151,9 @@ export async function createGift(canvas: HTMLCanvasElement, signal: AbortSignal)
     const start = performance.now()
     let lastFrame = -1
     function tick(now:number) {
-      const t = MathUtils.clamp((now-start)/1750, 0, 1)
+      const t = MathUtils.clamp((now-start)/giftDuration, 0, 1)
       // Avoid redundant draws on high refresh displays without slowing the sequence.
-      const frame = Math.floor(t * 105)
+      const frame = Math.floor(t * giftDuration * .06)
       if (frame !== lastFrame) pose(t)
       lastFrame = frame
       if (t < 1) animation = requestAnimationFrame(tick)

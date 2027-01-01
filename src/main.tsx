@@ -1,3 +1,4 @@
+import { giftDuration } from './gift-duration'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Present } from './Present'
@@ -85,7 +86,7 @@ function App() {
   useEffect(() => {
     if (phase === 'open' || phase === 'landing' || phase === 'closed') target.current?.focus({ preventScroll:true })
     if (phase === 'opening' || phase === 'still' || moving) {
-      const timeout = phase === 'opening' ? 1800 : phase === 'animated' ? descentMs : moving ? descentMs + 2000 : 850
+      const timeout = phase === 'opening' ? giftDuration + 50 : phase === 'animated' ? descentMs : moving ? descentMs + 2000 : 850
       const id = setTimeout(() => {
         if (phaseRef.current === phase) go(phase === 'opening' ? 'open' : phase === 'descending' ? 'still' : 'landing')
       }, timeout)
@@ -201,9 +202,9 @@ function App() {
       backgroundImage:phase === 'still' ? `url(${path}-steps.webp)` : `url(/transitions/${current.folder}${layout}-end.webp)`,
     }} />}
     {level === 0 && (phase === 'waiting' || moving || phase === 'still') && <>
-      <link rel="preload" as="image" href={closetImage} />
+      <link rel="preload" as="image" href={closetImage(portrait)} />
     </>}
-    {closet && <Closet key={visit} stairsRef={target} waiting={phase === 'waiting'} onDescend={action} />}
+    {closet && <Closet key={visit} waiting={phase === 'waiting'} onDescend={action} />}
     {next?.to === 'floor3' && (phase === 'waiting' || moving || phase === 'still') &&
       <link rel="preload" as="image" href={roomUrl} />}
     {apartment && <Apartment key={visit} waiting={phase==='waiting'} onDescend={action}

@@ -265,3 +265,17 @@ Lacre de Ouro · docs/terreo/revisao/teste.html, lacre.css e lacre.js reutilizam
 Lacre de Ouro integrado · 31/12/2026
 
 Reutiliza os seis arquivos de public/assets/ground-floor. No celular, JPG de 211.463 bytes, MP4 de 380.977 bytes e alternativa WebP de 403.804 bytes. No desktop, JPG de 349.435 bytes, MP4 de 575.594 bytes e alternativa WebP de 527.970 bytes. Os arquivos de abertura são carregados ao tocar no envelope. Moldura e lacre em CSS e SVG, texto HTML e animação de confetes, serpentinas e oito balões em Canvas 2D. As capturas docs/terreo/integrado-*.png mostram chegada, abertura, carta e menu no Chrome. Sem novas dependências ou mídia externa.
+
+Closet 2D · docs/closet/retro contém galeria, comparativo e 24 capturas de estudos vetoriais em 1366×768 e 390×844. Referências fornecidas pelo responsável em 01/01/2027, com consulta a https://www.numuki.com/game/polly-s-wacky-wardrobe/ para o vestuário. Desenhos locais em SVG renderizados pelo Chrome. Sem mídia do TikTok incorporada ou consumo de créditos de geração.
+
+docs/closet/flash · oito imagens de estudo combinam quadros do MP4 de 12.38.56 e captura de 12.01.54 enviados pelo responsável em 01/01/2027 com controles e peças vetoriais. Fonte aproximada e dimensões adaptadas. Sem publicação ou créditos.
+
+Closet Flash · Base e 18 combinações em PNG transparente, desenhadas em vetor com base na referência fornecida. Ordem dos arquivos 01 a 18 por blusa, saia e acessório, ímpares para estrela e pares para óculos. As botas acompanham a saia. A composição da cabine usa uma única imagem completa da personagem por vez. Prancha em docs/closet/flash/18-looks.jpg.
+
+Cabine Flash · docs/closet/flash/teste.html, teste.css e teste.js. Fundos wide.png e mobile.png, painel help.png e oito miniaturas piece-0.svg a piece-7.svg derivados da composição aprovada. Usa as 19 figuras de looks/ e a transição para o terceiro andar já disponível. Capturas teste-*.png no Brave. Sem dependências ou créditos novos.
+
+Closet da Polly integrado em 01/01/2027. A pasta public/assets/dollhouse/flash contém os dois fundos, help.png, oito miniaturas SVG e looks/base.png com 01.png a 18.png. As 18 falas ficam em src/config/closet.ts na mesma ordem. Capturas integrado-*.png em docs/closet/flash. Sem novas dependências.
+
+Prévias em docs/presente reutilizam public/models/gift.glb e fundos do terraço. Bandeja, moldura e presilhas em Three.js no preview.ts. Capturas PNG locais. Sem novos recursos externos.
+
+Bandeja aprovada. src/gift.ts monta a bandeja, moldura e presilhas sobre gift.glb. Os arquivos closed.webp, opening.webp (20 fps) e open.webp em public/assets/rooftop foram renderizados com o mesmo movimento. Capturas em docs/presente. Retiradas as prévias interativas substituídas do presente e do closet, a casinha 3D e a abertura antiga do Blender.

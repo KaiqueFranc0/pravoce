@@ -1,30 +1,54 @@
-.closet {
-  position:absolute;
-  inset:0;
-  z-index:2;
-  overflow:hidden;
-  background:#873659;
-  color:white;
-  font:700 17px system-ui;
-  &::before{content:"";position:absolute;inset:-60px;background:url(/assets/dollhouse/casinha.webp) right center/cover;filter:blur(24px)}
-  .closet-error{position:relative;text-align:center;background:#601143;padding:32px}
-  .stage{
-    height:100dvh;width:min(100vw,196dvh);max-height:68vw;position:absolute;inset:0;margin:auto;
-    isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none
-  }
-  @media(orientation:portrait){.stage{width:min(100vw,61dvh);max-height:224vw}}
-  .stage :is(svg,button){position:absolute;inset:0;width:100%;height:100%}
-  .stage button{margin:0;border:0;padding:0;background:transparent;cursor:pointer;font:inherit}
-  .stage button.garment{cursor:grab;touch-action:none;min-width:42px;min-height:42px;border-radius:30%}
-  .stage button.garment[aria-pressed=true]{cursor:pointer}
-  .stage button:focus-visible,.ready{outline:3px solid white;box-shadow:0 0 0 6px #94065e;border-radius:20px}
-  .garment:hover:not([aria-pressed=true]){background:#fff1}
-  &[aria-busy=true] .stage {pointer-events:none;opacity:.8}
-  #drag{pointer-events:none;filter:drop-shadow(0 7px 6px #30001b88)}
-  #drag.return{transition:transform .22s ease-out}
-  #outfit .fabric{filter:drop-shadow(0 2px 1px #49022d66)}
-  #lettering {font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS",system-ui,sans-serif;font-weight:900;
-    text-anchor:middle;fill:white;stroke:#620448;stroke-width:.28em;paint-order:stroke fill;
-    stroke-linejoin:round;letter-spacing:-.012em;filter:drop-shadow(0 1px 1px #691c4b99)}
-  @media(prefers-reduced-motion:reduce){#drag.return{transition:none}}
+@keyframes closet-in{from{opacity:0}to{opacity:1}}
+@keyframes closet-pop{from{opacity:0;transform:scale(.68)}to{opacity:1;transform:none}}
+.flash-closet {
+&{position:relative;z-index:3;overflow:hidden;color:#80155e;height:100dvh;display:grid;place-items:center;background:linear-gradient(#d131bb,#f594ef)}
+#stage{width:min(100vw,195dvh);height:100%;position:relative;animation:closet-in .85s both}
+#cabin{position:absolute;left:24.085%;width:51.84%;top:0;height:87.28%}
+#polly{position:absolute;left:65.12%;top:34.85%;width:27.07%;height:59.26%;transition:transform .49s cubic-bezier(.25,.72,.32,1);transform-origin:top left}
+.forward #polly{transform:translate(-.9%,-13.25%) scale(1.2072)}
+svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.door{transform-origin:0 0;transition:transform .5s cubic-bezier(.45,0,.3,1)}
+.open .door{transform:scaleX(0)}
+#bubble text{font:bold 12.6px 'Comic Sans MS',sans-serif;text-anchor:middle;fill:#831563}
+&[data-state=shown] #bubble{visibility:visible;animation:closet-pop .24s both;transform-origin:303px 220px}
+button{position:absolute;border:none;background:none;cursor:pointer;padding:0;touch-action:manipulation;border-radius:4px;color:inherit}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #6f0c67}
+button:enabled:hover{background:#fff3}
+button:enabled:active{background:#78136533}
+#stage>button:disabled{background:#ffe1fc88}
+.row{position:absolute;width:36.1%;left:0;height:20%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.row button{width:30%;height:56%;min-height:36px}
+.prev{left:0}.next{right:0}
+.row .piece{position:relative;width:44%;height:65%;display:grid;place-items:center}
+.piece img{width:100%;height:100%;object-fit:contain;position:absolute;top:5%}
+#show{left:25%;width:17.2%;top:88%;height:11%}
+#again{left:43.2%;top:90.7%;width:18.5%;height:6.3%}
+#down{left:62%;top:90.7%;width:13%;height:6.3%}
+#help{font:bold 22px 'Comic Sans MS',sans-serif;background:#950878;color:#ffec3a;border:3px solid #ffb4f7;border-radius:32px;right:2%;top:2%;width:44px;height:44px}
+#help:hover{background:#b01895}
+dialog{padding:0;border:0;background:none;overflow:visible;color:inherit}
+dialog::backdrop{background:transparent}
+#tutorial{width:min(53vw,89dvh);animation:closet-in .8s both}
+#tutorial img{width:100%;display:block}
+#play{left:32%;top:76%;width:34%;height:10%;border-radius:50%}
+
+
+@media(orientation:portrait){
+ #stage{width:min(100vw,58dvh);height:min(100dvh,230vw);}
+ #cabin{left:0;width:100%;top:16.23%;height:57.45%}
+ #show{left:4%;top:76%;width:92%;height:10%}
+ #again{left:2%;top:89%;width:55%;height:6.8%}
+ #down{left:58%;top:89%;width:39%;height:6.8%}
+ #tutorial{width:min(148vw,85dvh);max-width:none;left:50%;right:auto;transform:translateX(-50%);margin:auto 0;pointer-events:none}
+ #play{pointer-events:auto}
 }
+
+.backdrop{position:absolute;inset:0;width:100%;height:100%}
+#bubble text.flower{font-size:25px;fill:#ffe42d;stroke:#f69123;stroke-width:.6}
+.piece img{animation:closet-in .2s ease-out}
+&[data-motion=reduced] *{animation-duration:.01s!important;transition-duration:.01s!important}
+[role=alert]{position:absolute;top:30%;left:10%;right:10%;padding:18px;background:white;border-radius:18px;text-align:center}
+#play:not(:empty),#down:not(:empty){background:#870074;color:white;font:bold 16px system-ui}
+}
+.flash-closet ~ .floor-menu{left:12px;right:auto}

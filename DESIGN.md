@@ -27,8 +27,8 @@ Prioridade máxima. Fazer uma maquete única em Blender para criar transições 
 Revisão solicitada em 29/12/2026. Manter o prédio, a atmosfera e o ritmo da descida até o patamar. A sequência deve durar cerca de 5 s, com mais tempo para a abertura da porta. Mostrar a chave do presente girando mais devagar, a maçaneta baixando e a porta abrindo para dentro. A câmera atravessa a soleira em primeira pessoa e o vão preto ocupa a tela, sem prévia do cômodo. Revelar o destino a partir do preto. Validar primeiro uma única descida antes de renderizar as cinco conexões. Gerar poster/fallback com sinais claros de descida. Não adicionar vídeo de escada genérico de terceiros.
 
 ### 4º — Closet
-Miniatura lúdica nostálgica, predominância pastel, móveis pequenos, guarda-roupa organizado, acabamento de brinquedo e tecidos artesanais. Revisão aprovada em 29/12/2026. Usar a Polly 3D conforme referências fornecidas, em vista frontal, com roupa branca e proporções estáveis. Casinha lilás em foco sobre o quarto levemente desfocado, letreiro único para instrução e pensamentos, mangas ajustadas aos braços. Manter seis peças de miniatura. O closet deve ter identidade própria, não uma cópia de brinquedo de marca.
-Camadas: fundo, móveis/varão/decoração, boneca base, roupas por categoria, acessórios, balões de pensamento. Fazer assets das roupas em transparência com âncoras comuns; aprovação de teste de encaixe antes de gerar todas as peças. No mobile, boneca central e roupas facilmente alcançáveis; no desktop, peças laterais.
+Revisão aprovada em 01/01/2027. Cabine 2D inspirada nas referências Flash fornecidas. Rosa, lilás e amarelo, seletores à esquerda, Polly à direita e botões na base. Entrada gradual e painel Como jogar.
+Usar uma figura completa por combinação. A porta oculta parte da figura, deixando aparecer o que ultrapassa a borda. Abrir as folhas, trazer a Polly para a frente e exibir o balão com a ponta junto à boca. Ao repetir, recolher a personagem e fechar a cabine.
 
 ### 3º — Apartamento nerd
 Sala acolhedora original, sofá, estante, livros e referências científicas, iluminação quente, mesa central. 2.5D com planos distintos e sombras de contato. Representação autoral do usuário, originalmente ilustrada, sem personagem protegido. Mãos ilustradas coerentes de mesmo ângulo e dimensões, animação preparação–revelação–resultado. Cinco opções claras, placar integrado, explicação humorística legível e botão para próxima partida. Não copiar interface ou cenário exato da série.
@@ -71,7 +71,7 @@ Não presumir que geração de imagem, Blender ou FFmpeg estejam disponíveis; d
 - Introdução: tipografia.
 - Terraço: cenário mobile/desktop, presente GLB, chave GLB, iluminação e poster fallback.
 - Escadas: .blend, script de câmera se usado, 5 clips (variantes por orientação quando necessário), posters/fallback.
-- Closet: fundo mobile/desktop; móveis em camadas; boneca, 6 peças e respectivas versões/âncoras/teste de encaixe; decoração.
+- Closet com fundos para celular e desktop, tutorial, oito miniaturas, portas, figura base e 18 looks completos.
 - Nerd: fundo/composição mobile/desktop, planos de móveis, representação autoral, 5 gestos e preparação de mão, elementos de resultado.
 - Tarot: fundo, objetos decorativos, verso, imagens das cartas dos cinco trios, pergaminho.
 - Música: toca-discos e vinis em CSS, braço e capas em SVG.

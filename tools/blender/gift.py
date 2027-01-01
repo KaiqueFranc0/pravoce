@@ -90,10 +90,6 @@ light((3,-3,5),(0,0,1),(1,.67,.42),520,3)
 light((-3,-1,3),(0,0,1),(.62,.74,1),250,2)
 light((-1,3,4),(0,0,1),warm,690,2)
 b.ops.wm.save_as_mainfile(filepath=out+'gift.blend')
-for state in ['closed','open']:
-    if state=='open':
-        for o in lid.children: o.hide_render=True
-        key.location.z=2.56
-        key.rotation_euler.y=.42
-    s.render.filepath=out+state+'.png'
-    b.ops.render.render(write_still=True)
+# The tray and its movement are defined by the web renderer in src/gift.ts.
+s.render.filepath=out+'closed.png'
+b.ops.render.render(write_still=True)
