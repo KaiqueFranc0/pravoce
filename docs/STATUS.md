@@ -440,3 +440,63 @@ A pedido do responsável, apenas duas propostas de mãos com toon shading. Compa
 O responsável descartou ambas as propostas 3D e autorizou integrar a prévia 2D corrigida. Apartment.tsx e apartment.css são compartilhados entre a prévia e o site. main.tsx usa series.ts para persistir MD3 e placar em paraela:placar:v1. Quem tinha pontuação antiga inicia a MD3 com o acumulado preservado. A prévia continua isolada em sessionStorage. Sair do resultado leva ao tarot e libera jogo livre no retorno. Reiniciar a experiência apaga a série.
 
 npm run typecheck, npm run lint, npm run build (aviso de chunk acima de 500 kB) e npm test (52) passaram. Playwright local via Vite em localhost:5173 com 16 casos da Sala A4 em Chrome e WebKit, 2 jornadas completas no Chrome (390×844 e 1366×768), revisitação e reinício em 360×800. Conferida também a saída do resultado ao tarot no Chrome. Sem teste em celular físico. Aguardando aprovação do 3º andar.
+
+## 31/12/2026 — Tarot, revisão visual
+
+Mesa voltada à visitante, mãos do lado oposto e proposta de entrada gradual pelas cortinas. Galeria estática em docs/tarot/revisao/index.html conferida no Chrome. Cinco trios em tiragens.md, com ajustes gramaticais. Aguardar escolha antes de animar ou trocar os textos no site.
+
+## Tarot · teste Sol de Tinta
+
+O responsável escolheu A e autorizou a prévia com abertura de cortinas. Abrir /docs/tarot/revisao/teste.html com npm run dev. Abertura de 3,55 s, embaralhamento automático, sete posições, revelação após três escolhas e mensagens de tiragens.md em avaliação. Estado separado em sessionStorage. A saída encerra a prévia. A aproximação move a ilustração como um todo. Chrome e WebKit em 360×800, 390×844, 430×932, 1366×768 e 1920×1080. Chrome também validou seis tiragens, recarga parcial, teclado e o ajuste final de luz e aproximação. Sem alteração no jogo principal. Aguardar aprovação antes de integrar.
+
+Cortinas de Sol de Tinta redesenhadas em 2D a pedido do responsável. Mesma abertura de 3,55 s. Chrome e WebKit validaram abertura, leque, seleção, revelação e nova tiragem em cinco resoluções. Prévia ainda separada do site.
+
+Sol de Tinta — [novo estudo horizontal](tarot/revisao/sol-desktop.png) com mesa até as cortinas. Aguardando aprovação. Revisar anatomia da mão à esquerda antes de integrar. Celular e prévia interativa preservados.
+
+Sol de Tinta horizontal aprovado para teste em docs/tarot/revisao/teste.html. A cena usa o novo enquadramento a partir de 768 px e proporção de 6:5. Abaixo disso mantém a composição anterior. Chrome e WebKit em 360×800, 390×844, 430×932, 1366×768 e 1920×1080 passaram por abertura, embaralhamento, escolha, revelação, mensagem e nova tiragem. O site principal aguarda aprovação.
+
+## 31/12/2026 · Sol de Tinta integrado ao 2º andar
+
+O responsável aprovou a integração após conferir a revisão horizontal. Tarot.tsx, table.ts, sol.css e horizontal.css reproduzem as cortinas e a mesa da prévia. As cinco leituras e as memórias estão em src/config/tarot-trios.ts. Os novos identificadores iniciam um ciclo próprio ao encontrar tiragens provisórias da edição anterior. O histórico da prévia isolada permanece separado. [Celular](tarot/revisao/integrado-390.png) · [Desktop](tarot/revisao/integrado-1366.png) · [Mensagem no Brave](tarot/revisao/brave-read.jpg).
+
+Passaram npm run typecheck, npm run lint, npm test (53), npm run build (aviso de chunk acima de 500 kB), 10 testes Playwright do tarot com Chrome e WebKit em cinco resoluções e duas jornadas completas em Chrome. Brave local com build de produção, toque emulado, reembaralhamento e mudança de orientação durante a seleção. Sem teste em telefone físico ou Safari real. Aguardando aprovação do andar. Sem publicação.
+
+## 31/12/2026 · Sala musical em revisão
+
+Tarot aprovado. Quatro mockups estáticos em docs/musica/revisao/index.html. Cada proposta apresenta desktop e celular antes e depois da primeira escolha. Na próxima prévia, entrada por fade, dica dispensada no primeiro toque, deslocamento e rotação visual do vinil, braço e aviso de Spotify. Configuração de links ainda vazia. Aguardar escolha do responsável antes do teste interativo.
+
+### Prata e sálvia · teste interativo
+
+Aprovada a proposta A para teste isolado. Com npm run dev, acessar /docs/musica/revisao/teste.html. O parâmetro ?movimento=1 permite conferir a animação completa mesmo com movimento reduzido. Fade, dica persistida após a primeira escolha, troca dos vinis, giro, braço e modal com destaque vermelho só no aviso. Grafia “sportify” mantida conforme solicitação. Links pendentes em src/config/playlists.ts. Descer apenas sinaliza o fim do teste.
+
+Brave e WebKit via Playwright em 360×800, 390×844, 430×932, 844×390, 1366×768 e 1920×1080. Verificados escolha, troca, giro em movimento normal, movimento reduzido em 360, teclado, toque emulado, aviso de link ausente, retorno, saída e persistência da dica após recarregar. Sem teste em aparelho físico. Typecheck, lint, 53 testes e build do site passaram com aviso de chunk do presente acima de 500 kB. A prévia fica fora do build. Aguardando aprovação para integração.
+
+Revisão da prévia Prata e sálvia a pedido do responsável. Textos das duas playlists e aviso corrigidos, incluindo a grafia de Spotify. Fade de entrada ampliado de 0,75 s para 2 s com aceleração e desaceleração suaves. Brave em 390×844 e 1366×768 com movimento completo confirmou duração e ambos os textos sem cortes. Capturas atualizadas. Integração pendente.
+
+## 31/12/2026 · Sala musical integrada
+
+Integração de Prata e sálvia aprovada pelo responsável. MusicRoom.tsx, turntable.ts e music.css reproduzem o teste no 1º andar, incluindo fade de 2 s, dica dispensada até reiniciar, animação de troca e retorno à playlist aberta após recarregar. O aviso é contextual após o térreo. Textos, capas e URLs ficam em src/config/playlists.ts. As duas URLs continuam vazias. O botão informa a pendência sem abrir link externo.
+
+npm run typecheck, npm run lint, npm test (53) e npm run build passaram. Persiste aviso do pacote do presente acima de 500 kB. Playwright validou os dois discos em Chrome e WebKit nas seis dimensões da prévia. O teste de links interceptados falhou inicialmente no WebKit. Após aguardar a remoção do diálogo e o retorno do foco, a nova execução passou nos oito casos de links, revisitação, reinício e jornadas completas em 390×844 e 1366×768 nos dois navegadores. Brave com build local, toque emulado, entrada pelo tarot, giro, rotação da tela durante a transferência, troca e descida ao térreo passaram. Sem teste em aparelho físico ou Safari real. Capturas em docs/musica/integrada-*.png. Aguardando avaliação da integração. Sem publicação.
+
+### Correção de movimento na sala musical
+
+O Brave local reportou movimento reduzido e a versão integrada ignorava ?movimento=1. MusicRoom.tsx passou a controlar a animação de turntable.ts e music.css com o mesmo modo. Em localhost, 127.0.0.1 e [::1] o padrão é completo. Fora desses endereços o padrão segue o sistema. ?movimento=1 ativa a sequência, ?movimento=0 reduz e ?movimento=auto segue o sistema. A mudança vale apenas para a sala musical.
+
+Brave local com preferência nativa confirmou entrada de 2 s, transferência, braço e rotação de ambos os vinis durante o aviso. Seis casos Playwright em Chrome e WebKit passaram, incluindo regressão com movimento reduzido no sistema. Typecheck, lint, 53 testes e build passaram com o aviso conhecido do pacote do presente. Sem novos assets ou publicação.
+
+## 31/12/2026 · Térreo em revisão
+
+Quatro propostas animadas em docs/terreo/revisao/index.html. Com npm run dev, abrir /docs/terreo/revisao/. O responsável pediu para retirar a frase sobre a primeira conversa e priorizar os confetes, balões ascendentes, abertura e leitura gradual. Os estudos omitem a frase e usam os parágrafos provisórios. Capturas no Chrome em 1366×768 e 390×844. No Brave, verificados o vídeo de abertura, a revelação progressiva e o movimento da celebração nas quatro propostas. Aguardando a escolha antes do teste interativo. O térreo integrado permanece inalterado.
+
+## 31/12/2026 · Lacre de Ouro
+
+Proposta A escolhida para o teste isolado em /docs/terreo/revisao/teste.html com npm run dev. Toque no envelope, abertura pelo vídeo com alternativa WebP, desdobramento da folha, leitura gradual, Mostrar tudo e celebração única. Fechar e reler preserva a leitura durante o teste. Repetir teste reinicia a sequência sem afetar o site. A prévia local usa movimento completo por padrão, ?movimento=auto acompanha o sistema e ?movimento=0 mostra a versão reduzida.
+
+Brave e WebKit via Playwright em 360×800, 390×844, 430×932, 844×390, 1366×768 e 1920×1080. Doze casos passaram, incluindo toque emulado, teclado, releitura, falha forçada de MP4, movimento reduzido e repetição. Sem aparelho físico. Typecheck, lint, 53 testes e build do projeto passaram com o aviso conhecido do pacote do presente. O teste isolado não faz parte do build. Texto da carta provisório. Aguardando aprovação para integrar.
+
+## 31/12/2026 · Lacre de Ouro integrado
+
+O responsável aprovou a integração do teste A. GroundFloor.tsx, ground.css e confetti.ts agora apresentam o envelope sem a frase de chegada, papel com dobra e lacre, palavras graduais e celebração única atrás da carta. Mostrar tudo conclui a leitura. O botão de repetir da prévia foi substituído por Rever os andares. Fechar e reler ou recarregar após o final não repete a celebração. src/useSceneMotion.ts compartilha a preferência de movimento com a sala musical. Em localhost, a sequência completa é padrão. Em produção, o padrão respeita o sistema.
+
+Passaram npm run typecheck, npm run lint, npm test (53) e npm run build, com o aviso conhecido do pacote do presente acima de 500 kB. Playwright, 14 casos aprovados. Térreo em 360×800, 390×844, 430×932, 1366×768 e 1920×1080, mais jornadas completas de celular e desktop no Chrome e WebKit. Brave com build local, toque emulado, giro de tela, abertura MP4, falha simulada do vídeo com alternativa WebP, leitura antecipada, recarga, releitura e percurso do tarot até o térreo. Sem telefone físico ou Safari real. O texto em src/config/birthday-letter.ts continua provisório. Sem publicação. Aguardando avaliação do responsável.

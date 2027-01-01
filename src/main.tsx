@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 import { createRoot } from 'react-dom/client'
 import { Present } from './Present'
 import { Closet, closetImage } from './scenes/Dollhouse/Closet'
-import { Tarot } from './scenes/Tarot/Tarot'
+import { Tarot, landscapeTarot } from './scenes/Tarot/Tarot'
+import { playlists, musicHintKey } from './config/playlists'
 import { MusicRoom } from './scenes/MusicRoom/MusicRoom'
 import { Apartment, roomUrl } from './scenes/NerdApartment/Apartment'
 import { initial as initialSeries, loadSeries, storeSeries } from './scenes/NerdApartment/series'
@@ -60,7 +61,7 @@ function App() {
     navigate({...journey,letter,completed:journey.completed||letter==='read'})
   },[journey,navigate])
   function reset(){
-    for(const key of [storageKey,scoreKey,tarotKey]){
+    for(const key of [storageKey,scoreKey,tarotKey,musicHintKey]){
       try { localStorage.removeItem(key) } catch { /* Private browsing */ }
     }
     setSeries(initialSeries)
@@ -208,11 +209,11 @@ function App() {
     {apartment && <Apartment key={visit} waiting={phase==='waiting'} onDescend={action}
       game={series} onChange={game=>{setSeries(game);storeSeries(game)}} />}
     {next?.to === 'floor2' && (phase === 'waiting' || moving || phase === 'still') &&
-      <link rel="preload" as="image" href={portrait ? '/assets/tarot/mobile.webp' : '/assets/tarot/desktop.webp'} />}
+      <link rel="preload" as="image" href={matchMedia(landscapeTarot).matches ? '/assets/tarot/sol-desktop.webp' : '/assets/tarot/sol-mobile.webp'} />}
     {tarot && <Tarot waiting={phase==='waiting'} onDescend={action} />}
     {next?.to === 'floor1' && (phase === 'waiting' || moving || phase === 'still') &&
-      <link rel="preload" as="image" href={portrait ? '/assets/music-room/celular.webp' : '/assets/music-room/desktop.webp'} />}
-    {music && <MusicRoom completed={journey.completed} waiting={phase==='waiting'} onDescend={action}
+      Object.values(playlists).map(({capa})=><link key={capa} rel="preload" as="image" href={'/assets/music-room/'+capa} />)}
+    {music && <MusicRoom key={visit} completed={journey.completed} waiting={phase==='waiting'} onDescend={action}
       selected={journey.playlist} onSelect={playlist=>{
         const updated = {...journey,playlist}
         save(updated)

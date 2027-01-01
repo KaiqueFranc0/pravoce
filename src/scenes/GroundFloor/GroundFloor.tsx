@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { birthdayLetter as letter } from '../../config/birthday-letter'
+import { useSceneMotion } from '../../useSceneMotion'
 import type { Journey } from '../../progress'
 import { celebrate } from './confetti'
 import './ground.css'
@@ -11,80 +12,119 @@ type Props = {
   onMenu:()=>void
 }
 
-function Envelope({onEnd}:{onEnd:()=>void}) {
+// Mantém o último quadro atrás do papel até a carta ser fechada.
+function Envelope({opening,onLetter}:Pick<Props,'onLetter'> & {opening:boolean}) {
   const [src]=useState(()=>base+(matchMedia('(orientation:portrait)').matches?'celular':'desktop'))
   const [fallback,setFallback]=useState(false)
   const [loaded,setLoaded]=useState(false)
   const player=useRef<HTMLVideoElement>(null)
   useEffect(()=>{
+    if(!opening)return
     if(!fallback) player.current?.play().catch(()=>setFallback(true))
-    const timer=setTimeout(()=>fallback?onEnd():setFallback(true),loaded?2167:5000)
+    const timer=setTimeout(()=>fallback?onLetter('reading'):setFallback(true),loaded?2167:5000)
     return ()=>clearTimeout(timer)
-  },[fallback,loaded,onEnd])
-  return fallback ? <img alt="" src={src+'.webp'} onLoad={()=>setLoaded(true)} onError={onEnd}/> :
+  },[fallback,loaded,opening,onLetter])
+  const finish=()=>{if(opening)onLetter('reading')}
+  return fallback ? <img alt="" src={src+'.webp'} onLoad={()=>setLoaded(true)} onError={finish}/> :
     <video ref={player} muted playsInline disablePictureInPicture aria-hidden="true" src={src+'.mp4'}
-      onEnded={onEnd} onError={()=>setFallback(true)}/>
+      poster={src+'.jpg'} onEnded={finish} onError={()=>setFallback(true)}/>
+}
+
+function Celebration({motion}:{motion:boolean}) {
+  const canvas=useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(()=>celebrate(canvas.current!,motion),[motion])
+  return <canvas id="particles" ref={canvas} aria-hidden="true"/>
 }
 
 function Letter({journey,onLetter,onMenu,motion}:Props & {motion:boolean}) {
   const dialog=useRef<HTMLDialogElement>(null)
-  const particles=useRef<HTMLDivElement>(null)
-  const done=useRef(!!journey.completed)
+  const [firstRead]=useState(!journey.completed)
+  const [reveal]=useState(firstRead && motion)
+  const reading=journey.letter==='reading'
+  const [ready,setReady]=useState(!reveal)
+  const skip=useRef<HTMLButtonElement>(null)
+
   useLayoutEffect(()=>{
     const box=dialog.current!
     box.showModal()
     box.scrollTop=0
-    if(motion) box.animate([{opacity:0,transform:'translateY(18vh) scale(.5)'},{opacity:1,transform:'none'}],
-      {duration:660,easing:'cubic-bezier(.22,.65,.29,1)'})
     return ()=>box.close()
-  },[motion])
+  },[])
+
   useLayoutEffect(()=>{
-    if(done.current) return
-    let active=true
-    let delay=580
-    const animations=motion ? Array.from(dialog.current!.querySelectorAll('p'),p=>{
-      const animation=p.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
-        {delay,duration:820,easing:'ease-out',fill:'both'})
-      delay+=Math.max(1250,(p.textContent?.length??0)*18)
-      return animation
-    }) : []
-    Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
-      if(!active||done.current)return
-      done.current=true
+    if(!reading)return
+    if(!motion || !reveal){
       onLetter('read')
-      celebrate(particles.current!,motion)
+      return
+    }
+    const words=dialog.current!.querySelectorAll<HTMLElement>('#message span')
+    const interval=Math.max(95,3900/Math.max(1,words.length-1))
+    const animations=Array.from(words,(word,i)=>word.animate([{opacity:0},{opacity:1}],
+      {delay:1150+i*interval,duration:480,fill:'both'}))
+    const timer=setTimeout(()=>setReady(true),1420)
+    let active=true
+    Promise.allSettled(animations.map(a=>a.finished)).then(()=>{
+      if(active)onLetter('read')
     })
-    return ()=>{active=false;animations.forEach(a=>a.cancel())}
-  },[motion,onLetter])
-  return <dialog ref={dialog} aria-label="Carta de aniversário" onCancel={e=>{e.preventDefault();onLetter(undefined)}}>
-    {letter.provisional && <small>Prévia · texto provisório</small>}
-    <b aria-hidden="true">✳</b>
-    <article>{letter.paragraphs.map((p,i)=><p key={i}>{p}</p>)}</article>
-    <div id="particles" ref={particles} aria-hidden="true"/>
-    <form onSubmit={e=>e.preventDefault()}>
-      {journey.completed ? <button type="button" className="primary" onClick={onMenu}>Rever os andares</button> :
-        <button type="button" id="skip" onClick={()=>dialog.current?.getAnimations({subtree:true}).forEach(a=>a.finish())}>Mostrar tudo</button>}
-      <button type="button" onClick={()=>onLetter(undefined)}>Fechar</button>
-    </form>
+    return ()=>{
+      active=false
+      clearTimeout(timer)
+      animations.forEach(a=>a.cancel())
+    }
+  },[motion,reading,onLetter,reveal])
+
+  useEffect(()=>{
+    if(ready && reading)skip.current?.focus({preventScroll:true})
+  },[ready,reading])
+
+  const close=()=>onLetter(undefined)
+  return <dialog ref={dialog} className={reveal?'unfold':''} aria-label="Carta de aniversário"
+    onCancel={e=>{e.preventDefault();close()}}>
+    {firstRead && !reading && <Celebration motion={motion}/>}
+    <article>
+      <div id="art" aria-hidden="true">
+        <svg viewBox="0 0 240 60" fill="none" stroke="currentColor" strokeWidth="1.4">
+          <path d="M0 30h58q47 2 38 14t-21-9q-9-17 18-11l27 14 27-14q27-6 18 11t-21 9 38-14h58"/>
+          <path fill="currentColor" d="M120 4l3 12 9 4-9 3-3 10-3-10-9-3 9-4z"/>
+        </svg>
+        <div className="seal">✦</div>
+      </div>
+      <div id="message">{letter.paragraphs.map((text,i)=>{
+        const Tag=i?'p':'h1'
+        return <Tag key={i}>{text.split(' ').map((word,j)=><span key={j}>{word} </span>)}</Tag>
+      })}</div>
+      {reveal && <div id="fold" aria-hidden="true"/>}
+    </article>
+    <footer inert={!ready && reading}>
+      <button ref={skip} className={reading?'letter-action':'letter-action primary'} id={reading?'skip':undefined}
+        onClick={reading?()=>onLetter('read'):onMenu}>{reading?'Mostrar tudo':'Rever os andares'}</button>
+      <button id="close" onClick={close}>Fechar</button>
+    </footer>
   </dialog>
 }
 
 export function GroundFloor(props:Props) {
   const {journey,onLetter}=props
-  const [motion,setMotion]=useState(()=>!matchMedia('(prefers-reduced-motion:reduce)').matches)
+  const mode=useSceneMotion()
+  const [enabled,setEnabled]=useState(false)
+  const motion=mode==='full'||enabled
   const opening=journey.letter==='opening'
+  const [showEnvelope,setShowEnvelope]=useState(opening)
   const button=useRef<HTMLButtonElement>(null)
   useEffect(()=>{
-    if(!journey.letter && journey.completed) button.current?.focus({preventScroll:true})
+    if(!journey.letter && journey.completed)button.current?.focus({preventScroll:true})
   },[journey.letter,journey.completed])
-  return <section className={'ground'+(opening?' opening':'')}>
+  return <section className="ground" data-motion={motion?'full':'reduced'}>
     <picture><source media="(orientation:portrait)" srcSet={base+'celular.jpg'}/>
       <img src={base+'desktop.jpg'} alt="" onError={e=>e.currentTarget.hidden=true}/></picture>
-    {opening && <Envelope onEnd={()=>onLetter('reading')}/>}
-    <header>{letter.provisional&&<small>Prévia · texto provisório</small>}<h1>{letter.arrival}</h1></header>
-    {!motion&&!journey.completed&&!journey.letter&&<button id="enable-motion" onClick={()=>setMotion(true)}>Ativar animações</button>}
+    {showEnvelope && journey.letter && <Envelope opening={opening} onLetter={onLetter}/>}
+    {!motion&&!journey.completed&&!journey.letter&&<button id="enable-motion" onClick={()=>setEnabled(true)}>Ativar animações</button>}
     <button id="envelope" ref={button} disabled={!!journey.letter}
-      onClick={()=>onLetter(journey.completed?'read':motion?'opening':'reading')}>
+      onClick={()=>{
+        const animate=motion&&!journey.completed
+        setShowEnvelope(animate)
+        onLetter(journey.completed?'read':animate?'opening':'reading')
+      }}>
       <span>{journey.completed?'Reler a carta':'Abrir a carta'}</span>
     </button>
     {(journey.letter==='reading'||journey.letter==='read')&&<Letter {...props} motion={motion}/>}

@@ -1,0 +1,34 @@
+/* O enquadramento vertical continua usando A.png. */
+#sol .cuts{position:absolute;pointer-events:none}
+#sol .reader picture{display:contents}
+#sol .reader picture img{z-index:auto;object-fit:fill;height:104dvh}
+@media (min-aspect-ratio:6/5) and (min-width:768px){
+  #sol{--card:15.55dvh;--fan:min(8.9vw,15.6dvh);background:#19091d}
+  #sol .scene{width:min(100vw,210dvh);isolation:isolate;background:#100712;box-shadow:0 0 80px #000}
+  #sol .wings,#sol .reader:after,#sol h1{display:none}
+  #sol .reader{inset:0;width:100%;height:100%;mask:none;translate:none;animation:ink-light 2s 1.35s ease both}
+  #sol .reader picture img{width:100%;height:100%;object-fit:fill;clip-path:url(#plate)}
+  #sol .reader:before{content:'';position:absolute;inset:25% 12% 0;background:radial-gradient(#3d072766 .58px,transparent .95px) 0 0/3px 3px,#ff3f8c url(/assets/tarot/trama.svg) repeat;clip-path:polygon(22% 0,78% 0,78% 43%,100% 58%,100% 100%,0 100%,0 58%,22% 43%)}
+  #sol .scene:before{inset:0;translate:none;width:auto;height:auto;border:0;box-shadow:none;padding:0}
+  #sol .reader i{top:33%;left:12.8%;width:.8%;box-shadow:0 0 2vw 1vw #ff973f80}
+  #sol .reader i+i{top:37%;left:84%}
+  #sol #again,#sol #exit{top:1%;height:6.4%;min-height:0;width:15%;left:9.6%;font:bold italic min(2.1vw,3.8dvh) Georgia;padding:0;box-shadow:1px .45dvh var(--ink)}
+  #sol .scene:before{content:"✦　☾　✦";inset:1% auto auto 9.6%;width:15%;height:6.4%;display:grid;place-items:center;color:var(--gold);font-size:2.5dvh;z-index:1;pointer-events:none}
+  #sol #exit{left:auto;right:9.5%;width:12%}
+  #sol #again{font-size:min(1.84vw,3.36dvh)}
+  #sol .slots{top:29.7%;gap:1.5%;--card:min(10.75vw,15.6dvh)}
+  #sol .slot{font-size:5dvh;background:#570d37;box-shadow:0 0 0 2px #150915,inset 0 0 0 .42dvh #ffb859,inset 0 0 0 .72dvh #170919;border:0}
+  #sol .slot:has(.flip){box-shadow:none;background:transparent}
+  #sol .slot small{font-size:clamp(12px,1.86dvh,25px);width:111%;left:-5.5%;color:#ffdfa4;text-shadow:1px 2px 2px #150915;background:#1c071a;line-height:1.55;border-radius:1em}
+  #sol header{top:56.75%}
+  #sol #hint{font-size:min(2.8vw,4.85dvh);line-height:1.17;text-shadow:0 .32dvh #130914,.1em .13em #130914;-webkit-text-stroke:.1em #130914;paint-order:stroke fill}
+  #sol:has(.revealed) header{top:66%}
+  #sol .fan{top:65%;--spread:5deg}
+  #sol .back{transform-origin:50% 668%}
+  #sol .fan:not(.shuffling) .back:hover{translate:-50% -5%}
+  #sol footer{top:76%;gap:1.6dvh}
+  #sol .gold,#sol .next{font:bold italic clamp(15px,2.9dvh,31px) Georgia}
+  #sol .next{background:#190a19;padding:6px 25px;border-radius:40px}
+  #sol .scene:after{inset:0;opacity:.5}
+  @keyframes ink-light{from{filter:brightness(.28)}to{filter:brightness(1)}}
+}

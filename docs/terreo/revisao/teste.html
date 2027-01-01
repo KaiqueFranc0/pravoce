@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacre de Ouro · Térreo</title>
+<link rel="stylesheet" href="papel.css">
+<link rel="stylesheet" href="lacre.css">
+<body data-teste data-phase="closed">
+<div id="scene" aria-hidden="true">
+  <video muted playsinline preload="auto"></video>
+  <img id="backup" alt="" hidden>
+</div>
+<div id="light"></div>
+<canvas id="party" aria-hidden="true"></canvas>
+<button id="envelope"><span>Abrir a carta</span></button>
+<main hidden>
+  <article aria-labelledby="heading">
+    <div id="art" aria-hidden="true"></div>
+    <div id="message"></div>
+  </article>
+  <footer>
+    <button id="action">Mostrar tudo</button>
+    <button id="close">Fechar</button>
+  </footer>
+</main>
+<script type="module" src="./lacre.js"></script>
+</body></html>

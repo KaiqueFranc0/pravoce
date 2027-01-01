@@ -67,7 +67,7 @@ Não avançar duas vezes por cliques repetidos. Pré-carregar mídia e cena; ini
 
 ## 8. 2º andar — Tarot
 
-- Estética esotérica artesanal: madeira, flores secas, velas e cristais; vista superior levemente inclinada.
+- Sol de Tinta, com a mesa voltada para a visitante e entrada gradual pelas cortinas ilustradas. A composição horizontal estende a cena até as laterais.
 - Cartas tradicionais Rider-Waite-Smith, somente imagens verificadas de edição em domínio público e sem tratamento gráfico protegido; registrar fonte, edição e licença. Se não houver fonte segura, usar placeholders até resolução.
 - Cinco trios definidos pelo autor, cada um com 3 cartas distintas, textos individuais (se desejados) e interpretação geral própria.
 - Ao começar tiragem, selecionar de forma aleatória um trio ainda não apresentado no ciclo atual e reservá-lo para essa tiragem; mostrar baralho com versos idênticos. A escolha de quaisquer três posições distintas revela o trio reservado em ordem definida. Trata-se de uma leitura simbólica preparada, não de uma simulação de sorteio genuíno em todas as 78 cartas.
@@ -79,22 +79,22 @@ Não avançar duas vezes por cliques repetidos. Pré-carregar mídia e cena; ini
 ## 9. 1º andar — Sala musical
 
 - Sala de música em 2.5D e interface digital verde/escura visualmente própria, sem copiar interface do Spotify.
-- Dois discos ou capas interativos. Cada seleção mostra apenas capa, título, descrição e ação para acessar no Spotify.
+- Dois discos interativos, “Suas notas” e “Talvez agrade”. A primeira escolha dispensa a dica até reiniciar a experiência. Ao terminar a animação, abrir os detalhes da playlist com o aviso e as ações de continuar ou acessar o Spotify.
 - Playlist 1: as músicas que a aniversariante postou nas notas do Instagram, com explicação direta.
 - Playlist 2: recomendação musical personalizada com base nessas músicas.
 - As playlists ainda serão criadas. Capas existentes no Spotify, obtidas por fonte autorizada ou fornecidas pelo autor; não baixar ou redistribuir faixas, não criar player ou integração de API, não buscar músicas protegidas.
-- Ao tocar em abrir playlist, apresentar aviso configurável de que ainda falta o último andar e ela poderá retornar às playlists. Opções: continuar experiência ou abrir Spotify mesmo assim.
+- Exibir o aviso configurável antes da saída, na própria janela de detalhes. Continuar por aqui fecha a janela e mantém o disco girando.
 - Ao confirmar link, salvar progresso e abrir URL oficial fornecida, preferencialmente em nova aba (com noopener/noreferrer) ou permitir abertura do app pelo dispositivo. Não prometer controle sobre navegador/app. Se a pessoa voltar ou recarregar a página, retomar o andar.
 - Na revisitação após concluir, não dizer falsamente que ainda falta um andar: usar aviso contextual ou dispensá-lo.
 - Links provisórios não apontam para músicas aleatórias; em desenvolvimento marcar como pendentes e não publicar antes de substituir.
 
-## 10. Térreo — Significado e carta
+## 10. Térreo — Lacre de Ouro
 
 - Base da escada da mesma faculdade, com envelope no cenário.
-- Após a última descida, apresentar automaticamente mensagem sobre a primeira conversa na escada, escrita pelo autor.
+- Após a última descida, mostrar o envelope com a ação “Abrir a carta”. A mensagem sobre a primeira conversa foi removida a pedido do responsável.
 - Envelope interativo: tocar/clicar para abrir; carta clássica, legível, em HTML/CSS, não imagem de texto. Aparecimento progressivo por parágrafos, com tempo de leitura confortável e modo de revelar tudo para movimento reduzido/acessibilidade.
 - A carta em si é a mensagem de feliz aniversário. Não criar uma nova declaração de aniversário separada como requisito.
-- Ao terminar a revelação do último parágrafo, disparar uma única animação de confetes; redução de partículas em aparelhos limitados e alternativa estática em movimento reduzido. Não depender de áudio.
+- Ao terminar a revelação do último parágrafo, disparar uma única animação de confetes, serpentinas e balões subindo. Reduzir partículas em aparelhos limitados e usar uma composição estática em movimento reduzido. Não depender de áudio. Reler a carta e recarregar após a conclusão preservam a leitura sem repetir a festa.
 - A experiência é considerada concluída após todos os parágrafos estarem visíveis; liberar revisitação e opção de reiniciar. A carta continua disponível para leitura.
 - Revisitação com seleção direta de qualquer ambiente; não exigir repetir desde o topo. Reinício geral confirma e limpa dados do projeto, retorna à introdução.
 
@@ -109,7 +109,7 @@ Proibir acesso comum a atalhos na primeira jornada; navegação do browser/reloa
 - Todos os seis ambientes e cinco transições aprovados visualmente, nas orientações mobile e desktop.
 - Fluxo principal e fluxo de pular todos os minijogos funcionam.
 - Arraste, placar e regras de jogo testados. No Tarot, testar o embaralhamento em cada tiragem, a revelação automática após a terceira escolha, cinco tiragens sem repetição, reload e revisitação.
-- Spotify confirma saída e mantém progresso. Térreo explica escada, envelope abre, parágrafos e confetes funcionam; revisitar/reiniciar são reais e testados.
+- Spotify confirma saída e mantém progresso. No térreo, o envelope abre, a folha se desdobra e a festa acontece uma vez após a leitura. Revisitação e reinício funcionam.
 - Nenhuma interação essencial depende de hover, áudio, instalação de aplicativo ou tela horizontal.
 - Sem placeholders não aprovados ou links inexistentes em produção. Sem erros de console relevantes; falhas de assets e de WebGL/vídeo têm fallback.
 - Build, lint, tipos e testes passam; README explica execução, personalização e deploy.

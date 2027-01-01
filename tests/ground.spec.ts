@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
 import {storageKey} from '../src/progress'
+import {musicHintKey} from '../src/config/playlists'
 import {scoreKey} from '../src/scenes/NerdApartment/game'
 import {tarotKey} from '../src/scenes/Tarot/draw'
 
@@ -18,8 +19,9 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
     const shot=async(name:string)=>{
       if(motion&&info.project.name==='chrome')await page.screenshot({path:'docs/terreo/integrado-'+name+'-'+width+'.png'})
     }
-    await page.goto('/')
+    await page.goto('/?movimento=auto')
     await page.waitForSelector('#envelope')
+    await expect(page.locator('.ground header')).toHaveCount(0)
     await expect(page.locator('.floor-menu')).toHaveCount(0)
     if(motion)await page.waitForTimeout(2300)
     await shot('chegada')
@@ -29,15 +31,24 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
       await page.waitForTimeout(1250)
       await shot('abertura')
       await page.waitForSelector('#skip')
+      await expect(page.locator('#message p:last-child span:last-child')).toHaveCSS('opacity','0')
+      await expect(page.locator('#particles')).toHaveCount(0)
       await expect(page.locator('.ground .primary')).toHaveCount(0)
       if(width===390)await page.reload()
     }
-    await page.waitForSelector('#particles i',{timeout:12000})
-    await page.waitForTimeout(600)
+    await page.waitForSelector('canvas#particles',{timeout:12000})
+    await expect(page.locator('#message p:last-child span:last-child')).toHaveCSS('opacity','1')
+    const particles=page.locator('#particles')
+    const frame=()=>particles.evaluate((canvas:HTMLCanvasElement)=>canvas.toDataURL().length)
+    const start=await frame()
+    await page.waitForTimeout(motion?1350:100)
+    const finish=await frame()
+    expect(finish).toBeGreaterThan(10000)
+    expect(start!==finish).toBe(motion)
     await shot('carta')
     await page.getByText('Fechar').click()
     await page.locator('#envelope').click()
-    await expect(page.locator('#particles i')).toHaveCount(0)
+    await expect(page.locator('#particles')).toHaveCount(0)
     await page.locator('.ground .primary').click()
     await page.reload()
     await expect(page.locator('.places')).toBeVisible()
@@ -51,8 +62,7 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
       }
       if(scene==='floor1'){
         await page.locator('[data-side=a]').click()
-        await page.locator('.copy button').first().click()
-        await expect(page.locator('#warning')).toHaveText('Abrir o Spotify?')
+        await expect(page.locator('#warning')).toHaveText('Você pode voltar à sala musical quando quiser.')
         await page.keyboard.press('Escape')
       }
       if(scene==='ground')await page.getByText('Fechar').click()
@@ -63,6 +73,6 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
     await page.getByText('Reiniciar experiência').click()
     await page.getByText('Apagar e recomeçar').click()
     await expect(page.locator('main')).toHaveAttribute('data-scene','intro')
-    expect(await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[storageKey,scoreKey,tarotKey,'controle'])).toEqual([null,null,null,'preservar'])
+    expect(await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k)),[storageKey,scoreKey,tarotKey,musicHintKey,'controle'])).toEqual([null,null,null,null,'preservar'])
   })
 }

@@ -66,8 +66,7 @@ for (const [width,height] of [[390,844],[1366,768]]) {
           await page.locator('#paper .gold').click()
         }else if(destination==='floor1'){
           await page.locator('[data-side=a]').click()
-          await page.locator('.copy .primary').click()
-          await page.locator('dialog .primary').click()
+          await page.locator('dialog .back').click()
         }
       }
     }

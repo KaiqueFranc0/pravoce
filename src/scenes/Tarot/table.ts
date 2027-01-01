@@ -9,9 +9,9 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
   const fan = el('.fan')
   const footer = el('footer')
   const paper = el('#paper') as HTMLDialogElement
-  const repeat = el('#repeat')
+  const repeat = el('#again')
   const back = new Image()
-  back.src = '/assets/tarot/verso.svg'
+  back.src = '/assets/tarot/sol.svg'
   let draw = restoreDraw()
   const trioForDraw = () => trios.find(t=>t.id===draw.id)!
   const resumeHint = () => draw.picks.length===1 ? 'Escolha mais duas cartas.' : 'Escolha a última carta.'
@@ -19,17 +19,9 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
   function showReading(){
     const trio=trioForDraw()
     el('#title').textContent=trio.titulo
-    el('#reading').textContent=trio.leitura
-    el('#notes').replaceChildren()
-    for(const {nome,texto} of trio.cartas as readonly {nome:string,texto?:string}[]){
-      if(!texto) continue
-      const line=document.createElement('p')
-      const label=document.createElement('strong')
-      label.textContent=nome+'. '
-      line.append(label,texto)
-      el('#notes').append(line)
-    }
-    el('#notes').hidden=!el('#notes').childElementCount
+    el('#names').textContent=trio.cartas.map(c=>c.nome).join(' · ')
+    el('#advice').textContent=trio.leitura
+    el('#memory').textContent=trio.memoria
     paper.showModal()
     paper.scrollTop=0
   }
@@ -51,13 +43,13 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
     flip.className = 'flip'
     flip.append(face)
     slot.replaceChildren(flip)
-    if (reduced.matches) return
+
     const x = from.left + from.width / 2 - to.left - to.width / 2
     const y = from.top + from.height / 2 - to.top - to.height / 2
     return flip.animate([
       { transform: `translate(${x}px,${y}px) rotate(${angle}) scale(${scale})` },
       { transform: 'translate(0,0) rotate(0deg) scale(1)' },
-    ], { duration: 330, easing: 'cubic-bezier(.2,.75,.25,1)' }).finished
+    ], { duration: reduced.matches ? 280 : 440, easing: 'cubic-bezier(.2,.75,.25,1)' }).finished
   }
   
   async function reveal(trio:Trio, deals:unknown[]) {
@@ -67,7 +59,7 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
     for (const [index, slot] of Array.from(slots.querySelectorAll<HTMLElement>(".slot")).entries()) {
       const label = document.createElement('small')
       label.textContent = trio.cartas[index].nome
-      slot.style.setProperty('--wait', index * 380 + 'ms')
+      slot.style.setProperty('--wait', index * 420 + 'ms')
       slot.append(label)
       slot.classList.add('revealed')
     }
@@ -152,7 +144,7 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
     fan.classList.remove('shuffling', 'running')
     repeat.hidden = !!draw.picks.length
     for (const card of fan.querySelectorAll('button')) card.disabled = !!card.hidden
-    hint.textContent = draw.picks.length ? resumeHint() : 'Escolha três cartas do leque.'
+    hint.textContent = draw.picks.length ? resumeHint() : 'Escolha três cartas'
     if (focusDeck && document.activeElement === document.body) fan.querySelector("button")?.focus({preventScroll:true})
   }
   
@@ -163,5 +155,22 @@ export function mountTable(root:HTMLElement,signal:AbortSignal) {
     draw = reserve(draw.history)
     startDraw(true)
   }
-  startDraw()
+  async function openCurtains(){
+    const veil = el('.veil')
+    const fabric = ['cortina','lateral','estrelas'].map(name=>{
+      const image=new Image()
+      image.src='/assets/tarot/'+name+'.svg'
+      return image.decode()
+    })
+    await Promise.allSettled([...fabric,back.decode(),(el('picture img') as HTMLImageElement).decode()])
+    if(document.hidden) await new Promise(resolve=>
+      document.addEventListener('visibilitychange',resolve,{once:true,signal}))
+    if(signal.aborted) return
+    root.classList.add('opening')
+    await waitForMotion(veil)
+    if(signal.aborted) return
+    veil.hidden=true
+    await startDraw()
+  }
+  void openCurtains()
 }

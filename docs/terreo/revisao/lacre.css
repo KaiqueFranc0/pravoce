@@ -1,0 +1,31 @@
+[hidden]{display:none!important}
+#scene,#backup{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#scene{background:center/cover url('../desktop.jpg')}
+body[data-phase=closed] #light{opacity:.38!important;background:linear-gradient(transparent 64%,#24100c)}
+button{font:500 clamp(15px,2dvh,18px) 'Segoe UI',sans-serif;color:#fffaee;cursor:pointer;min-height:44px;touch-action:manipulation;border:0;border-radius:32px;background:none}
+button:focus-visible{outline:3px solid #ffe29d;outline-offset:5px}
+#envelope{position:fixed;left:55.5%;transform:translateX(-50%);top:56%;bottom:4%;width:max(31%,240px);display:flex;justify-content:center;align-items:flex-end}
+#envelope span,#action{background:var(--button);color:var(--btn-text);border:1px solid #f0cd92;padding:11px 24px;border-radius:40px;box-shadow:0 4px 12px #180d1344}
+#envelope:hover span,#action:hover{background:#90283c}
+#close{padding:0 10px;text-shadow:0 1px 5px #1e0708}
+#close:hover{background:#fff2}
+main{overflow:auto;align-content:safe center;padding:24px 0 32px}
+footer{margin-top:max(26px,4vh);gap:12px}
+.seal{left:50%;translate:-50% 0}
+article p{font-size:clamp(16px,3.75cqw,25px)}
+article h1{font-size:clamp(27px,9.1cqw,61px)}
+@media(orientation:portrait){
+  #scene{background-image:url('../celular.jpg')}
+  #envelope{left:52%;width:70%;top:51%;bottom:15%}
+  article p{font-size:clamp(16px,5.25cqw,23px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+  article{width:min(75vw,555px)}
+  #message{padding:11cqw 8cqw}
+  article h1{font-size:6.6cqw;margin-bottom:2cqw}
+  article p{font-size:16px;line-height:1.32}
+  article p+p{margin-top:2cqw}
+  #envelope{bottom:1%}
+  footer{margin-top:20px}
+  main{padding:12px 0}
+}

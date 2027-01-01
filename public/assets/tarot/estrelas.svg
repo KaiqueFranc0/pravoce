@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 400">
+<defs>
+<path id="s" fill="#ffc16a" stroke="#1a0818" stroke-width="2" d="M0 -24Q3 -3 16 0Q2 3 0 24Q-3 3 -16 0Q-3 -3 0 -24"/>
+</defs>
+<use href="#s" x="59" y="53"/>
+<use href="#s" x="179" y="228"/>
+<use href="#s" transform="translate(46 317) scale(.65)"/>
+<use href="#s" transform="translate(133 43) scale(.5)"/>
+<path fill="#ffb336" stroke="#18091d" stroke-width="4" d="M177 85A39 39 0 1 0 211 137A32 32 0 0 1 177 85"/>
+<use href="#s" transform="translate(194 107) scale(.6)"/>
+<g fill="#ffdb8a"><circle cx="42" cy="184" r="3"/><circle cx="120" cy="294" r="3"/><circle cx="205" cy="335" r="3"/><circle cx="94" cy="124" r="2"/></g>
+</svg>

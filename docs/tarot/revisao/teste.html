@@ -1,0 +1,20 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sol de Tinta · Tarot</title>
+<link rel="stylesheet" href="/src/scenes/Tarot/tarot.css"><link rel="stylesheet" href="./sol.css"><link rel="stylesheet" href="./horizontal.css"></head>
+<body><main class="tarot" id="sol">
+<div class="scene">
+<svg class="cuts" aria-hidden="true" width="0" height="0"><defs>
+<clipPath id="plate" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" d="M0.000000 0.000000H1.000000V1.000000H0.000000Z M0.094498 0.006376H0.246411V0.078640H0.094498Z M0.785885 0.005313H0.905502V0.078640H0.785885Z M0.184809 0.224230L0.203349 0.189160L0.208134 0.204038L0.202153 0.226355L0.204545 0.251860L0.208134 0.278427L0.215311 0.321998L0.216507 0.340064L0.221890 0.360255L0.209330 0.365569L0.192584 0.314559L0.184211 0.249734Z M0.306818 0.569607L0.324761 0.293305H0.668660L0.688995 0.569607Z M0.350478 0.570670H0.655502V0.631243H0.350478Z M.134 .723L.245 .669L.35 .632L.55 .632L.67 .647L.756 .671L.872 .735L.802 1H.188Z"/></clipPath>
+</defs></svg>
+<div class="reader"><picture><source media="(min-aspect-ratio: 6/5) and (min-width: 768px)" srcset="./sol-desktop.png"><img alt="Mãos de uma cartomante sobre a mesa à luz de velas" src="./A.png"></picture><i></i><i></i></div>
+<button id="exit">Descer ↓</button>
+<div class="slots"></div>
+<header><h1>Sua tiragem</h1><p id="hint" role="status"></p></header>
+<div class="fan"></div>
+<button id="again" hidden>↻ Embaralhar</button>
+<footer hidden><button class="gold">Ler a mensagem</button><button class="next">Nova tiragem</button></footer>
+</div>
+<div class="wings" aria-hidden="true"><div></div><div></div></div>
+<div class="veil" aria-hidden="true"><div></div><div></div></div>
+<dialog id="reading" aria-labelledby="title"><div>✦　☾　✦</div><h2 id="title"></h2><p id="names"></p><p id="advice"></p><p id="memory"></p><form method="dialog"><button class="gold">Voltar à mesa</button></form></dialog>
+<dialog id="end"><h2>Fim da prévia</h2><p>No site, a escada leva à sala musical.</p><form method="dialog"><button class="gold">Voltar à mesa</button></form><button id="reset">Rever a abertura</button></dialog>
+</main><script type="module" src="./sol.ts"></script></body></html>

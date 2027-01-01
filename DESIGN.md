@@ -34,13 +34,13 @@ Camadas: fundo, móveis/varão/decoração, boneca base, roupas por categoria, a
 Sala acolhedora original, sofá, estante, livros e referências científicas, iluminação quente, mesa central. 2.5D com planos distintos e sombras de contato. Representação autoral do usuário, originalmente ilustrada, sem personagem protegido. Mãos ilustradas coerentes de mesmo ângulo e dimensões, animação preparação–revelação–resultado. Cinco opções claras, placar integrado, explicação humorística legível e botão para próxima partida. Não copiar interface ou cenário exato da série.
 
 ### 2º — Tarot
-Mesa de madeira em vista superior levemente inclinada; velas, cristais, flores/ervas secas, papel envelhecido. Aspecto esotérico artesanal, não necessariamente roxo/celestial. Baralho tradicional de edição de domínio público. Verso consistente para todas as cartas, faces nítidas e proporções preservadas. Embaralhamento, leque, seleção tridimensional aparente, virada via CSS/GSAP, pergaminho animado quando todas virarem. Chamas e sombras sutis se viável. Texto da leitura legível em HTML.
+Sol de Tinta, conforme revisão aprovada em 31/12/2026. Mesa vista por quem recebe a tiragem, mãos do outro lado, traços de tinta preta, magenta, violeta e dourado, cristais, velas e cortinas 2D. Enquadramentos próprios para celular e desktop. Baralho tradicional de edição de domínio público. Verso consistente para todas as cartas, faces nítidas e proporções preservadas. Embaralhamento, leque, seleção tridimensional aparente, virada via CSS/GSAP, pergaminho animado quando todas virarem. Chamas e sombras sutis se viável. Texto da leitura legível em HTML.
 
 ### 1º — Sala musical
-Ambiente físico de escuta, discos, objetos de áudio e iluminação verde/escura, com interface digital própria. Capas/discos como pontos de interação, detalhes de uma playlist por vez ou ambos conforme aprovação. Não clonar Spotify; preservar apenas referência estética. Exibir capa, título e descrição. Modal de aviso antes de link externo; não reproduzir áudio.
+Prata e sálvia, aprovado em 31/12/2026. Fundo escuro, toca-discos prateado e dois vinis em capas ilustradas à esquerda no desktop ou abaixo do aparelho em retrato. Entrada gradual de 2 s. Ao escolher um disco, ele sai da capa, gira no prato e o braço desce. A troca devolve o anterior à capa. A dica desaparece na primeira escolha. Mostrar título e descrição em uma janela escura, com fundo vermelho restrito ao aviso. Usar aviso contextual na revisita. Sem reprodução de áudio.
 
 ### Térreo
-Mesma arquitetura, base da escada visível, iluminação de início da noite coerente com terraço. Objeto com envelope em local plausível (mesa/apoio) e foco narrativo. Mensagem automática, toque para abrir envelope tridimensional aparente, papel clássico de alto contraste, parágrafos progressivos. Confetes no final da carta, pontuais, não sobrecarregar leitura. Painel de revisitação só após conclusão.
+Lacre de Ouro, aprovado em 31/12/2026. A mesma escada aparece atrás do envelope sobre a mesa, com luz do início da noite. A chegada não exibe mensagem. Ao toque, o envelope abre e a folha marfim se desdobra com moldura dourada e lacre vinho. As palavras aparecem gradualmente. Ao final, duas rajadas de confetes e serpentinas acompanham os balões que sobem atrás da folha. O painel de revisitação só fica disponível após a leitura.
 
 ## 4. Estratégia gráfica
 
@@ -74,8 +74,8 @@ Não presumir que geração de imagem, Blender ou FFmpeg estejam disponíveis; d
 - Closet: fundo mobile/desktop; móveis em camadas; boneca, 6 peças e respectivas versões/âncoras/teste de encaixe; decoração.
 - Nerd: fundo/composição mobile/desktop, planos de móveis, representação autoral, 5 gestos e preparação de mão, elementos de resultado.
 - Tarot: fundo, objetos decorativos, verso, imagens das cartas dos cinco trios, pergaminho.
-- Música: fundo, dois discos/capas fornecidas, elementos de luz/digital.
-- Térreo: fundo e planos coerentes com escada, envelope, carta em HTML e confetes.
+- Música: toca-discos e vinis em CSS, braço e capas em SVG.
+- Térreo: fundo e envelope da maquete, carta em HTML, confetes e balões em Canvas 2D.
 - UI: ícone de escada comum e botões acessíveis, fonte licenciada ou de sistema.
 
 ## 7. Aprovação

@@ -1,7 +1,11 @@
-import { useLayoutEffect, useRef } from 'react'
-import { aviso, playlists, type Side } from '../../config/playlists'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { aviso, musicHintKey, playlists, type Side } from '../../config/playlists'
 import { playlistUrl } from './destination'
+import { changeRecord } from './turntable'
 import './music.css'
+
+import { useSceneMotion } from '../../useSceneMotion'
 
 type Props = {
   selected?: Side
@@ -12,95 +16,99 @@ type Props = {
   onLeave: () => void
 }
 
-function Sleeve({side}:{side:Side}) {
-  return <span className="sleeve">
-    <img src={'/assets/music-room/' + playlists[side].capa} alt="" onError={event=>{
-      const image=event.currentTarget
-      const fallback='/assets/music-room/lado-'+side+'.svg'
-      if(image.getAttribute('src')!==fallback) image.src=fallback
-      else image.hidden=true
-    }}/>
-  </span>
+function Cover({side}:{side:Side}) {
+  const [failed,setFailed] = useState(false)
+  return <div className="cover" aria-hidden="true">
+    {failed ? <span>{playlists[side].titulo}</span> :
+      <img src={'/assets/music-room/'+playlists[side].capa} alt="" onError={()=>setFailed(true)}/>}
+  </div>
 }
 
 export function MusicRoom({selected,waiting,completed=false,onDescend,onSelect,onLeave}:Props){
+  const motion = useSceneMotion()
+  const room = useRef<HTMLElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const art = useRef<HTMLDivElement>(null)
-  const open = useRef<HTMLButtonElement>(null)
-  const start = useRef<DOMRect|null>(null)
-  const origin = useRef<HTMLButtonElement>(null)
-  const records = useRef<HTMLDivElement>(null)
+  const [current,setCurrent] = useState(selected)
+  const [playing,setPlaying] = useState(!!selected)
+  const [busy,setBusy] = useState(false)
+  const [pending,setPending] = useState(false)
+  const [hint,setHint] = useState(()=>{
+    if (selected) return false
+    try { return !localStorage.getItem(musicHintKey) } catch { return true }
+  })
   const record = selected && playlists[selected]
   const url = record && playlistUrl(record.url)
 
   useLayoutEffect(()=>{
-    const from=start.current
-    if(!selected) {
-      origin.current?.focus({preventScroll:true})
-      return
-    }
-    if(!art.current || !from) return
-    start.current=null
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const to=art.current.getBoundingClientRect()
-      art.current.animate([
-        {transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width})`},
-        {transform:'none'},
-      ],{duration:380,easing:'cubic-bezier(.2,.75,.2,1)'})
-    }
-    open.current?.focus({preventScroll:true})
+    if (selected) dialog.current?.showModal()
   },[selected])
 
-  function back(){
-    origin.current=records.current?.querySelector<HTMLButtonElement>('[data-side="'+selected+'"]') ?? null
-    onSelect()
+  async function choose(side:Side) {
+    const scene = room.current
+    if (!scene || busy || waiting || selected) return
+    setBusy(true)
+    setPending(false)
+    setHint(false)
+    try { localStorage.setItem(musicHintKey,'1') } catch { /* Navegação privada */ }
+    try {
+      await changeRecord(scene,current,side,
+        value=>flushSync(()=>setCurrent(value)), active=>flushSync(()=>setPlaying(active)))
+    } catch {
+      // Se o navegador interromper o movimento, manter a escolha acessível.
+      setCurrent(side)
+      setPlaying(true)
+    } finally {
+      setBusy(false)
+    }
+    if (scene.isConnected && !scene.inert) onSelect(side)
   }
 
-  return <section className={'music-room'+(selected?' selected':'')} inert={waiting}
-    onKeyDown={e=>{if(e.key==='Escape' && selected && !dialog.current?.open) back()}}>
-    <picture><source media="(orientation:portrait)" srcSet="/assets/music-room/celular.webp"/>
-      <img src="/assets/music-room/desktop.webp" alt="" onError={e=>e.currentTarget.hidden=true}/>
-    </picture>
-    <button className="music-stairs" aria-label="Descer a escada" onClick={onDescend}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h5v5h5v5h5v5h5M13 3l8 8m-6 0h6V5"/></svg>
-    </button>
-    <section className="choice" hidden={!!selected}>
-      <h1>Escolha um disco</h1>
-      <svg className="arrow" aria-hidden="true" viewBox="0 0 176 60" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M171 5C137 70 88 45 105 28S140 74 5 24m18-6L4 24l12 17"/></svg>
-      <div className="records" ref={records}>
-        {(['a','b'] as const).map(side=><button key={side} data-side={side}
-          aria-label={'Lado '+side.toUpperCase()+', '+playlists[side].titulo}
-          onClick={e=>{
-            start.current=e.currentTarget.firstElementChild!.getBoundingClientRect()
-            onSelect(side)
-          }}>
-          <Sleeve side={side}/><span>{playlists[side].titulo}</span>
-        </button>)}
+  return <section ref={room} className={'music-room'+(playing?' playing':'')} data-motion={motion} inert={waiting} aria-busy={busy}>
+    <header>
+      <div className="brand">
+        <svg viewBox="0 0 40 36" aria-hidden="true">
+          {[4,10,15,7,12,8,4].map((n,i)=><path key={i} d={`M${3+5.5*i} ${18-n}v${2*n}`}
+            stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>)}
+        </svg>SALA DE MÚSICA
       </div>
-    </section>
-    {selected && record && <section className="detail" aria-labelledby="name">
-      <div className="art" ref={art}><Sleeve side={selected}/></div>
-      <div className="copy">
+      <button className="exit music-stairs" aria-label="Descer a escada" onClick={onDescend}>Descer <span>↓</span></button>
+    </header>
+    <div className="shelf records">
+      {(['a','b'] as const).map(side=><div key={side} data-album={side} className={'album'+(current===side?' selected':'')}>
+        <button className="pick" data-side={side} aria-label={playlists[side].titulo}
+          aria-disabled={busy} aria-haspopup="dialog" onClick={()=>choose(side)}/>
+        <div className={'disc '+(side==='a'?'one':'two')}/>
+        <Cover side={side}/>
+      </div>)}
+    </div>
+    <div className="deck" aria-hidden="true">
+      <div className="machine">
+        <div className="platter">
+          <div className="mat"/>
+          {current && <div className={'disc '+(current==='a'?'one':'two')+(playing?' spinning':'')}/>}
+          <div className="pin"/>
+        </div>
+        <div className="joint"/><div className="slot"/><div className="knob"/><div className="tag"/>
+        <div className="model">33 ⅓&emsp;●&emsp;45</div>
+        <img className="arm" src="/assets/music-room/braco.svg" alt=""/>
+      </div>
+    </div>
+    {hint && <div className="hint">Toque em um dos discos</div>}
+    {record && <dialog ref={dialog} className="popup" aria-labelledby="name" aria-describedby="description warning"
+      onClick={e=>{if(e.target===e.currentTarget) e.currentTarget.close()}}
+      onClose={()=>{
+        room.current?.querySelector<HTMLButtonElement>('[data-side="'+selected+'"]')?.focus({preventScroll:true})
+        onSelect()
+      }}>
+      <div className="box">
         <h2 id="name">{record.titulo}</h2>
-        <p>{record.descricao}</p>
-        <button ref={open} className="primary" onClick={()=>dialog.current?.showModal()}>
-          Abrir no Spotify <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
-        </button>
-        <button id="back" onClick={back}>Voltar aos discos</button>
+        <p id="description">{record.descricao}</p>
+        <small id="warning">{completed?aviso.revisita:aviso.texto}</small>
+        {url ? <a className="cta" href={url} target="_blank" rel="noopener noreferrer" onClick={onLeave}>{aviso.sair} ↗</a> :
+          <button className="cta" onClick={()=>setPending(true)}>{aviso.sair} ↗</button>}
+        {pending && <p role="status">{aviso.pendente}</p>}
+        <button className="back" id="back" autoFocus onClick={()=>dialog.current?.close()}>{aviso.continuar}</button>
       </div>
-    </section>}
-    <dialog ref={dialog} aria-labelledby="warning">
-      <h2 id="warning">{completed?'Abrir o Spotify?':aviso.titulo}</h2>
-      <p>{completed?'Você pode voltar à sala musical quando quiser.':aviso.texto}</p>
-      <form method="dialog">
-        <button className="primary">{completed?'Voltar à sala':aviso.continuar}</button>
-        {url ? <a href={url} target="_blank" rel="noopener noreferrer" onClick={()=>{
-          onLeave()
-          dialog.current?.close()
-        }}>{completed?'Abrir no Spotify':aviso.sair} ↗</a> :
-          <><button type="button" disabled aria-describedby="pending">{completed?'Abrir no Spotify':aviso.sair} ↗</button>
-          <small id="pending">Prévia · Link da playlist pendente</small></>}
-      </form>
-    </dialog>
+    </dialog>}
   </section>
 }

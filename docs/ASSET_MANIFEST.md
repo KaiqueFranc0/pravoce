@@ -233,3 +233,35 @@ MD3 interativa — docs/apartamento/md3/teste.html reutiliza sala.webp, gestos.j
 Sala A4 — docs/apartamento/maos/{A,B}.png são renders transparentes em 1600×900 com Cycles no Blender 4.5.18. Fonte procedural em tools/blender/maos_toon.py. sala-A.jpg e sala-B.jpg apresentam os mesmos renders no cenário existente. Estudos locais sem créditos.
 
 Sala A4 integrada — public/assets/nerd-apartment/{gestos,inseticida,letra-l}.jpg vêm dos anexos usados nos mockups aprovados. Fundo sala.webp e mãos SVG de hand.ts mantidos. Sem renders 3D no jogo. Capturas em docs/apartamento/md3/integrado-{rodada,resultado}-{390,1366}.png. Sem publicação.
+
+## Tarot — quatro estudos de 31/12/2026
+
+docs/tarot/revisao contém A, B e D gerados a partir dos dois anexos de 30/12 às 23h48. Quatro tentativas autorizadas, uma recusada pelo gerador. C.html usa a ilustração B e as cartas 3, 17 e 19 do acervo do site. C.png é a captura dessa composição no Chrome. Sem alterações em produção.
+
+Sol de Tinta · prévia estática e interativa em docs/tarot/revisao. teste.html, sol.css, sol.ts e verso solar sol.svg. Usa o topo de A.png, gravuras do catálogo existente e textos de tiragens.md. Capturas sol-390 e sol-1366 em seleção e revelação. Sem novas gerações.
+
+Cortinas vetoriais originais para a prévia em docs/tarot/revisao — cortina.svg, estrelas.svg e lateral.svg. Capturas sol-390open.jpg e sol-1366open.jpg. Sem créditos adicionais.
+
+docs/tarot/revisao/sol-desktop.png — mockup estático a partir de A.png e sol-1366ready.jpg, uma geração autorizada para desktop.
+
+Sol de Tinta horizontal — horizontal.css e trama.svg em docs/tarot/revisao. Recorte SVG no HTML esconde o dedo extra e os elementos estáticos de sol-desktop.png. A arte original está preservada. Capturas sol-1366 atualizadas.
+
+## Sol de Tinta integrado · 31/12/2026
+
+Em public/assets/tarot, sol-mobile.webp (744.986 bytes) e sol-desktop.webp (814.758 bytes) são conversões WebP Q92 pelo FFmpeg local das propostas A.png e sol-desktop.png. O carregamento usa o mesmo critério do enquadramento, com desktop a partir de 768 px e proporção mínima de 6:5. Verso sol.svg, cortina.svg, estrelas.svg, lateral.svg e trama.svg vêm da prévia. As 15 gravuras existentes continuam em uso. Sem novas gerações ou dependências.
+
+Sala musical — docs/musica/revisao apresenta 16 capturas de mockups HTML/CSS e SVG autorais, 1366×768 e 390×844, e uma prancha comparativa. Capas provisórias. Referência de movimento https://br.pinterest.com/pin/816629344975833053/ consultada por quadros visuais, sem incorporar material do pin. Sem áudio ou créditos.
+
+Prata e sálvia · docs/musica/revisao/teste.html, sala.css e sala.js reaproveitam os vetores e o toca-discos da proposta A. Capturas teste-celular.jpg e teste-desktop.jpg via Brave. Sem áudio, dependências novas ou geração paga. Capas provisórias.
+
+Sala musical integrada · 31/12/2026
+
+Em public/assets/music-room, suas-notas.svg (6.223 bytes), talvez-agrade.svg (6.229 bytes) e braco.svg (978 bytes) vêm dos vetores da prévia aprovada. As capas usam o filtro de granulação incorporado no SVG. O toca-discos e os vinis são CSS. Os fundos WebP e as capas lado-a.svg e lado-b.svg da versão antiga ficaram fora do carregamento da cena. Capturas atualizadas em docs/musica/integrada-*.png. Sem música incorporada, serviços pagos ou dependências novas.
+
+Térreo · estudos A a D em docs/terreo/revisao. Galeria, quatro sequências automáticas em HTML, CSS, SVG e Canvas, 24 imagens JPG de abertura, leitura e celebração, mais comparativo.jpg. Reutilizam os fundos e vídeos de docs/terreo e os parágrafos de src/config/birthday-letter.ts. Sem novas dependências, créditos ou publicação.
+
+Lacre de Ouro · docs/terreo/revisao/teste.html, lacre.css e lacre.js reutilizam cena.js, papel.css, festa.js e os arquivos locais de abertura do envelope. Capturas lacre-390-entrada.jpg, lacre-390-festa.jpg, lacre-1366-entrada.jpg e lacre-1366-festa.jpg obtidas no Brave. Sem novos créditos, dependências ou mídia externa.
+
+Lacre de Ouro integrado · 31/12/2026
+
+Reutiliza os seis arquivos de public/assets/ground-floor. No celular, JPG de 211.463 bytes, MP4 de 380.977 bytes e alternativa WebP de 403.804 bytes. No desktop, JPG de 349.435 bytes, MP4 de 575.594 bytes e alternativa WebP de 527.970 bytes. Os arquivos de abertura são carregados ao tocar no envelope. Moldura e lacre em CSS e SVG, texto HTML e animação de confetes, serpentinas e oito balões em Canvas 2D. As capturas docs/terreo/integrado-*.png mostram chegada, abertura, carta e menu no Chrome. Sem novas dependências ou mídia externa.

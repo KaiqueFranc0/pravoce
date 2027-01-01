@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Térreo · Quatro finais para a carta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;background:#171619;color:#fff6ea;font:16px/1.5 'Segoe UI',Arial,sans-serif;width:min(1200px,92%)}
+header{padding:5vh 0 1.5em}
+small{letter-spacing:.2em;color:#e5b58d;font-size:12px;font-weight:bold}
+h1,h2{font:normal clamp(38px,5vw,78px)/1.05 Georgia;letter-spacing:-.045em;margin:.25em 0}
+h2{font-size:clamp(30px,3vw,54px)}
+p{margin:.6em 0;max-width:70ch;color:#d4ccc5;text-wrap:pretty}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+a{color:inherit;text-underline-offset:.28em}
+nav a,.watch{padding:10px 17px;border:1px solid #ffffff40;border-radius:50px;text-decoration:none}
+section{padding:36px 0 60px;border-top:1px solid #ffffff33}
+section header{padding:0 0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.watch{background:var(--color);color:#1a1821;font-weight:600;margin-right:8px;display:inline-block}
+a:hover{filter:brightness(1.2);text-decoration:underline}
+.pair{display:grid;grid-template-columns:3.85fr 1fr;gap:1.5%;align-items:center}
+img{display:block;width:100%;border-radius:6px}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--color);margin-bottom:18px}
+details .pair{margin-top:20px}
+@media(max-width:700px){.pair{grid-template-columns:1fr;gap:15px}.pair a:nth-child(2){width:70%;justify-self:center}section{padding-bottom:26px}nav a{font-size:14px;padding:8px 12px}}
+</style>
+<header>
+<small>TÉRREO　 /　 ESTUDOS DE MOVIMENTO</small>
+<h1>Uma carta, quatro finais</h1>
+<p>O envelope se abre na escada. A folha se desdobra e as palavras aparecem aos poucos. A festa começa quando a última frase fica visível.</p>
+<nav></nav>
+<p>Os estudos usam a mensagem provisória. Cada animação se repete automaticamente e os botões da carta são apenas ilustrativos.</p>
+</header>
+<script>
+const variants=[
+ ['A','Lacre de ouro','#ffda98','O lacre reaparece no rodapé da folha. Duas rajadas de papel dourado e vinho acompanham os balões que sobem pelas laterais.'],
+ ['B','Céu de aniversário','#c3c9ff','Uma lua dourada ilumina a carta azul. Confetes em forma de estrela caem devagar entre balões lilás, azuis e dourados.'],
+ ['C','Folha de caderno','#92ddcb','A folha pousa inclinada, presa com fita xadrez. Chovem círculos de papel e serpentinas entre balões de pêssego e menta.'],
+ ['D','Festa de corações','#ffb5c8','Um cartão listrado abre com o título em destaque. Balões em forma de coração sobem entre confetes vermelhos e cor-de-rosa.']
+]
+for(const [id,name,color,description] of variants){
+  document.querySelector('nav').insertAdjacentHTML('beforeend',`<a href="#${id}">${id} · ${name}</a>`)
+  const pair=state=>`<div class="pair">${[1366,390].map(w=>{
+    const src=id+'-'+w+'-'+state+'.jpg'
+    return '<a href="'+src+'"><img alt="'+name+' · '+state+' · '+(w===390?'celular':'desktop')+'" src="'+src+'"></a>'
+  }).join('')}</div>`
+  document.body.insertAdjacentHTML('beforeend',`<section id="${id}" style="--color:${color}">
+  <header><div><h2>${id} · ${name}</h2><p>${description}</p></div>
+  <div><a class="watch" href="cena.html?tema=${id}">▶ Ver animação</a></div></header>
+  ${pair('final')}
+  <details><summary>Abertura e leitura gradual</summary>${pair('abertura')}${pair('leitura')}</details></section>`)
+}
+</script></html>

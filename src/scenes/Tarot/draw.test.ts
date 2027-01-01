@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { reserve, finish } from './draw'
-import { trios } from '../../config/tarot-trios'
+import { catalogo, trios } from '../../config/tarot-trios'
 
 test('cinco leituras distintas, cada uma com três cartas diferentes',()=>{
   expect(new Set(trios.map(t=>t.id)).size).toBe(5)
@@ -20,5 +20,14 @@ test('a reserva não consome o trio e a conclusão é idempotente',()=>{
     finish(d)
     expect(history).toHaveLength(i+1)
     if(history.length%5===0)expect(new Set(history.slice(-5)).size).toBe(5)
+  }
+})
+
+test('Sol de Tinta utiliza as quinze gravuras e uma memória em cada leitura',()=>{
+  const cards=trios.flatMap(t=>t.cartas.map(c=>c.nome))
+  expect(cards.sort()).toEqual(Object.keys(catalogo).sort())
+  for(const trio of trios){
+    expect(trio.leitura.trim()).not.toBe('')
+    expect(trio.memoria.trim()).not.toBe('')
   }
 })

@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+body{margin:0;background:#120916}
+#sol{--card:min(27vw,14.5dvh);--fan:min(19.5vw,11.7dvh);--spread:8deg;--gold:#ffba59;--ink:#150a16;background:radial-gradient(ellipse at center,#d61c67,#34092a 70%);color:var(--ink)}
+.scene{position:relative;width:min(100%,62dvh);height:100%;margin:auto;background:radial-gradient(ellipse at 40% 35%,#ff4e9e,#ed3387 40%,#91185f 90%);box-shadow:0 0 100px #0b0415}
+.reader{position:absolute;width:100%;height:41%;overflow:hidden;background:#170919;mask-image:linear-gradient(black 90%,transparent)}
+.reader img{width:100%;height:100%;object-fit:fill;position:absolute;top:0;left:0;height:104dvh}
+.reader i{position:absolute;top:76%;left:9%;width:2%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 30px 13px #ffaf3daa;background:#ffdc76;animation:glow 1.3s ease-in-out infinite alternate}
+.reader i+i{left:92%;top:72%;animation-delay:-.7s}
+@keyframes glow{to{opacity:.39;scale:.86}}
+.scene:after,.veil div:after,.wings div:after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");mix-blend-mode:multiply;z-index:4;pointer-events:none}
+#sol #exit,#sol #again,#sol .gold{border:3px solid var(--ink);border-radius:99px;background:var(--gold);color:var(--ink);font:bold italic clamp(15px,2.5dvh,25px) Georgia,serif;box-shadow:2px 4px var(--ink);padding:10px 21px}
+#sol #exit,#sol #again{position:absolute;top:1.6%;right:2%;width:27%;height:6.5%;padding:0;min-height:38px;z-index:6}
+#sol #again{left:3%;width:auto;height:auto;padding:6px 12px;font-size:clamp(13px,1.9dvh,18px)}
+#sol .slots{top:40%;gap:calc(var(--card)*.12)}
+#sol .slot{background:#40082745;border:2px dashed #4f0e36;color:#300822}
+#sol .slot:has(.flip){border-color:transparent}
+#sol .flip:before,#sol .back{background:#180916 url(sol.svg) center/100% 100%;box-shadow:0 0 0 2px #160b14,3px 6px #160915cc}
+#sol .slot small{font:bold clamp(12px,1.8dvh,20px) Georgia;text-shadow:1px 2px #210518}
+#sol header{top:66%;color:#21071c;text-shadow:none;pointer-events:none}
+#sol h1{font:900 italic clamp(25px,4.8dvh,50px)/1 Georgia;margin:0 0 .12em;letter-spacing:-.05em}
+#sol #hint{font:bold italic clamp(14px,2.25dvh,24px)/1.25 Georgia;color:#ffe3ad;text-shadow:1px 2px #2c0816}
+#sol .fan{top:77%}
+#sol .shuffling.running .back{animation:shuffle 2.35s cubic-bezier(.45,0,.25,1) calc(var(--order)*44ms) both}
+#sol .revealed .flip{animation:flip .63s cubic-bezier(.4,0,.2,1) var(--wait) both}
+#sol .revealed small{animation:paper .28s ease-out calc(var(--wait) + .34s) both}
+#sol:has(.revealed) header{top:72%}
+#sol:has(.revealed) h1{display:none}
+#sol footer{top:78%;gap:1dvh}
+#sol .next,#sol #reset{font:bold italic 18px Georgia;color:#fff1c0}
+#sol dialog{border:4px solid #150712;border-radius:8px;background:#ffe1a8;color:#321024;box-shadow:7px 9px #120819;animation:paper .36s both}
+#sol dialog::backdrop{background:#13051cd4}
+#sol h2{font-weight:bold}
+#sol #names{padding:10px 0;border-block:1px solid #872444;text-align:center;font-size:.91em}
+#advice{font-weight:bold;font-size:1.15em}
+#sol #reset{margin-top:24px;color:#5d163e}
+.veil,.wings{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between}
+.veil{z-index:8;background:#040206}
+.veil div,.wings div{position:relative;background:center/100% 100% no-repeat}
+.veil div{width:50.1%;flex:none;background-image:url(cortina.svg);transform-origin:left top;overflow:hidden}
+.veil div+div,.wings div+div{scale:-1 1;transform-origin:center}
+.veil div:before{content:"";position:absolute;inset:0 10% 0 0;background:url(estrelas.svg) right center / auto 49% repeat}
+.wings{display:none;z-index:2}
+.wings div{width:min(24vw,calc(50vw - 33dvh));background-image:url(lateral.svg);filter:drop-shadow(6px 5px #12091a77)}
+.wings div:after{mask:url(lateral.svg) center/100% 100%}
+#sol.opening .veil{animation:light 3.55s linear both}
+.opening .veil div{animation:drawApart 2.8s .75s cubic-bezier(.6,.03,.25,1) both}
+@keyframes light{0%{filter:brightness(0)}22%{filter:brightness(.87);background:#06000a}62%,100%{filter:brightness(1);background:transparent}}
+@keyframes drawApart{0%{transform:translateX(0)}40%{transform:translateX(-28%) skewX(-3deg)}100%{transform:translateX(-104%)}}
+@media(max-height:540px){#sol{--card:13dvh;--fan:10dvh}#sol #exit,#sol #again{font-size:11px;min-height:24px;height:26px}#sol #again{padding:0 6px}#sol h1{font-size:16px}#sol #hint,#sol .slot small{font-size:11px}#sol footer{gap:0}#sol .gold,#sol .next{font-size:14px;min-height:33px;padding:5px 9px}}
+#sol #again{right:auto}
+#sol{--spread:10.7deg;--fan:min(17.4vw,10.5dvh)}
+#sol .fan{top:76%}
+#sol .back{transform-origin:50% 230%}
+#sol .fan:not(.shuffling) .back:hover{z-index:2}
+#sol .slot{border:1px solid #81113c;background:#660d3561;box-shadow:inset 0 0 0 4px #e7318560,inset 0 0 0 5px #ffb57e88;color:#ffd292}
+#sol .slot:has(.flip){border-color:transparent}
+#sol:has(.revealed) header{top:71.5%}
+#sol:has(.revealed) #hint{padding:0 8px}
+#sol .scene{background:radial-gradient(ellipse at 40% 36%,#ff56a3,#ef358b 45%,#91185f 90%)}
+#sol #reading #memory{font-style:italic}
+@media(min-aspect-ratio:4/5){
+  #sol{background:radial-gradient(ellipse at center top,#19091b 23%,transparent 45%),radial-gradient(ellipse at 50% 48%,#ee3189,#761143 60%,#230625 75%)}
+  .wings{display:flex}
+  #sol .scene{width:min(80vw,112dvh);background:none;box-shadow:none}
+  #sol .reader{width:65dvh;left:50%;translate:-50%;mask-image:linear-gradient(black 89%,transparent),linear-gradient(90deg,transparent,#000 14% 88%,transparent);mask-composite:intersect}
+  #sol #exit{width:18dvh;right:calc(50% - 31dvh)}
+  #sol #again{left:calc(50% - 31dvh)}
+  #sol .slots{gap:4dvh}
+  #sol .scene:after{inset:0 -30vw}
+  #sol .scene:before{content:"✦　☾　✦";position:absolute;top:34%;left:50%;translate:-50%;width:92dvh;height:92dvh;color:#fba34a60;border:2px solid #ffbd5755;box-shadow:0 0 0 12px #fc7a7d20,0 0 0 14px #fb8f6150;border-radius:50%;text-align:center;font-size:5dvh;padding-top:4dvh}
+  #sol .scene:before{content:""}
+}
+@media(max-height:540px){#sol #exit{font-size:12px}#sol .fan{top:78%}}
+#sol .fan{--spread:10.7deg}
+/* A luz chega ao centro da mesa antes de aparecer o leque. */
+.opening .reader{animation:approach 1.55s 1.75s cubic-bezier(.22,.65,.25,1) both}
+.opening .scene:after{animation:illuminate 1.85s 1.38s ease-out both}
+.opening header{animation:lettering .68s 2.75s ease-out both}
+.opening .reader:after{content:"";position:absolute;inset:0 0 auto 71%;height:19%;background:#150918;mask-image:linear-gradient(to left,black 91%,transparent)}
+@keyframes approach{from{transform:translateY(-5dvh);filter:brightness(.45)}to{transform:none;filter:brightness(1)}}
+@keyframes illuminate{from{background-color:#240911;opacity:.95}to{background-color:transparent;opacity:1}}
+@keyframes lettering{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){@keyframes approach{from{transform:translateY(-1.5dvh);filter:brightness(.45)}to{transform:none;filter:brightness(1)}}}

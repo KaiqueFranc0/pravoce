@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900" preserveAspectRatio="none">
+<defs>
+ <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><circle r="1.65" cx="3" cy="3" fill="#17091d"/></pattern>
+ <g id="fold">
+  <path fill="#16091d" d="M0 0H124L108 900H-18Z"/>
+  <path fill="#812280" d="M9 0H102Q53 440 77 900H-4Q29 368 9 0"/>
+  <path fill="#d92689" d="M9 0H74Q46 246 56 400L47 337Q28 672 65 900H9Q27 297 9 0"/>
+  <path fill="#ff5793" d="M16 0H40Q11 407 27 606L20 493L17 719Q10 563 16 0"/>
+  <path fill="url(#dots)" d="M70 0H108L89 900H26Q52 627 43 409Z"/>
+  <path fill="#14091b" d="M102 0Q69 233 84 446L88 362L96 713L106 900H75L82 804L73 848Q52 327 102 0"/>
+  <path stroke="#250b21" fill="none" stroke-width="2" d="M6 12Q25 331 5 568M52 712L65 880M61 726L67 801M79 11L69 93"/>
+ </g>
+</defs>
+<rect width="400" height="900" fill="#150819"/>
+<use href="#fold"/><use href="#fold" x="111"/><use href="#fold" x="224"/>
+<path fill="#5c165e" d="M345 0H398V900H331Z"/>
+<path fill="#f33e85" d="M354 0H390V900H347Q366 451 354 0"/>
+<path stroke="#160919" stroke-width="8" fill="#ffac41" d="M365 -5H398V905H365Z"/>
+<path stroke="#270d1b" stroke-width="6" stroke-dasharray="12 14" d="M381 0V900"/>
+</svg>
