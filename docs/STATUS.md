@@ -532,3 +532,5 @@ Em docs/presente/index.html, A abre lateralmente e inclina a bandeja em 3,1 s. B
 A tampa abre para o lado e a chave permanece presa à bandeja durante os 3,1 s. A versão sem WebGL acompanha o movimento. Removidos estudos substituídos, ativos duplicados e o antigo closet de arraste. O responsável autorizou o commit e o push incluindo a edição provisória da carta.
 
 Passaram typecheck, lint, build, 53 testes unitários e 12 casos de Playwright selecionados entre Chrome e WebKit. O teste de foco na chegada foi atualizado para o botão Jogar. O Vite alerta sobre o tamanho do módulo 3D (629 kB). Sem teste em celular físico.
+
+01/01/2027 · Playlists e revisitação. Endereços diretos do Spotify por ID, sem parâmetros de compartilhamento. Capas recebidas aplicadas na ordem solicitada. Sala A4 com Anton local e menu no cabeçalho. Posição ajustada no tarot. Typecheck, lint, build, 53 testes unitários e 6 casos em Chrome e WebKit aprovados. Conferência no Brave desktop em seis tamanhos. Navegação ao Spotify interceptada nos testes. Sem Android físico ou validação de acesso da destinatária.

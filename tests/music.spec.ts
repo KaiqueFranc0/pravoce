@@ -72,17 +72,11 @@ for(const [width,height] of [[390,844],[1366,768],[360,800],[430,932],[1920,1080
 }
 
 test('Confirmação de ambas as playlists com navegação interceptada',async({context,page})=>{
-  const urls=['A','B'].map(letter=>'https://open.spotify.com/playlist/'+letter.repeat(22))
+  const urls=[playlists.a.url,playlists.b.url]
   const visits:string[]=[]
   await context.route('https://open.spotify.com/**',route=>{
     visits.push(route.request().url())
     return route.fulfill({body:'Teste local',contentType:'text/html'})
-  })
-  await page.route('**/src/config/playlists.ts*',async route=>{
-    const response=await route.fetch()
-    let i=0
-    const body=(await response.text()).replace(/url:\s*"[^"]*"/g,()=> 'url: "'+urls[i++]+'"')
-    await route.fulfill({response,body})
   })
   await enter(page)
   for(let i=0;i<2;i++){

@@ -38,7 +38,9 @@ for(const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,1080
     await expect(doll).toHaveAttribute('src',/base.png$/)
     await page.locator('#help').click()
     await page.keyboard.press('Escape')
-    for(const i of all?Array.from({length:18},(_,i)=>i):[15]){
+    const looks=all?[0,...Array.from({length:18},(_,i)=>i)]:[15]
+    for(const [round,i] of looks.entries()){
+      const expected=round===0?'Gostava mais das roupas que voce fazia':quotes[i].join(' ')
       const choices=[Math.floor(i/6),Math.floor(i/2)%3,i%2]
       for(const [row,n] of choices.entries()){
         if(n===2)await game.locator('.prev').nth(row).click()
@@ -56,16 +58,16 @@ for(const [width,height] of [[360,800],[390,844],[430,932],[1366,768],[1920,1080
         await expect(bubble).toHaveCount(0)
       }
       await expect(game).toHaveAttribute('data-state','shown')
-      if(!quotes[i].length){
+      if(!expected){
         await expect(bubble).toHaveCount(0)
         await page.locator('#again').click()
         await expect(game).toHaveAttribute('data-state','choosing')
         continue
       }
       await expect(bubble).toBeVisible()
-      await expect(page.getByRole('status')).toHaveText(quotes[i].join(' '))
+      await expect(page.getByRole('status')).toHaveText(expected)
       const widths=await bubble.locator('text:not(.flower)').evaluateAll(nodes=>nodes.map(n=>(n as SVGTextElement).getComputedTextLength()))
-      expect(Math.max(...widths),quotes[i].join(' ')).toBeLessThan(117)
+      expect(Math.max(...widths),expected).toBeLessThan(117)
       if(!all){
         await page.waitForTimeout(300)
         await capture('resultado')

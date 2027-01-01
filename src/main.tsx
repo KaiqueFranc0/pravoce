@@ -166,6 +166,9 @@ function App() {
     waiting: 'Preparando a descida…', descending,
     animated: descending, still: descending, landing:'Descer a escada',
   }[phase]
+  const floorMenu = journey.completed && !journey.letter && (phase==='landing'||phase==='open') && <button className="floor-menu" aria-label="Rever os andares" onClick={()=>navigate({...journey,panel:true})}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      </button>
   return <main data-phase={phase} data-scene={phase === 'intro' ? 'intro' : current?.to ?? 'rooftop'}>
     {arriving && phase === 'landing' && <div className="door-reveal" aria-hidden="true"
       onAnimationEnd={() => setArriving(false)} />}
@@ -207,7 +210,7 @@ function App() {
     {closet && <Closet key={visit} waiting={phase === 'waiting'} onDescend={action} />}
     {next?.to === 'floor3' && (phase === 'waiting' || moving || phase === 'still') &&
       <link rel="preload" as="image" href={roomUrl} />}
-    {apartment && <Apartment key={visit} waiting={phase==='waiting'} onDescend={action}
+    {apartment && <Apartment floorMenu={floorMenu} key={visit} waiting={phase==='waiting'} onDescend={action}
       game={series} onChange={game=>{setSeries(game);storeSeries(game)}} />}
     {next?.to === 'floor2' && (phase === 'waiting' || moving || phase === 'still') &&
       <link rel="preload" as="image" href={matchMedia(landscapeTarot).matches ? '/assets/tarot/sol-desktop.webp' : '/assets/tarot/sol-mobile.webp'} />}
@@ -224,9 +227,7 @@ function App() {
       <link rel="preload" as="image" href={portrait?'/assets/ground-floor/celular.jpg':'/assets/ground-floor/desktop.jpg'}/>}
     {ground && <GroundFloor journey={journey} onLetter={onLetter} onMenu={()=>navigate({...journey,panel:true})}/>}
     {journey.completed && (phase==='landing'||phase==='open') && <>
-      {!journey.letter && <button className="floor-menu" aria-label="Rever os andares" onClick={()=>navigate({...journey,panel:true})}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-      </button>}
+      {!apartment && floorMenu}
       {journey.panel && <Places onClose={()=>navigate({...journey,panel:false})} onReset={reset}
         onVisit={level=>{
           setVisit(v=>v+1)

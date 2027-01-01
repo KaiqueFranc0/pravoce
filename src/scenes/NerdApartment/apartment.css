@@ -1,6 +1,13 @@
+@font-face{
+  font-family:Anton;
+  src:url('/assets/nerd-apartment/Anton-Regular.ttf') format('truetype');
+  font-display:swap;
+}
 .apartment{position:absolute;inset:0;z-index:2;box-sizing:border-box;
 *{box-sizing:border-box}
-&{margin:0;height:100vh;background:center/cover;color:#191614;font:24px Impact,Haettenschweiler,"Arial Narrow",sans-serif;--red:#bc1615;--paper:#fff8e6}
+&{margin:0;height:100vh;background:center/cover;color:#191614;font:24px Anton,Impact,sans-serif;--red:#bc1615;--paper:#fff8e6}
+.room-brand{display:flex;align-items:center;gap:10px;justify-self:start}
+.room-brand .floor-menu{position:static;flex:none;padding:0}
 header{position:absolute;top:4%;width:94%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:white;text-shadow:0 2px 6px #0009}
 .logo,.exit,.score,.round-message,strong{background:#161414ef;padding:9px 22px;border-radius:6px;box-shadow:0 5px 14px #19080055}
 .logo{justify-self:start;font-size:32px;transform:rotate(-3deg);background:var(--paper);color:black;text-shadow:none;padding:4px 16px}
@@ -14,7 +21,7 @@ mark{color:#ffcb63;background:none;margin-left:6px}
 .paper:before{content:'';position:absolute;top:-16px;left:40%;height:41px;width:20%;background:#e7c989c9;transform:rotate(4deg);box-shadow:0 1px 2px #0002}
 .challenge{text-align:center;width:600px}
 small,u{font:bold 16px Consolas;letter-spacing:2px}
-h1{font:80px/1 Impact,sans-serif;margin:12px 0 18px;color:var(--red);text-transform:uppercase;letter-spacing:-1px}
+h1{font:80px/1 Anton,Impact,sans-serif;margin:12px 0 18px;color:var(--red);text-transform:uppercase;letter-spacing:-1px}
 .challenge h1{font-size:144px;margin:8px 0;text-shadow:4px 4px #191614}
 p{font-size:34px;line-height:1.22;margin:0 0 20px;text-wrap:pretty}
 em{font: bold 25px 'Segoe Print';color:#284b88}
@@ -30,7 +37,7 @@ figure{position:absolute;width:310px;right:-24px;bottom:75px;transform:rotate(6d
 img{display:block;width:100%}
 .l{width:115%}
 article{text-align:center;color:white;margin-bottom:60px}
-strong{background:var(--red);font:32px Impact}
+strong{background:var(--red);font:32px Anton,Impact,sans-serif}
 svg{display:block;border-radius:100%;width:90px}
 nav{position:absolute;bottom:4%}
 nav button{padding:12px 16px;text-align:center;background:var(--paper);border-radius:10px;box-shadow:0 8px 15px #16080088;border:3px solid #181311}
@@ -128,6 +135,9 @@ nav button:enabled:active,footer button:active,.exit:active{translate:0 2px}
 }
 @media(max-height:650px){
   header{top:10px}
+  @media(max-width:570px){
+    .room-brand:has(.floor-menu) .logo{display:none}
+  }
   .logo,.logo span,.exit,.score{font-size:16px;padding:5px 8px}
   .score{position:static;grid-column:2;grid-row:1;gap:4px;font-size:min(3vw,16px)}
   header{grid-template-columns:auto 1fr auto}

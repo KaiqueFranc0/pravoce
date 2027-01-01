@@ -92,13 +92,14 @@ function Table({game,save}:{game:Series,save:(next:Series,delay?:boolean)=>void}
 }
 
 type Props = {
+  floorMenu?: React.ReactNode
   game: Series
   waiting: boolean
   onChange: (game: Series)=>void
   onDescend: ()=>void
 }
 
-export function Apartment({game,waiting,onChange,onDescend}:Props){
+export function Apartment({floorMenu,game,waiting,onChange,onDescend}:Props){
   const [revealing,hold] = useState(false)
   const leaving = useRef(false)
   function save(next:Series,delay=false){
@@ -117,7 +118,7 @@ export function Apartment({game,waiting,onChange,onDescend}:Props){
   return <div className="apartment" role="region" aria-label="Sala A4" inert={waiting}>
     <div className="stage">
     <header>
-      <div className="logo"><span>⚛</span> SALA <i>A4</i></div>
+      <div className="room-brand">{floorMenu}<div className="logo"><span>⚛</span> SALA <i>A4</i></div></div>
       {phase!=='intro' && <div className="score" aria-label="Placar geral">
         <div>Vitórias <mark>{score.win}</mark></div><div>Empates <mark>{score.draw}</mark></div><div>Derrotas <mark>{score.loss}</mark></div>
       </div>}

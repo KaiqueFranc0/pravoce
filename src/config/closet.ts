@@ -5,6 +5,8 @@ export const pieces = [
   ['Estrela no cabelo','Óculos rosa'],
 ]
 
+export const firstOutfitQuote = ['Gostava mais','das roupas','que voce','fazia']
+
 // Pares por saia (jeans, rosa, babados). Em cada par, estrela e depois óculos.
 // At? cinco linhas por fala. Uma lista vazia oculta o bal?o.
 export const quotes = [
@@ -27,7 +29,7 @@ export const quotes = [
   ['Nesse sol','da porra','so com oculos','mesmo'],
   ['Vou usar esse','na formatura!'],
   ['Vou usar esse','na festa da','formatura!'],
-  ['Babado, flor','e estrela. Pq','sou bem','patyzinha','meiguinha'],
+  ['Babado, flor','e estrela. Pq','sou bem','patyzinha'],
   ['This is some','gangsta shit!'],
 ]
 

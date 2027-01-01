@@ -1,5 +1,10 @@
 /* O enquadramento vertical continua usando A.png. */
 #sol .cuts{position:absolute;pointer-events:none}
+#sol ~ .floor-menu{left:max(12px,env(safe-area-inset-left));right:auto;top:max(1.6dvh,env(safe-area-inset-top))}
+#sol:has(#again:not([hidden])) ~ .floor-menu{top:max(9dvh,62px)}
+@media (min-aspect-ratio:6/5) and (min-width:768px){
+  #sol ~ .floor-menu,#sol:has(#again:not([hidden])) ~ .floor-menu{left:auto;right:max(12px,env(safe-area-inset-right));top:max(1.6dvh,env(safe-area-inset-top))}
+}
 #sol .reader picture{display:contents}
 #sol .reader picture img{z-index:auto;object-fit:fill;height:104dvh}
 @media (min-aspect-ratio:6/5) and (min-width:768px){

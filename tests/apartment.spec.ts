@@ -60,3 +60,24 @@ test('Sair durante a preparação cancela apenas a rodada pendente',async({page}
   await expect(page.locator('main')).toHaveAttribute('data-scene','floor2',{timeout:12000})
   expect(await page.evaluate(key=>localStorage.getItem(key),scoreKey)).toBe(before)
 })
+
+test('Menu de revisitação preserva o placar e a saída',async({page})=>{
+  await page.addInitScript(key=>localStorage.setItem(key,JSON.stringify({
+    version:2,scene:'floor3',giftOpen:true,completed:true
+  })),storageKey)
+  await page.goto('/')
+  await page.getByText('Aceitar desafio').click()
+  await page.evaluate(()=>document.fonts.ready)
+  await expect.poll(()=>page.evaluate(()=>Array.from(document.fonts).some(f=>f.family==='Anton'&&f.status==='loaded'))).toBe(true)
+  const menu=page.locator('.floor-menu')
+  for(const [width,height] of [[360,800],[390,844],[430,932],[800,360],[1366,768],[1920,1080]]){
+    await page.setViewportSize({width,height})
+    const m=(await menu.boundingBox())!
+    for(const selector of ['.score','.exit']){
+      const r=(await page.locator(selector).boundingBox())!
+      expect(m.x+m.width<=r.x||m.y+m.height<=r.y).toBe(true)
+    }
+  }
+  await menu.click()
+  await expect(page.locator('.places')).toBeVisible()
+})

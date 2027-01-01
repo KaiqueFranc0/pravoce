@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { categories, pieces, quotes, lineY, lookNumber } from '../../config/closet'
+import { categories, pieces, firstOutfitQuote, quotes, lineY, lookNumber } from '../../config/closet'
 import { useSceneMotion } from '../../useSceneMotion'
 import './closet.css'
 
@@ -28,7 +28,8 @@ export function Closet({onDescend,waiting}:{onDescend:()=>void,waiting:boolean})
   const unlocked=choosing&&!loading
   const complete=!selection.includes(-1)
   const number=lookNumber(selection.map(value=>Math.max(0,value)))
-  const lines=quotes[number-1]
+  const [firstOutfit,setFirstOutfit]=useState(true)
+  const lines=firstOutfit?firstOutfitQuote:quotes[number-1]
   const outfit=selection.map((v,j)=>pieces[j][v]).filter(Boolean).join(', ')
   const src=assets+'looks/'+(selection[2]<0?'base':String(number).padStart(2,'0'))+'.png'
   const open=['opening','advancing','shown','returning'].includes(phase)
@@ -48,7 +49,10 @@ export function Closet({onDescend,waiting}:{onDescend:()=>void,waiting:boolean})
     if(phase==='choosing')return
     const [next,ms]=transitions[phase]
     const timer=setTimeout(()=>{
-      if(next==='choosing')setSelection([-1,-1,-1])
+      if(next==='choosing'){
+        setFirstOutfit(false)
+        setSelection([-1,-1,-1])
+      }
       setPhase(next)
     },motion==='full'?ms:10)
     return ()=>clearTimeout(timer)

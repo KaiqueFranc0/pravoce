@@ -136,3 +136,6 @@ button:focus-visible{outline:3px solid var(--highlight);outline-offset:5px}
 @media(orientation:portrait),(max-height:540px){
  .music-room ~ .floor-menu{top:auto;bottom:2%;left:4%}
 }
+@media(orientation:landscape) and (max-height:540px){
+ .music-room .hint{left:15%;width:70%}
+}

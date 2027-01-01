@@ -279,3 +279,5 @@ Closet da Polly integrado em 01/01/2027. A pasta public/assets/dollhouse/flash c
 Prévias em docs/presente reutilizam public/models/gift.glb e fundos do terraço. Bandeja, moldura e presilhas em Three.js no preview.ts. Capturas PNG locais. Sem novos recursos externos.
 
 Bandeja aprovada. src/gift.ts monta a bandeja, moldura e presilhas sobre gift.glb. Os arquivos closed.webp, opening.webp (20 fps) e open.webp em public/assets/rooftop foram renderizados com o mesmo movimento. Capturas em docs/presente. Retiradas as prévias interativas substituídas do presente e do closet, a casinha 3D e a abertura antiga do Blender.
+
+01/01/2027 · Capas fornecidas pelo responsável em public/assets/music-room/suas-notas.jpeg (cavalo) e talvez-agrade.jpeg (pintura). Fonte local public/assets/nerd-apartment/Anton-Regular.ttf, Google Fonts, licença Anton-OFL.txt. Fonte e imagens servidas pelo próprio site.
